@@ -18,6 +18,6 @@ class UserFullController extends Controller
                 ->orWhere('email', 'like', "%{$search}%");
         })->paginate(10)->withQueryString();
 
-        return view('administrator.user.show', compact('dataUsers', 'search'));
+        return view('administrator.user.index', compact('dataUsers', 'search'));
     }
 }

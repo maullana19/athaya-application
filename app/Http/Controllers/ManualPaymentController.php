@@ -8,8 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Models\Bill;
 use App\Models\BankAccount;
-use App\Events\ManualPaymentCreated;
-use App\Notifications\PaymentReceived;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ManualPaymentController extends Controller
 {
@@ -53,5 +52,21 @@ class ManualPaymentController extends Controller
         ]);
 
         return back()->with('success', 'Bukti pembayaran berhasil dikirim. Tunggu validasi admin.');
+    }
+
+    public function showHistoryPayment($id)
+    {
+        $historyPayment = ManualPayment::with(['bill'])->findOrFail($id);
+
+        return view('user.payment.history.show', compact('historyPayment'));
+    }
+
+    public function download($id)
+    {
+        $historyPayment = ManualPayment::with(['bill.student', 'bill.service'])->findOrFail($id);
+
+        $pdf = Pdf::loadView('user.payment.history.pdf.invoice', compact('historyPayment'))->setPaper('a4', 'portrait');
+
+        return $pdf->download("transaksi-paud-athaya-{$historyPayment->id}.pdf");
     }
 }

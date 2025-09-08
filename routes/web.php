@@ -4,10 +4,11 @@ use App\Http\Controllers\Admin\AccountBankController;
 use App\Http\Controllers\Admin\BillController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\Content\ContentController;
+use App\Http\Controllers\Admin\ContentManagementController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LogActivityController;
 use App\Http\Controllers\Admin\PaymentManualsController;
 use App\Http\Controllers\Admin\StudentDataController;
-use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\Profile\ProfileAdminController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\UserFullController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\User\AboutController;
 use App\Http\Controllers\User\HomePageController;
 use App\Http\Controllers\User\StudentController;
 use App\Http\Controllers\User\UserProfileController;
+use App\Http\Controllers\WelcomeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -23,9 +25,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::middleware(['auth', 'role:administrator', 'throttle:60,1'])->group(function () {
+Route::middleware(['auth', 'role:administrator',])->group(function () {
     // Dashboard Admin Route
-    Route::get('/administrator/dashboard', [AdminController::class, 'index'])->name('admin.dashboard.view');
+    Route::get('/administrator/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard.index');
 
     // Profile Admin Route
     Route::prefix('/administrator/profile')->name('admin.profile.')->group(function () {
@@ -36,7 +38,7 @@ Route::middleware(['auth', 'role:administrator', 'throttle:60,1'])->group(functi
 
     // Route category
     Route::prefix('/administrator/categories')->name('admin.categories.')->group(function () {
-        Route::get('/', [CategoryController::class, 'index'])->name('show');
+        Route::get('/', [CategoryController::class, 'index'])->name('index');
         Route::post('/', [CategoryController::class, 'store'])->name('store');
         Route::put('/{id}', [CategoryController::class, 'update'])->name('update');
         Route::delete('/{id}', [CategoryController::class, 'destroy'])->name('destroy');
@@ -44,7 +46,7 @@ Route::middleware(['auth', 'role:administrator', 'throttle:60,1'])->group(functi
 
     // Route Service
     Route::prefix('/administrator/services')->name('admin.service.')->group(function () {
-        Route::get('/', [ServiceController::class, 'index'])->name('show');
+        Route::get('/', [ServiceController::class, 'index'])->name('index');
         Route::post('/', [ServiceController::class, 'store'])->name('store');
         Route::put('/{id}', [ServiceController::class, 'update'])->name('update');
         Route::delete('/{id}', [ServiceController::class, 'destroy'])->name('destroy');
@@ -52,7 +54,7 @@ Route::middleware(['auth', 'role:administrator', 'throttle:60,1'])->group(functi
 
     // Bill Management Routes
     Route::prefix('/administrator/bills')->name('admin.bill.')->group(function () {
-        Route::get('/', [BillController::class, 'index'])->name('show');
+        Route::get('/', [BillController::class, 'index'])->name('index');
         Route::post('/', [BillController::class, 'store'])->name('store');
         Route::put('/{id}', [BillController::class, 'update'])->name('update');
         Route::put('/{bill}/update-status', [BillController::class, 'updateStatus'])->name('updateStatus');
@@ -60,7 +62,7 @@ Route::middleware(['auth', 'role:administrator', 'throttle:60,1'])->group(functi
     });
 
     Route::prefix('/administrator/payments')->name('admin.payment.')->group(function () {
-        Route::get('/', [PaymentManualsController::class, 'index'])->name('show');
+        Route::get('/', [PaymentManualsController::class, 'index'])->name('index');
         Route::post('/', [PaymentManualsController::class, 'store'])->name('store');
         Route::put('/{id}', [PaymentManualsController::class, 'update'])->name('update');
         Route::delete('/{id}', [PaymentManualsController::class, 'destroy'])->name('destroy');
@@ -70,7 +72,7 @@ Route::middleware(['auth', 'role:administrator', 'throttle:60,1'])->group(functi
 
     // Student Management Routes
     Route::prefix('/administrator/students')->name('admin.student.')->group(function () {
-        Route::get('/', [StudentDataController::class, 'index'])->name('show');
+        Route::get('/', [StudentDataController::class, 'index'])->name('index');
         Route::post('/', [StudentDataController::class, 'store'])->name('store');
         Route::put('/{id}', [StudentDataController::class, 'update'])->name('update');
         Route::delete('/{id}', [StudentDataController::class, 'destroy'])->name('destroy');
@@ -78,19 +80,19 @@ Route::middleware(['auth', 'role:administrator', 'throttle:60,1'])->group(functi
 
     // User Management Routes
     Route::prefix('/administrator/users')->name('admin.user.')->group(function () {
-        Route::get('/', [UserFullController::class, 'index'])->name('show');
+        Route::get('/', [UserFullController::class, 'index'])->name('index');
     });
 
     // Account Bank Routes
     Route::prefix('/administrator/bank-account')->name('admin.bank.')->group(function () {
-        Route::get('/', [AccountBankController::class, 'index'])->name('show');
+        Route::get('/', [AccountBankController::class, 'index'])->name('index');
         Route::post('/', [AccountBankController::class, 'store'])->name('store');
         Route::post('/{id}/status', [AccountBankController::class, 'updateStatus'])->name('update-status');
         Route::delete('/{id}', [AccountBankController::class, 'destroy'])->name('destroy');
     });
 
     Route::prefix('/administrator/content')->name('admin.content.')->group(function () {
-        Route::get('/', [ContentController::class, 'index'])->name('view');
+        Route::get('/', [ContentManagementController::class, 'index'])->name('index');
     });
 
     // Log Activity Routes (READ-ONLY for security)
@@ -100,7 +102,7 @@ Route::middleware(['auth', 'role:administrator', 'throttle:60,1'])->group(functi
     });
 });
 
-// User Routes - Enhanced Security
+// USER ROUTE
 Route::middleware(['auth', 'verified', 'role:user', 'throttle:120,1'])->group(function () {
 
     // Profile
@@ -128,13 +130,12 @@ Route::middleware(['auth', 'verified', 'role:user', 'throttle:120,1'])->group(fu
         Route::delete('/delete/{id}', [StudentController::class, 'destroy'])->name('destroy');
     });
 
-    // Payments Manuals
-    Route::get('/payment/manual/{bill}/form', [ManualPaymentController::class, 'form'])->name('payment.manual.form');
-    Route::post('/payment/manual/store', [ManualPaymentController::class, 'store'])->name('payment.manual.store');
-
-    Route::middleware('role:admin')->group(function () {
-        Route::get('/admin/manual-payments', [ManualPaymentController::class, 'index'])->name('manual-payments.index');
-        Route::post('/admin/manual-payments/{id}/validate', [ManualPaymentController::class, 'validatePayment'])->name('manual-payments.validate');
+    // Payment Route
+    Route::prefix('/manual-payment')->name('user.payment.')->group(function () {
+        Route::get('/form/{bill}', [ManualPaymentController::class, 'form'])->name('form');
+        Route::post('/store', [ManualPaymentController::class, 'store'])->name('store');
+        Route::get('/history/{id}', [ManualPaymentController::class, 'showHistoryPayment'])->name('show-history');
+        Route::get('/history/{id}/download', [ManualPaymentController::class, 'download'])->name('download');
     });
 });
 
@@ -142,12 +143,16 @@ Route::middleware(['auth', 'verified', 'role:user', 'throttle:120,1'])->group(fu
 Route::view('/terms', 'terms')->name('terms');
 Route::view('/privacy', 'privacy')->name('privacy');
 
+// BILL CHECK STUDENT
+Route::get('/bills/search', [WelcomeController::class, 'searchAjax'])->name('bills.search.ajax');
+
+
 
 Route::get('/dashboard', function () {
     $role = Auth::user()->role;
 
     return match ($role) {
-        'administrator' => redirect()->route('admin.dashboard.view'),
+        'administrator' => redirect()->route('admin.dashboard.index'),
         'user' => redirect()->route('user.home.view'),
         default => abort(403, 'Role tidak dikenal'),
     };

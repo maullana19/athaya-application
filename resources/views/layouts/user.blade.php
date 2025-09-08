@@ -14,11 +14,13 @@
         @endif
     </title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    {{-- Google Font Roboto --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
 
-    <!-- Scripts -->
+    <!-- Script VITE-->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -27,7 +29,7 @@
     <x-users.partials.header />
 
     {{-- Content --}}
-    <main class="min-h-screen overflow-hidden px-2 py-3 bg-gray-100">
+    <main class="min-h-screen overflow-hidden font-sans px-3 py-3 bg-gradient-to-tr from-gray-100 to-gray-50">
 
         @if (session('success'))
             <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)"
@@ -46,6 +48,7 @@
         @yield('content-user')
     </main>
 
+    {{-- Footer --}}
     <x-users.partials.footers />
 
 </body>

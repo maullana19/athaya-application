@@ -25,7 +25,7 @@ class StudentDataController extends Controller
                 ->orWhere('nisn', 'like', "%{$search}%");
         })->paginate(10);
 
-        return view('administrator.student.show', compact('dataStudent', 'dataUsers', 'search'));
+        return view('administrator.student.index', compact('dataStudent', 'dataUsers', 'search'));
     }
 
     // CREATE STUDENT

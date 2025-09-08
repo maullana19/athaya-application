@@ -17,7 +17,7 @@ class CategoryController extends Controller
                 ->orWhere('description', 'like', "%{$search}%");
         })->paginate(10);
 
-        return view('administrator.category.show', compact('dataCategory', 'search'));
+        return view('administrator.category.index', compact('dataCategory', 'search'));
     }
 
     public function create() {}
@@ -34,7 +34,7 @@ class CategoryController extends Controller
             'description' => $request->description,
         ]);
 
-        return redirect()->route('admin.categories.show')->with('success', 'Kategori Berhasil Ditambahkan');
+        return redirect()->back()->with('success', 'Kategori Berhasil Ditambahkan');
     }
 
     public function edit($id)
@@ -56,7 +56,7 @@ class CategoryController extends Controller
             'description' => $request->description,
         ]);
 
-        return redirect()->route('admin.categories.show')->with('success', 'Kategori berhasil diupdate!');
+        return redirect()->back()->with('success', 'Kategori berhasil diupdate!');
     }
 
     public function destroy($id)
@@ -64,6 +64,6 @@ class CategoryController extends Controller
         $category = Category::findOrFail($id);
         $category->delete();
 
-        return redirect()->route('admin.categories.show')->with('success', 'Kategori berhasil dihapus.');
+        return redirect()->back()->with('success', 'Kategori berhasil dihapus.');
     }
 }

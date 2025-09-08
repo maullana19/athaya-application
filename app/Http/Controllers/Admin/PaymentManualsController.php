@@ -13,7 +13,7 @@ class PaymentManualsController extends Controller
     public function index()
     {
         $payments = ManualPayment::with(['bill.student', 'bill.service'])->latest()->get();
-        return view('administrator.payment.show', compact('payments'));
+        return view('administrator.payment.index', compact('payments'));
     }
 
     public function updateStatus(Request $request, ManualPayment $manualPayment)

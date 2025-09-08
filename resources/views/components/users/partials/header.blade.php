@@ -1,5 +1,5 @@
 <header class="bg-white  sticky top-0 shadow z-50" x-data="{ open: false }">
-    <div class="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8 py-1">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-1">
         <div class="flex h-16 items-center justify-between">
 
             {{-- Logo --}}

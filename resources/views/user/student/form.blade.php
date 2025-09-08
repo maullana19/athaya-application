@@ -3,10 +3,15 @@
 @section('title', 'Form Pendaftaran Siswa')
 
 @section('content-user')
-    <div class="max-w-md mx-auto bg-white shadow-lg rounded-2xl p-6 mt-4">
-        <h1 class="text-2xl font-bold mb-6 text-center text-gray-800">📚 Form Pendaftaran Siswa</h1>
+    <div class="max-w-md mx-auto bg-white shadow-2xl rounded-2xl px-4 py-12">
+        <div class="mb-6 text-center">
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">📚 Form Pendaftaran Siswa</h1>
+            <p class="text-gray-600">Silahkan isi data siswa pada kolom yang telah disediakan</p>
+        </div>
 
-        <form action="{{ route('user.student.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+
+        <form action="{{ route('user.student.store') }}" method="POST" enctype="multipart/form-data"
+            class="space-y-6 px-2 py-2">
             @csrf
 
             {{-- Nama Siswa --}}
@@ -29,24 +34,22 @@
                 @enderror
             </div>
 
-            {{-- Tempat & Tanggal Lahir --}}
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Tempat Lahir* </label>
-                    <input type="text" name="place_of_birth" value="{{ old('place_of_birth') }}"
-                        class="w-full mt-1 px-3 py-2 border-0 border-b border-gray-300 focus:border-blue-500 focus:ring-0">
-                    @error('place_of_birth')
-                        <small class="text-red-600">{{ $message }}</small>
-                    @enderror
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Tanggal Lahir* </label>
-                    <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}"
-                        class="w-full mt-1 px-3 py-2 border-0 border-b border-gray-300 focus:border-blue-500 focus:ring-0">
-                    @error('date_of_birth')
-                        <small class="text-red-600">{{ $message }}</small>
-                    @enderror
-                </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Tempat Lahir* </label>
+                <input type="text" name="place_of_birth" value="{{ old('place_of_birth') }}"
+                    class="w-full mt-1 px-3 py-2 border-0 border-b border-gray-300 focus:border-blue-500 focus:ring-0">
+                @error('place_of_birth')
+                    <small class="text-red-600">{{ $message }}</small>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Tanggal Lahir* </label>
+                <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}"
+                    class="w-full mt-1 px-3 py-2 border-0 border-b border-gray-300 focus:border-blue-500 focus:ring-0">
+                @error('date_of_birth')
+                    <small class="text-red-600">{{ $message }}</small>
+                @enderror
             </div>
 
             {{-- Jenis Kelamin --}}
@@ -91,19 +94,18 @@
                 @enderror
             </div>
 
-            {{-- Hobi & Cita-cita --}}
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Hobi </label>
-                    <input type="text" name="hobbies" value="{{ old('hobbies') }}"
-                        class="w-full mt-1 px-3 py-2 border-0 border-b border-gray-300 focus:border-blue-500 focus:ring-0">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Cita-cita </label>
-                    <input type="text" name="aspiration" value="{{ old('aspiration') }}"
-                        class="w-full mt-1 px-3 py-2 border-0 border-b border-gray-300 focus:border-blue-500 focus:ring-0">
-                </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Hobi </label>
+                <input type="text" name="hobbies" value="{{ old('hobbies') }}"
+                    class="w-full mt-1 px-3 py-2 border-0 border-b border-gray-300 focus:border-blue-500 focus:ring-0">
             </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Cita-cita </label>
+                <input type="text" name="aspiration" value="{{ old('aspiration') }}"
+                    class="w-full mt-1 px-3 py-2 border-0 border-b border-gray-300 focus:border-blue-500 focus:ring-0">
+            </div>
+
 
             {{-- Foto  --}}
             <div class="mb-6">
@@ -116,7 +118,7 @@
             </div>
 
             {{-- Tombol --}}
-            <div class="flex justify-between gap-3">
+            <div class="grid grid-cols-2 gap-6">
                 <x-users.ui.user-button variant="outline" href="{{ route('user.home.view') }}">
                     Batal
                 </x-users.ui.user-button>

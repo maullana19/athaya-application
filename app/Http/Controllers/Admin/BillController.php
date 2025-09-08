@@ -22,7 +22,6 @@ class BillController extends Controller
         $search = $request->input('search');
         $perPage = $request->input('per_page', 10);
 
-        // Query Bills
         $dataBills = Bill::with(['student', 'service'])
             ->when($search, function ($query, $search) {
                 $query->whereHas('student', fn($q) => $q->where('name_student', 'like', "%{$search}%"))
@@ -32,12 +31,7 @@ class BillController extends Controller
             })->orderBy('start_date', 'desc')->paginate($perPage)->appends(['search' => $search]);
 
 
-        return view('administrator.bill.show', [
-            'dataStudent' => $dataStudent,
-            'dataBills' => $dataBills,
-            'dataService' => $dataService,
-            'search' => $search,
-        ]);
+        return view('administrator.bill.index', compact('dataStudent', 'dataBills', 'dataService', 'search'));
     }
 
     public function store(Request $request)
@@ -71,7 +65,7 @@ class BillController extends Controller
 
         ActivityLogger::log('Tagihan', 'User Membuat Tagihan');
 
-        return redirect()->route('admin.bill.show')->with('success', 'Tagihan Berhasil Ditambahkan');
+        return redirect()->back()->with('success', 'Tagihan Berhasil Ditambahkan');
     }
 
     public function update(Request $request, $id)
@@ -97,7 +91,7 @@ class BillController extends Controller
             'status' => $request->status,
         ]);
 
-        return redirect()->route('admin.bill.show')->with('success', 'Tagihan berhasil diupdate!');
+        return redirect()->back()->with('success', 'Tagihan berhasil diupdate!');
     }
 
     public function updateStatus(Request $request, Bill $bill)
@@ -122,7 +116,7 @@ class BillController extends Controller
 
             if ($lastPayment) {
                 $lastPayment->update([
-                    'status' => 'verified', // ✅ Gunakan 'verified' bukan 'paid'
+                    'status' => 'verified',
                     'verified_by' => Auth::user()->id,
                 ]);
             }
@@ -135,8 +129,8 @@ class BillController extends Controller
 
             if ($lastPayment) {
                 $paymentStatus = match ($request->status) {
-                    'paid' => 'verified',    // ✅ Lunas = verified
-                    'unpaid' => 'pending',   // ✅ Belum bayar = pending
+                    'paid' => 'verified',
+                    'unpaid' => 'pending',
                     default => 'pending'
                 };
 
@@ -163,6 +157,6 @@ class BillController extends Controller
 
         $billing->delete();
 
-        return redirect()->route('admin.bill.show')->with('success', 'Tagihan berhasil dihapus.');
+        return redirect()->back()->with('success', 'Tagihan berhasil dihapus.');
     }
 }

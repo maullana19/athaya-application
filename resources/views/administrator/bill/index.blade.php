@@ -45,7 +45,8 @@
                 :showSave="true" action="{{ route('admin.bill.store') }}" method="POST">
 
                 <input type="hidden" name="status" value="unpaid">
-                <div class="p-4 grid sm:grid-cols-1 xl:grid-cols-2 gap-6">
+
+                <div class="p-4 grid sm:grid-cols-1 xl:grid-cols-2 gap-6 text-theme-xl">
 
                     <div x-data="{
                         open: false,
@@ -83,7 +84,7 @@
                         <label class="mb-1.5 block  dark:text-gray-400">
                             Pilih Pembayaran
                         </label>
-                        <div x-data="{ isOptionSelected: false }" class="relative z-20 bg-transparent">
+                        <div x-data="{ isOptionSelected: false }" class="relative z-20 bg-transparent text-theme-xl">
                             <select name="service_id"
                                 class="dark:bg-dark-900  focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-2.5 pr-11 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30"
                                 :class="isOptionSelected && 'text-gray-800 dark:text-white/90'"
@@ -230,29 +231,31 @@
                                     d="M16.862 4.487l1.65 1.65a1.125 1.125 0 010 1.591l-9.19 9.19-3.712.413a.563.563 0 01-.62-.62l.413-3.712 9.19-9.19a1.125 1.125 0 011.591 0zM19.5 7.125L16.875 4.5" />
                             </svg>
                         </x-slot:icon>
-                        <div x-data="{ status: 'unpaid' }" class="space-y-4">
+
+                        <div x-data="{ status: 'unpaid' }"
+                            class="space-y-4 p-6 border text-theme-xl shadow-theme-lg rounded-lg mt-6">
 
                             {{-- Pilih Status --}}
-                            <div>
-                                <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            <div class="space-y-4 mb-6">
+                                <label for="status" class="block font-medium text-gray-800 dark:text-gray-300">
                                     Pilih Status
                                 </label>
                                 <select name="status" id="status" x-model="status"
-                                    class="w-full rounded-lg border-gray-300 dark:bg-gray-900 dark:text-white">
-                                    <option value="unpaid">Belum Lunas</option>
-                                    <option value="installment">Cicil</option>
-                                    <option value="paid">Lunas</option>
+                                    class="w-full rounded-lg border-gray-300 dark:bg-gray-900 dark:text-white space-y-4">
+                                    <option value="unpaid" class="text-error-500 font-bold">Belum Lunas</option>
+                                    <option value="installment" class="text-warning-500 font-bold">Menyicil</option>
+                                    <option value="paid" class="text-success-500 font-bold">Lunas</option>
                                 </select>
                             </div>
 
                             {{-- Field Cicilan --}}
-                            <div x-show="status === 'installment'" x-transition>
-                                <label for="paid_amount"
-                                    class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            <div x-show="status === 'installment'" x-transition class="text-theme-xl">
+                                <label for="paid_amount" class="block font-medium text-gray-800 dark:text-gray-300 mb-3">
                                     Jumlah Dibayar
                                 </label>
                                 <input type="number" step="0.01" name="paid_amount" id="paid_amount"
-                                    class="w-full rounded-lg border-gray-300 dark:bg-gray-900 dark:text-white">
+                                    placeholder="Silahkan masukan jumlah cicilan yang akan dibayar ..."
+                                    class="w-full rounded-lg border-warning-500 border dark:bg-gray-900 dark:text-white p-4">
                             </div>
 
                         </div>
@@ -273,9 +276,9 @@
                             </svg>
                         </x-slot:icon>
 
-                        <div class="py-6">
+                        <div class="py-6 text-theme-xl">
                             <p>Apakah anda yakin ingin menghapus Tagihan :
-                                <strong class="text-error-500">{{ $listBill->service->name_service }}</strong> untuk
+                                <strong class="text-error-500">{{ $listBill->service->name_service }}</strong> untuk siswa
                                 <strong class="text-error-500 underline">{{ $listBill->student->name_student }}?</strong>
                             </p>
                         </div>

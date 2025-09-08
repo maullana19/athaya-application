@@ -9,7 +9,7 @@
 
             <div x-data="{ isOptionSelected: false }" class="relative z-20 bg-transparent">
                 <select
-                    class="dark:bg-dark-900 shadow-theme-sm focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-2.5 pr-11 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30"
+                    class="dark:bg-dark-900 shadow-theme-sm focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-2.5 pr-11  text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30"
                     :class="isOptionSelected && 'text-gray-800 dark:text-white/90'"
                     @change="window.location = '?per_page=' + $event.target.value">
                     <option value="10" {{ request('per_page') == 10 ? 'selected' : '' }}>10</option>
@@ -35,7 +35,8 @@
 
                 <input type="hidden" name="status" value="active">
 
-                <div class="py-6 px-6 grid sm:grid-cols-1 xl:grid-cols-2 gap-6 h-[372px] overflow-y-auto border rounded-lg">
+                <div
+                    class="py-6 px-6 grid mt-6 sm:grid-cols-1 xl:grid-cols-2 gap-6 h-[372px] overflow-y-auto border rounded-lg text-theme-xl">
 
                     <div x-data="{
                         open: false,
@@ -43,7 +44,7 @@
                         selected: null,
                         options: @js($dataUsers)
                     }">
-                        <label for="user_id" class="block mb-2 text-sm font-medium text-gray-700">Pilih Orang
+                        <label for="user_id" class="block mb-2  font-medium text-gray-700">Pilih Orang
                             tua/wali</label>
                         <div class="relative">
                             <!-- Input pencarian -->
@@ -73,7 +74,7 @@
 
                     {{-- Nama Lengkap --}}
                     <div class="mb-4">
-                        <label for="name_student" class="block mb-2 text-sm font-medium text-gray-700">Nama Lengkap</label>
+                        <label for="name_student" class="block mb-2  font-medium text-gray-700">Nama Lengkap</label>
                         <input type="text" name="name_student" id="name_student"
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
                             required>
@@ -81,7 +82,7 @@
 
                     {{-- NISN --}}
                     <div class="mb-4">
-                        <label for="nisn" class="block mb-2 text-sm font-medium text-gray-700">NISN</label>
+                        <label for="nisn" class="block mb-2  font-medium text-gray-700">NISN</label>
                         <input type="text" name="nisn" id="nisn"
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
                             maxlength="10" required>
@@ -89,7 +90,7 @@
 
                     {{-- Tempat Lahir --}}
                     <div class="mb-4">
-                        <label for="place_of_birth" class="block mb-2 text-sm font-medium text-gray-700">Tempat
+                        <label for="place_of_birth" class="block mb-2  font-medium text-gray-700">Tempat
                             Lahir</label>
                         <input type="text" name="place_of_birth" id="place_of_birth"
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
@@ -105,7 +106,7 @@
 
                         <div class="relative">
                             <input type="text" name="date_of_birth" id="date_of_birth"
-                                class="datepicker-custom h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800"
+                                class="datepicker-custom h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5  text-gray-800"
                                 placeholder="Pilih tanggal" />
 
                             <span class=" absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
@@ -121,7 +122,7 @@
 
                     {{-- Jenis Kelamin --}}
                     <div class="mb-4">
-                        <label for="gender" class="block mb-2 text-sm font-medium text-gray-700">Jenis Kelamin</label>
+                        <label for="gender" class="block mb-2  font-medium text-gray-700">Jenis Kelamin</label>
                         <select name="gender" id="gender"
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
                             required>
@@ -133,7 +134,7 @@
 
                     {{-- Agama --}}
                     <div class="mb-4">
-                        <label for="religion" class="block mb-2 text-sm font-medium text-gray-700">Agama</label>
+                        <label for="religion" class="block mb-2  font-medium text-gray-700">Agama</label>
                         <select name="religion" id="religion"
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
                             required>
@@ -149,7 +150,7 @@
 
                     {{-- Alamat --}}
                     <div class="mb-4 col-span-2">
-                        <label for="address" class="block mb-2 text-sm font-medium text-gray-700">Alamat</label>
+                        <label for="address" class="block mb-2  font-medium text-gray-700">Alamat</label>
                         <textarea name="address" id="address" rows="3"
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
                             required></textarea>
@@ -157,21 +158,21 @@
 
                     {{-- Hobi --}}
                     <div class="mb-4">
-                        <label for="hobbies" class="block mb-2 text-sm font-medium text-gray-700">Hobi</label>
+                        <label for="hobbies" class="block mb-2  font-medium text-gray-700">Hobi</label>
                         <input type="text" name="hobbies" id="hobbies"
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300">
                     </div>
 
                     {{-- Cita-cita --}}
                     <div class="mb-4">
-                        <label for="aspiration" class="block mb-2 text-sm font-medium text-gray-700">Cita-cita</label>
+                        <label for="aspiration" class="block mb-2  font-medium text-gray-700">Cita-cita</label>
                         <input type="text" name="aspiration" id="aspiration"
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300">
                     </div>
 
                     {{-- Foto --}}
                     <div class="mb-4 col-span-2">
-                        <label for="images_src" class="block mb-2 text-sm font-medium text-gray-700">Foto</label>
+                        <label for="images_src" class="block mb-2  font-medium text-gray-700">Foto</label>
                         <input type="file" name="images_src" id="images_src"
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300">
                     </div>
@@ -217,6 +218,7 @@
                     </span>
 
                 </td>
+
                 <td class="py-3 pr-5 text-theme-sm dark:text-white">
                     <div class="flex items-center gap-3">
 
@@ -233,7 +235,7 @@
                             </x-slot:icon>
 
                             <div
-                                class="p-6 grid sm:grid-cols-1 xl:grid-cols-2 gap-6 h-[372px] overflow-y-auto sh rounded-lg">
+                                class="p-6 grid sm:grid-cols-1 xl:grid-cols-2 gap-8 h-[372px] overflow-y-auto sh rounded-lg text-theme-xl">
 
                                 <div x-data="{
                                     open: false,
@@ -241,7 +243,7 @@
                                     selected: {{ Js::from($listStudent->user ?? null) }},
                                     options: @js($dataUsers)
                                 }">
-                                    <label for="user_id" class="block mb-2 text-sm font-medium text-gray-700">
+                                    <label for="user_id" class="block mb-2  font-medium text-gray-700">
                                         Pilih Orang tua/wali
                                     </label>
                                     <div class="relative">
@@ -271,7 +273,7 @@
 
                                 {{-- Nama Lengkap --}}
                                 <div>
-                                    <label for="name_student" class="block mb-2 text-sm font-medium text-gray-700">Nama
+                                    <label for="name_student" class="block mb-2  font-medium text-gray-700">Nama
                                         Lengkap</label>
                                     <input type="text" name="name_student" id="name_student"
                                         value="{{ old('name_student', $listStudent->name_student ?? '') }}"
@@ -281,8 +283,7 @@
 
                                 {{-- NISN --}}
                                 <div>
-                                    <label for="nisn"
-                                        class="block mb-2 text-sm font-medium text-gray-700">NISN</label>
+                                    <label for="nisn" class="block mb-2  font-medium text-gray-700">NISN</label>
                                     <input type="text" name="nisn" id="nisn"
                                         value="{{ old('nisn', $listStudent->nisn ?? '') }}"
                                         class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
@@ -291,8 +292,7 @@
 
                                 {{-- Tempat Lahir --}}
                                 <div>
-                                    <label for="place_of_birth"
-                                        class="block mb-2 text-sm font-medium text-gray-700">Tempat
+                                    <label for="place_of_birth" class="block mb-2  font-medium text-gray-700">Tempat
                                         Lahir</label>
                                     <input type="text" name="place_of_birth" id="place_of_birth"
                                         value="{{ old('place_of_birth', $listStudent->place_of_birth ?? '') }}"
@@ -310,7 +310,7 @@
                                     <div class="relative">
                                         <input type="text" name="date_of_birth" id="date_of_birth"
                                             value="{{ old('date_of_birth', isset($listStudent->date_of_birth) ? \Carbon\Carbon::parse($listStudent->date_of_birth)->format('Y-m-d') : '') }}"
-                                            class="datepicker-custom h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800"
+                                            class="datepicker-custom h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5  text-gray-800"
                                             placeholder="Pilih tanggal" />
 
                                         <span
@@ -327,7 +327,7 @@
 
                                 {{-- Jenis Kelamin --}}
                                 <div>
-                                    <label for="gender" class="block mb-2 text-sm font-medium text-gray-700">Jenis
+                                    <label for="gender" class="block mb-2  font-medium text-gray-700">Jenis
                                         Kelamin</label>
                                     <select name="gender" id="gender"
                                         class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
@@ -345,8 +345,7 @@
 
                                 {{-- Agama --}}
                                 <div>
-                                    <label for="religion"
-                                        class="block mb-2 text-sm font-medium text-gray-700">Agama</label>
+                                    <label for="religion" class="block mb-2  font-medium text-gray-700">Agama</label>
                                     <select name="religion" id="religion"
                                         class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
                                         required>
@@ -375,8 +374,7 @@
 
                                 {{-- Alamat --}}
                                 <div>
-                                    <label for="address"
-                                        class="block mb-2 text-sm font-medium text-gray-700">Alamat</label>
+                                    <label for="address" class="block mb-2  font-medium text-gray-700">Alamat</label>
                                     <textarea name="address" id="address" rows="2"
                                         class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
                                         required>{{ old('address', $listStudent->address ?? '') }}</textarea>
@@ -385,8 +383,7 @@
 
                                 {{-- Hobi --}}
                                 <div>
-                                    <label for="hobbies"
-                                        class="block mb-2 text-sm font-medium text-gray-700">Hobi</label>
+                                    <label for="hobbies" class="block mb-2  font-medium text-gray-700">Hobi</label>
                                     <input type="text" name="hobbies" id="hobbies"
                                         value="{{ old('hobbies', $listStudent->hobbies ?? '') }}"
                                         class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300">
@@ -395,7 +392,7 @@
                                 {{-- Cita-cita --}}
                                 <div>
                                     <label for="aspiration"
-                                        class="block mb-2 text-sm font-medium text-gray-700">Cita-cita</label>
+                                        class="block mb-2  font-medium text-gray-700">Cita-cita</label>
                                     <input type="text" name="aspiration" id="aspiration"
                                         value="{{ old('aspiration', $listStudent->aspiration ?? '') }}"
                                         class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300">
@@ -403,8 +400,7 @@
 
                                 {{-- Foto --}}
                                 <div>
-                                    <label for="images_src"
-                                        class="block mb-2 text-sm font-medium text-gray-700">Foto</label>
+                                    <label for="images_src" class="block mb-1.5  font-medium text-gray-700">Foto</label>
 
                                     <div class="flex items-center gap-3">
                                         {{-- Preview foto lama kalau ada --}}
@@ -412,7 +408,7 @@
                                             <div class="mb-2">
                                                 <img src="{{ asset('storage/' . $listStudent->images_src) }}"
                                                     alt="Foto Siswa"
-                                                    class="h-16 w-16 object-contain rounded-full border shadow-theme-lg">
+                                                    class="h-16 w-16 object-cover rounded-full border shadow-theme-lg">
                                             </div>
                                         @endif
 
@@ -426,12 +422,12 @@
                                 {{-- Status --}}
                                 <div>
                                     <label for=""
-                                        class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
+                                        class="mb-1.5 block  font-medium text-gray-700 dark:text-gray-400">
                                         Status
                                     </label>
                                     <div class="relative z-20 bg-transparent">
                                         <select name="status"
-                                            class="dark:bg-dark-900 shadow-theme-sm focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-2.5 pr-11 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30">
+                                            class="dark:bg-dark-900 shadow-theme-sm focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-2.5 pr-11  text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30">
                                             <option value=""
                                                 class="text-gray-700 dark:bg-gray-900 dark:text-gray-400">
                                                 Pilih status

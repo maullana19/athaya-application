@@ -17,7 +17,7 @@ class AccountBankController extends Controller
                 ->orWhere('account_number', 'like', "%{$search}%");
         })->paginate(10);
 
-        return view('administrator.bank.show', compact('dataBank'));
+        return view('administrator.bank.index', compact('dataBank'));
     }
 
     public function store(Request $request)
@@ -36,7 +36,7 @@ class AccountBankController extends Controller
             'status' => $request->status,
         ]);
 
-        return redirect()->route('admin.bank.show')->with('success', 'Akun Bank Berhasil Ditambahkan');
+        return redirect()->back()->with('success', 'Akun Bank Berhasil Ditambahkan');
     }
 
     public function updateStatus(Request $request, $id)
@@ -52,7 +52,7 @@ class AccountBankController extends Controller
             $activeCount = BankAccount::where('status', 'active')->count();
 
             if ($activeCount <= 1 && $bank->status === 'active') {
-                return redirect()->route('admin.bank.show')->with('error', 'Minimal harus ada 1 akun bank yang aktif.');
+                return redirect()->back()->with('error', 'Minimal harus ada 1 akun bank yang aktif.');
             }
         }
 
@@ -66,7 +66,7 @@ class AccountBankController extends Controller
             'status' => $request->status,
         ]);
 
-        return redirect()->route('admin.bank.show')->with('success', 'Status akun bank berhasil diperbarui');
+        return redirect()->back()->with('success', 'Status akun bank berhasil diperbarui');
     }
 
     public function destroy($id)
@@ -77,12 +77,11 @@ class AccountBankController extends Controller
         $activeCount = BankAccount::where('status', 'active')->count();
 
         if ($bank->status === 'active' && $activeCount <= 1) {
-            return redirect()->route('admin.bank.show')
-                ->with('error', 'Tidak bisa menghapus akun bank terakhir yang aktif.');
+            return redirect()->back()->with('error', 'Tidak bisa menghapus akun bank terakhir yang aktif.');
         }
 
         $bank->delete();
 
-        return redirect()->route('admin.bank.show')->with('success', 'Akun bank berhasil dihapus');
+        return redirect()->back()->with('success', 'Akun bank berhasil dihapus');
     }
 }

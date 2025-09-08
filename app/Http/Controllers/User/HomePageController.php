@@ -15,6 +15,7 @@ class HomePageController extends Controller
 
         $students = $user->students;
 
+
         // Ambil semua manual payment dari bills milik user
         $manualPayments = ManualPayment::whereHas('bill.student', function ($query) use ($user) {
             $query->where('user_id', $user->id);
@@ -30,6 +31,22 @@ class HomePageController extends Controller
 
         $totalBills = $bills->sum('amount');
 
-        return view('user.home-page', compact('students', 'bills', 'totalBills', 'anyInstallments', 'manualPayments'));
+        $registeredStudents = Auth::user()->students ?? collect();
+
+        $studentsWithBills = $bills->pluck('student_id')->unique();
+
+        $studentsWaitingForBills = $registeredStudents->whereNotIn('id', $studentsWithBills);
+
+
+        return view('user.home-page', compact(
+            'students',
+            'bills',
+            'totalBills',
+            'anyInstallments',
+            'manualPayments',
+            'registeredStudents',
+            'studentsWithBills',
+            'studentsWaitingForBills',
+        ));
     }
 }

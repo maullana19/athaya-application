@@ -21,11 +21,7 @@ class ServiceController extends Controller
         })->paginate(10);
 
 
-        return view('administrator.service.show', compact(
-            'dataService',
-            'dataCategory',
-            'search',
-        ));
+        return view('administrator.service.index', compact('dataService', 'dataCategory', 'search',));
     }
 
     public function store(Request $request)
@@ -53,7 +49,7 @@ class ServiceController extends Controller
             'is_active' => $request->is_active,
         ]);
 
-        return redirect()->route('admin.service.show')->with('success', 'Layanan pembayaran Berhasil Ditambahkan');
+        return redirect()->back()->with('success', 'Layanan pembayaran Berhasil Ditambahkan');
     }
 
     public function update(Request $request, $id)
@@ -82,7 +78,7 @@ class ServiceController extends Controller
             'is_active' => $request->is_active,
         ]);
 
-        return redirect()->route('admin.service.show')->with('success', 'Layanan berhasil diupdate!');
+        return redirect()->back()->with('success', 'Layanan berhasil diupdate!');
     }
 
     public function destroy($id)
@@ -90,6 +86,6 @@ class ServiceController extends Controller
         $service = Service::findOrFail($id);
         $service->delete();
 
-        return redirect()->route('admin.service.show')->with('success', 'Layanan berhasil dihapus!.');
+        return redirect()->back()->with('success', 'Layanan berhasil dihapus!.');
     }
 }

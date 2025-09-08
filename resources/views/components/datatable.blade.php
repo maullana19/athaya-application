@@ -8,7 +8,7 @@
     class="rounded-2xl border border-gray-200 bg-white pt-4 dark:border-gray-800 dark:bg-white/[0.03]">
     <div class="mb-4 flex flex-col gap-3 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div>
-            <h3 class="text-lg text-gray-700 dark:text-white/60">
+            <h3 class="text-lg text-gray-800 dark:text-white/60">
                 {{ $title ?? '' }}
             </h3>
         </div>

@@ -1,7 +1,7 @@
 @props(['name', 'nisn', 'photo' => null, 'detailUrl' => '#'])
 
 {{-- RENDER --}}
-<div class="max-w-sm rounded-xl border shadow p-4 bg-white flex items-center gap-4">
+<div class="w-full rounded-xl border p-4 bg-gray-50 flex items-center gap-4">
     <div class="flex-shrink-0">
         @if ($photo)
             <img src="{{ $photo }}" alt="Foto {{ $name }}" class="w-16 h-16 rounded-full object-cover">

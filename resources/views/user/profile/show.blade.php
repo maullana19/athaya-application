@@ -1,16 +1,39 @@
 @extends('layouts.user')
 
-@section('content-user')
-    <div class="min-h-screen bg-gray-50 py-8">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Header -->
-            <div class="mb-8">
-                <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Profil</h1>
-                    <p class="text-gray-600 mt-2">Informasi akun Anda dan detail profil keseluruhan.</p>
-                </div>
+@section('title', 'Profile | ' . Auth::user()->name)
 
+@section('content-user')
+    <div class=" bg-gray-50 py-8">
+        {{-- Header --}}
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <x-users.ui.user-button size="sm" variant="secondary" href="{{ route('user.home.view') }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2" d="m14 7l-5 5l5 5" />
+                    </svg>
+                </x-users.ui.user-button>
             </div>
+
+
+            <h1 class="font-semibold text-xl text-gray-800">Profile</h1>
+
+            <div x-data="{ open: false }" class="relative">
+                <x-users.ui.user-button type="button" size="sm" variant="secondary" @click="open = !open">
+                    ⋮
+                </x-users.ui.user-button>
+
+                <div x-show="open" x-transition.opacity
+                    class="absolute right-0 mt-2 bg-white shadow-lg p-4 rounded-lg w-44 z-10">
+                    <div class="flex flex-col space-y-2">
+                        <a href="#" class="hover:text-emerald-600">✏️ Edit</a>
+                        <a href="#" class="text-red-500 hover:text-red-600">🗑️ Hapus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Profile Avatar & Quick Info -->
@@ -25,7 +48,6 @@
                             </div>
 
                             <h2 class="text-xl font-bold text-gray-900 mb-1">{{ $user->name }}</h2>
-                            <p class="text-gray-600 mb-4">{{ $user->email }}</p>
 
                             <!-- Status Badge -->
                             <div
@@ -36,10 +58,8 @@
 
                             <!-- Quick Actions -->
                             <div class="mt-6 space-y-2">
-                                <x-users.ui.user-button>
-                                    <a href="{{ route('user.profile.edit') }}">
-                                        Edit Profil
-                                    </a>
+                                <x-users.ui.user-button href="{{ route('user.profile.edit') }}">
+                                    Edit Profil
                                 </x-users.ui.user-button>
 
 
@@ -75,12 +95,12 @@
 
                                 <div>
                                     <dt class="text-sm font-medium text-gray-500">Bergabung sejak</dt>
-                                    <dd class="mt-1 text-sm text-gray-900">{{ $user->created_at->format('F d, Y') }}</dd>
+                                    <dd class="mt-1 text-sm text-gray-900">{{ $user->created_at->format('d/m/Y') }}</dd>
                                 </div>
 
                                 <div>
                                     <dt class="text-sm font-medium text-gray-500">Terakhir diupdate</dt>
-                                    <dd class="mt-1 text-sm text-gray-900">{{ $user->updated_at->format('F d, Y') }}</dd>
+                                    <dd class="mt-1 text-sm text-gray-900">{{ $user->updated_at->format('d/m/Y') }}</dd>
                                 </div>
                             </dl>
                         </div>
