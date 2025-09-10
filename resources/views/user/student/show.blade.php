@@ -3,35 +3,42 @@
 @section('title', 'Detail Siswa - ' . $student->name_student)
 
 @section('content-user')
-    <section class="min-h-screen py-6 px-4 bg-gray-50">
-        {{-- Header --}}
-        <div class="flex justify-between items-center mb-8">
-            <div>
-                <x-users.ui.user-button size="sm" variant="secondary" href="{{ route('user.home.view') }}">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
-                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                            stroke-width="2" d="m14 7l-5 5l5 5" />
-                    </svg>
-                </x-users.ui.user-button>
-            </div>
+    <section class="py-6 px-4 ">
 
+        {{-- Section navigation --}}
+        <div class="mb-12">
+            <x-users.ui.navigation-detail titleCenter="Detail Siswa" backUrl="{{ route('user.home.view') }}">
 
-            <h1 class="font-semibold text-xl text-gray-800">Detail Siswa</h1>
+                <div class="flex flex-col space-y-5">
+                    <a href="{{ route('user.student.edit', $student->id) }}" class="hover:text-emerald-600">✏️ Edit</a>
 
-            <div x-data="{ open: false }" class="relative">
-                <x-users.ui.user-button type="button" size="sm" variant="secondary" @click="open = !open">
-                    ⋮
-                </x-users.ui.user-button>
+                    <div x-data="{ open: false }">
+                        <button @click="open = true" class="text-red-500">Hapus data siswa?</button>
 
-                <div x-show="open" x-transition.opacity
-                    class="absolute right-0 mt-2 bg-white shadow-lg p-4 rounded-lg w-44 z-10">
-                    <div class="flex flex-col space-y-2">
-                        <a href="{{ route('user.student.edit', $student->id) }}" class="hover:text-emerald-600">✏️ Edit</a>
-                        <a href="#" class="text-red-500 hover:text-red-600">🗑️ Hapus</a>
+                        {{-- Modal --}}
+                        <div x-show="open" x-transition.opacity
+                            class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4"
+                            @click.self="open = false">
+
+                            <div class="relative max-w-3xl w-full bg-white rounded-xl p-6">
+                                {{-- Tombol close --}}
+                                <x-users.ui.user-button class="absolute -right-3 -top-2" @click="open = false">
+                                    ✕
+                                </x-users.ui.user-button>
+
+                                <div>
+                                    <p>Untuk penghapusan data siswa, silahkan hubungi Paud Athaya</p>
+                                </div>
+
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+
+            </x-users.ui.navigation-detail>
         </div>
+
+
 
         {{-- Profile Card --}}
         <div class="bg-white rounded-2xl shadow-lg overflow-hidden border">

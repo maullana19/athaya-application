@@ -56,9 +56,9 @@
 
                 <div class="mt-4">
                     <label class="inline-flex items-center">
-                        <input type="checkbox" name="terms"
+                        <input type="checkbox" name="aggrement"
                             class="rounded border-gray-300 text-emerald-600 shadow-sm focus:ring-emerald-500"
-                            {{ old('terms') ? 'checked' : '' }}>
+                            {{ old('aggrement') ? 'checked' : '' }}>
                         <span class="ml-2 text-xs text-gray-600">
                             Saya setuju dengan
                             <a href="{{ route('terms') }}" target="_blank" class="text-emerald-600 underline">
@@ -66,7 +66,7 @@
                             </a>
                         </span>
                     </label>
-                    @error('terms')
+                    @error('aggrement')
                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                     @enderror
                 </div>

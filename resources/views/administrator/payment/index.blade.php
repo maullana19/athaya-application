@@ -3,7 +3,7 @@
 @section('title', 'Admin | Data Pembayaran')
 
 @section('content')
-    <x-datatable :data="$payments" :title="'Data Pembayaran'" :columns="['NO', 'TOTAL', 'TGL TRANSFER', 'STATUS', 'BUKTI FOTO', 'NAMA SISWA', 'DIVERIF OLEH', 'ACTION']">
+    <x-datatable :data="$payments" :title="'Data Pembayaran'" :columns="['NO', 'NOMINAL TF', 'TGL TRANSFER', 'STATUS', 'BUKTI FOTO', 'NAMA SISWA', 'DIVERIF OLEH', 'ACTION']">
 
         @foreach ($payments as $index => $listPayment)
             <tr>

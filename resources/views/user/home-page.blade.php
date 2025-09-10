@@ -11,8 +11,12 @@
 
 
         <div class="mb-4 px-2">
-            <h1 class="font-bold text-gray-500 mb-4">List Menu Pembayaran</h1>
+            <h1 class="font-bold text-gray-100 text-xl mb-4">List Menu</h1>
         </div>
+        <div class="mb-6">
+            <x-users.ui.menu-card />
+        </div>
+
         {{-- Status Student, Bills, Payments, History, Content --}}
         <div class="grid grid-cols-1 gap-4 mb-6">
 
@@ -20,7 +24,7 @@
                 {{-- Card Student --}}
                 <x-users.ui.collapsible-card title="Daftar Siswa {{ $registeredStudents->count() }}" open="true">
 
-                    <div class="space-y-4">
+                    <div class="space-y-4 scroll-mt-48" id="students">
 
                         @forelse ($registeredStudents as $student)
                             <x-users.ui.student-card :name="$student->name_student" :nisn="$student->nisn" :photo="$student->images_src ? asset('storage/' . $student->images_src) : null"
@@ -41,7 +45,7 @@
                                     dahulu.</small>
                             </div>
 
-                            <x-users.ui.user-button href="{{ route('user.student.form') }}">
+                            <x-users.ui.user-button class="w-full" href="{{ route('user.student.form') }}">
                                 Daftarkan Siswa
                             </x-users.ui.user-button>
                         @endforelse
@@ -53,7 +57,7 @@
                 {{-- Card Bills --}}
                 <x-users.ui.collapsible-card title="Tagihan Siswa" open="true">
                     @if ($bills->count() > 0)
-                        <div class="max-h-96 overflow-y-auto pr-4 space-y-2">
+                        <div class="max-h-96 overflow-y-auto pr-4 space-y-4 scroll-mt-48" id="billings">
                             <div class="flex justify-between items-center py-3">
                                 <p class="text-gray-600">List tagihan</p>
                                 <p class="text-emerald-600"><span
@@ -68,7 +72,8 @@
                             @endforeach
                         </div>
                     @else
-                        <div class=" flex flex-col gap-1 justify-center items-center text-gray-500">
+                        <div class=" flex flex-col gap-1 justify-center items-center text-gray-500 scroll-mt-48"
+                            id="billings">
                             <div>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 16 16">
                                     <path fill="currentColor"
@@ -88,7 +93,7 @@
 
                 {{-- Card Payments --}}
                 <x-users.ui.collapsible-card title="Pembayaran" open="true">
-                    <div class="max-h-96 overflow-y-auto pr-4 space-y-2">
+                    <div class="max-h-96 overflow-y-auto pr-4 space-y-2 scroll-mt-48" id="payments">
                         <div class="space-y-1">
                             {{-- Installments --}}
                             @if ($anyInstallments->isNotEmpty())
@@ -128,13 +133,14 @@
 
                 {{-- Card History --}}
                 <x-users.ui.collapsible-card title="Riwayat Transaksi" open="true">
-                    <div class="max-h-96 overflow-y-auto pr-4 space-y-2">
+                    <div class="max-h-96 overflow-y-auto pr-4 space-y-2 scroll-mt-48" id="history-payment">
 
                         @forelse ($manualPayments as $historyPayment)
                             <x-users.ui.transaction-histories
                                 titleHistory="{{ $historyPayment->bill->service->name_service }}"
-                                transferDates="{{ $historyPayment->transfer_date }}" status="{{ $historyPayment->status }}"
-                                detailUrl="{{ route('user.payment.show-history', $historyPayment->id) }}" />
+                                transferDates="{{ $historyPayment->created_at }}" status="{{ $historyPayment->status }}"
+                                detailUrl="{{ route('user.payment.show-history', $historyPayment->id) }}"
+                                nominalTransfer="{{ $historyPayment->amount }}" />
                         @empty
 
                             <div class=" flex flex-col gap-1 justify-center items-center text-gray-500">
@@ -163,7 +169,7 @@
 
         {{-- Register Button If User not have student --}}
         @if ($registeredStudents->count() == 0)
-            <div class="bg-sky-100 border-2 border-blue-200 rounded-lg p-6 text-center">
+            <div class="bg-sky-100 border-2 border-blue-200 rounded-lg p-6 text-center mb-6">
                 <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -173,7 +179,7 @@
                 <h3 class="text-lg font-semibold text-blue-800 mb-2">Tahap Pertama</h3>
                 <p class="text-blue-600 mb-4">Daftarkan data siswa Anda terlebih dahulu untuk melanjutkan ke proses
                     beberapa tagihan.</p>
-                <x-users.ui.user-button href="{{ route('user.student.form') }}">
+                <x-users.ui.user-button class="w-full" href="{{ route('user.student.form') }}">
                     📝 Daftar Siswa Sekarang
                 </x-users.ui.user-button>
             </div>
@@ -181,8 +187,17 @@
 
         {{-- Activity Content --}}
         <div>
-            <h2 class="font-bold text-gray-500 mb-4">Kegiatan Paud Athaya</h2>
-            <x-users.ui.activity-card />
+            <h1 class="font-bold text-lg text-gray-700">
+                Informasi Lainnya
+            </h1>
+            <div class="flex gap-3 overflow-x-auto py-3 px-1">
+                @forelse ($contentPost as $listPost)
+                    <x-users.ui.information-card :titlePost="$listPost->title" :datePost="$listPost->created_at" :contentPost="$listPost->content"
+                        :urlPost="route('user.content.show', $listPost->id)" />
+                @empty
+                    <p>Tidak ada informasi apapun.</p>
+                @endforelse
+            </div>
         </div>
 
     </div>

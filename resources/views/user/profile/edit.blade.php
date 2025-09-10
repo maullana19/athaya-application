@@ -3,12 +3,12 @@
 @section('title', 'Edit | ' . Auth::user()->name)
 
 @section('content-user')
-    <div class="min-h-screen py-6">
+    <div class="py-6">
         <div class="max-w-4xl mx-auto px-2 lg:px-8">
             <!-- Header -->
             <div class="mb-8 px-6">
-                <h1 class="text-xl font-bold text-gray-700">Ubah Profil</h1>
-                <p class="text-gray-600 mt-2">Silahkan update informasi akun dan biodata anda, jika diperlukan.</p>
+                <h1 class="text-xl font-bold text-gray-100">Ubah Profil</h1>
+                <p class="text-gray-200 mt-2">Silahkan update informasi akun dan biodata anda, jika diperlukan.</p>
             </div>
 
             <!-- Alert Messages -->
@@ -40,7 +40,8 @@
 
             <!-- Form Container -->
             <div class="bg-white shadow-lg rounded-xl overflow-hidden">
-                <form method="POST" action="{{ route('user.profile.update') }}">
+                <form method="POST" action="{{ route('user.profile.update') }}" x-data="{ loading: false }"
+                    x-on:submit="loading = true">
                     @csrf
                     @method('PUT')
 
@@ -161,7 +162,7 @@
                             Batal
                         </x-users.ui.user-button>
 
-                        <x-users.ui.user-button type="submit">
+                        <x-users.ui.user-button type="submit" x-bind:loading="loading">
                             Update Profil
                         </x-users.ui.user-button>
                     </div>

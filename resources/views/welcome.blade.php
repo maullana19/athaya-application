@@ -4,15 +4,14 @@
 
 @section('content-user')
 
-    <section
-        class=" flex justify-center lg:justify-between w-full max-w-6xl  items-center mx-auto px-3 lg:px-8 py-12 gap-12">
+    <section class=" flex justify-center lg:justify-between w-full max-w-4xl  items-center mx-auto px-3 lg:px-8 py-8 gap-12">
         {{-- Left Content --}}
         <div class="flex flex-col justify-center px-0 lg:px-4">
             <div class="space-y-3 lg:space-y-1 mb-12 lg:mb-6">
-                <h1 class="text-4xl mb-3 text-gray-800 font-bold tracking-wide">
-                    Selamat Datang di Layanan Pembayaran Siswa <span class="text-emerald-700">Paud Athaya</span>
+                <h1 class="text-4xl mb-3 text-gray-50 font-bold tracking-wide">
+                    Selamat Datang di Layanan Pembayaran Siswa <span class="text-sky-300 font-semibold">Paud Athaya</span>
                 </h1>
-                <p class="text-gray-700 font-semibold">
+                <p class="font-semibold text-gray-100">
                     Mudah, cepat, dan aman untuk mengelola pembayaran siswa. Mulai cek pembayaran siswa Anda sekarang!
                 </p>
             </div>
@@ -94,7 +93,7 @@
 
     </section>
 
-    <section class="w-full max-w-5xl mx-auto bg-white px-3 lg:px-8 py-5 border rounded-xl">
+    <section class="w-full max-w-4xl mx-auto bg-white px-3 lg:px-8 py-4 border rounded-xl">
         {{-- Dummy data kegiatan & pengumuman --}}
         @php
             $activities = [
@@ -130,8 +129,8 @@
         @endphp
 
         {{-- Section Kegiatan --}}
-        <div class="mt-6">
-            <h2 class="text-lg font-semibold text-emerald-700 mb-3">📸 Kegiatan Siswa</h2>
+        <div class="p-3">
+            <h2 class="text-lg font-semibold text-emerald-700 mb-4">📸 Kegiatan Siswa</h2>
             <div class="flex gap-3 overflow-x-auto pb-2">
                 @foreach ($activities as $activity)
                     <div class="min-w-[220px] bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">

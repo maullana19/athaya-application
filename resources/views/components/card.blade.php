@@ -2,20 +2,29 @@
     'title' => 'Title Card',
     'value' => '0',
     'subtitle' => false,
+    'variant' => 'default', // default, info, warning, danger
 ])
 
-<div class="rounded-2xl bg-white border border-gray-200 bg-red p-5 dark:border-gray-800 dark:bg-white/[0.03] md:p-6">
-    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800">
+@php
+    $variantClasses = [
+        'default' => 'bg-white border border-gray-200 dark:border-gray-800 dark:bg-white/[0.03]',
+        'info' => 'bg-brand-500 text-white',
+        'warning' => 'bg-warning-500 text-white',
+        'danger' => 'bg-error-500 text-white',
+    ];
+@endphp
+
+<div class="rounded-2xl p-5 md:p-6 {{ $variantClasses[$variant] ?? $variantClasses['default'] }}">
+    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gray-100/50 dark:bg-gray-800/50">
         @isset($icon)
             {{ $icon }}
         @endisset
-
     </div>
 
     <div class="mt-3 flex items-end justify-between">
         <div>
-            <span class="text-sm  dark:text-gray-400">{{ $title }}</span>
-            <h4 class="mt-2 text-title-xs font-semibold dark:text-white/90">
+            <h1 class="text-theme-xl text-gray-500 dark:text-gray-400">{{ $title }}</h1>
+            <h4 class="mt-2 text-title-xs font-semibold dark:text-white">
                 {{ $value }}
             </h4>
         </div>
@@ -26,6 +35,5 @@
                 {{ $subtitle }}
             </span>
         @endif
-
     </div>
 </div>

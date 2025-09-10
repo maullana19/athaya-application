@@ -23,7 +23,8 @@
             <!-- Session Status -->
             <x-auth-session-status class="mb-4" :status="session('status')" />
 
-            <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-5">
+            <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-5" x-data="{ loading: false }"
+                x-on:submit="loading = true">
                 @csrf
 
                 <!-- Email -->
@@ -61,8 +62,8 @@
 
                 <!-- Buttons -->
                 <div class="space-y-5 pt-4 flex flex-col ">
-                    <x-users.ui.user-button type="submit">
-                        {{ __('Masuk') }}
+                    <x-users.ui.user-button type="submit" x-bind:loading="loading" @click="loading = true;">
+                        Masuk
                     </x-users.ui.user-button>
 
                     <p class="text-gray-600 text-center">

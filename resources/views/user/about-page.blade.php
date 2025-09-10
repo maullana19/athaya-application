@@ -6,8 +6,8 @@
     <div class="min-h-screen p-5">
         {{-- Header --}}
         <div class="text-center mb-8">
-            <h1 class="text-2xl font-bold text-teal-700">Tentang Kami</h1>
-            <p class="text-gray-600 mt-2 text-sm">
+            <h1 class="text-2xl font-bold text-gray-100">Tentang Kami</h1>
+            <p class="text-gray-200 mt-2 text-sm">
                 Informasi singkat tentang aplikasi & tujuan dibuatnya.
             </p>
         </div>

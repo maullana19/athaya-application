@@ -20,9 +20,11 @@
         <h3 class="text-lg font-semibold text-gray-800">{{ $name }}</h3>
         <p class="text-sm text-gray-600">NISN: {{ $nisn }}</p>
 
-        <x-users.ui.user-button size="sm" href="{{ $detailUrl }}"
-            class="mt-2 inline-block px-3 py-1.5 text-sm rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition">
-            Lihat Detail
-        </x-users.ui.user-button>
+        <div class="flex justify-end">
+            <x-users.ui.user-button href="{{ $detailUrl }}" size="sm" variant="ghost">
+                Lihat Detail
+            </x-users.ui.user-button>
+        </div>
+
     </div>
 </div>

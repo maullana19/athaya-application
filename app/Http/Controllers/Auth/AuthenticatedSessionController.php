@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Log;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -31,6 +32,10 @@ class AuthenticatedSessionController extends Controller
                 'email' => __('auth.failed'),
             ]);
         }
+
+
+        Log::info('Login attempt', $request->only('email'));
+        Log::info('User logged in', ['user' => Auth::user()]);
 
         $request->session()->regenerate();
 

@@ -1,9 +1,11 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\Admin\AccountBankController;
 use App\Http\Controllers\Admin\BillController;
 use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\Content\ContentController;
 use App\Http\Controllers\Admin\ContentManagementController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LogActivityController;
@@ -12,14 +14,15 @@ use App\Http\Controllers\Admin\StudentDataController;
 use App\Http\Controllers\Admin\Profile\ProfileAdminController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\UserFullController;
-use App\Http\Controllers\ManualPaymentController;
+
+use App\Http\Controllers\User\ManualPaymentController;
 use App\Http\Controllers\User\AboutController;
 use App\Http\Controllers\User\HomePageController;
+use App\Http\Controllers\User\PostUserController;
 use App\Http\Controllers\User\StudentController;
 use App\Http\Controllers\User\UserProfileController;
+
 use App\Http\Controllers\WelcomeController;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
@@ -91,8 +94,15 @@ Route::middleware(['auth', 'role:administrator',])->group(function () {
         Route::delete('/{id}', [AccountBankController::class, 'destroy'])->name('destroy');
     });
 
+    Route::prefix('/administrator/category-post')->name('admin.category-post.')->group(function () {
+        Route::post('/', [ContentManagementController::class, 'addCategoryPost'])->name('addCategoryPost');
+    });
+
     Route::prefix('/administrator/content')->name('admin.content.')->group(function () {
         Route::get('/', [ContentManagementController::class, 'index'])->name('index');
+        Route::post('/', [ContentManagementController::class, 'store'])->name('store');
+        Route::put('/{id}', [ContentManagementController::class, 'update'])->name('update');
+        Route::delete('/{id}', [ContentManagementController::class, 'destroy'])->name('destroy');
     });
 
     // Log Activity Routes (READ-ONLY for security)
@@ -136,6 +146,11 @@ Route::middleware(['auth', 'verified', 'role:user', 'throttle:120,1'])->group(fu
         Route::post('/store', [ManualPaymentController::class, 'store'])->name('store');
         Route::get('/history/{id}', [ManualPaymentController::class, 'showHistoryPayment'])->name('show-history');
         Route::get('/history/{id}/download', [ManualPaymentController::class, 'download'])->name('download');
+    });
+
+    // Post Content Route User
+    Route::prefix('/information')->name('user.content.')->group(function () {
+        Route::get('/post/{id}', [PostUserController::class, 'show'])->name('show');
     });
 });
 

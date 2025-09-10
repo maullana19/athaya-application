@@ -1,15 +1,15 @@
-<header class="bg-white  sticky top-0 shadow z-50" x-data="{ open: false }">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-1">
+<header class="bg-emerald-600  sticky top-0 shadow z-50" x-data="{ open: false }">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-1">
         <div class="flex h-16 items-center justify-between">
 
             {{-- Logo --}}
-            <x-brand size="md" :showIcon="false" subtitle="Pembayaran Sekolah" href="{{ url('/') }}" />
+            <x-brand size="md" :showIcon="false" subtitle="Kalideres, Jakarta Barat" href="{{ url('/') }}" />
 
             {{-- Desktop Menu --}}
             <div class="md:flex md:items-center md:gap-12">
 
                 {{-- Navigation Links --}}
-                <nav aria-label="Global" class="hidden md:block">
+                <nav aria-label="Global" class="hidden md:block text-gray-50">
                     <ul class="flex items-center gap-6 text-sm">
                         <li>
                             <a href="{{ route('user.home.view') }}"
@@ -81,7 +81,7 @@
 
                 {{-- Mobile Toggle --}}
                 <div class="block md:hidden">
-                    <button @click="open = !open"
+                    <button onclick="document.getElementById('sidebar-mobiles').classList.toggle('-translate-x-full')"
                         class="rounded bg-gray-100 p-2 text-emerald-600 transition hover:text-emerald-800">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor" stroke-width="2">
@@ -93,50 +93,64 @@
         </div>
 
         {{-- Mobile Menu --}}
-        <nav x-show="open" x-transition class="md:hidden relative mt-2 mb-4 p-3 ">
-            <div class="flex flex-col space-y-4">
+        <div x-transition id="sidebar-mobiles"
+            class="fixed top-0 left-0 w-2/3 h-screen shadow-lg p-6 border-r  bg-gray-50 rounded-b-lg transform -translate-x-full transition-transform duration-300 ease-in-out">
+            <div class="flex flex-col">
+                <div class="mb-4">
+                    <a href="/" class="text-emerald-600 font-bold">
+                        Paud Athaya
+                    </a>
+                </div>
 
-                <a href="{{ route('user.home.view') }}"
-                    class="{{ request()->routeIs('user.home.view')
-                        ? 'font-semibold bg-emerald-600 w-full px-4 py-2 rounded text-white'
-                        : 'text-gray-800' }}">
-                    Home
-                </a>
+                <div class="space-y-4 flex flex-col mb-4">
+                    <a href="{{ route('user.home.view') }}"
+                        class="{{ request()->routeIs('user.home.view')
+                            ? 'font-semibold bg-emerald-600 w-full px-4 py-2 rounded-xl text-white'
+                            : 'text-gray-800' }}">
+                        Home
+                    </a>
 
-                <a href="{{ route('user.about.view') }}"
-                    class="{{ request()->routeIs('user.about.view')
-                        ? 'font-semibold bg-emerald-600 w-full px-4 py-2 rounded text-white'
-                        : 'text-gray-800' }}">
-                    Tentang
-                </a>
+                    <a href="{{ route('user.about.view') }}"
+                        class="{{ request()->routeIs('user.about.view')
+                            ? 'font-semibold bg-emerald-600 w-full px-4 py-2 rounded-xl text-white'
+                            : 'text-gray-800' }}">
+                        Tentang
+                    </a>
 
-                <a href="#" class="text-gray-800">Kegiatan</a>
+                </div>
 
                 @auth
-                    <div class="border-t pt-2 flex flex-col items-start gap-3 ">
+                    <div class="border-t pt-2 flex flex-col items-start gap-3 w-full">
                         <div
-                            class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 text-gray-700 font-semibold">
+                            class="flex items-center justify-center border w-14 h-14 bg-emerald-400 rounded-full text-gray-700 font-semibold">
                             @if (Auth::user()->profile_photo_url)
                                 <img src="{{ Auth::user()->profile_photo_url }}" alt="User Avatar"
-                                    class="w-10 h-10 object-cover rounded-full" />
+                                    class="w-10 h-10 object-cover rounded-full " />
                             @else
                                 {{ collect(explode(' ', Auth::user()->name))->map(fn($w) => substr($w, 0, 1))->join('') }}
                             @endif
                         </div>
 
-                        <div class="flex flex-col space-y-6 w-full">
+                        <div class="flex flex-col w-full space-y-5">
                             <p class="font-semibold text-gray-800">{{ Auth::user()->name }}</p>
 
-                            <x-users.ui.user-button variant="outline">
-                                <a href="{{ route('user.profile.show') }}" class="text-gray-700">Profil Saya</a>
+
+                            <x-users.ui.user-button class="w-full" variant="outline"
+                                href="{{ route('user.profile.show') }}">
+                                Profil Saya
                             </x-users.ui.user-button>
+
+
+
 
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <x-users.ui.user-button type="submit">
+                                <x-users.ui.user-button class="w-full" type="submit" variant="primary">
                                     Keluar
                                 </x-users.ui.user-button>
                             </form>
+
+
                         </div>
                     </div>
                 @else
@@ -150,6 +164,6 @@
                     </div>
                 @endauth
             </div>
-        </nav>
+        </div>
     </div>
 </header>

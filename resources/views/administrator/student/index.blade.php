@@ -235,7 +235,7 @@
                             </x-slot:icon>
 
                             <div
-                                class="p-6 grid sm:grid-cols-1 xl:grid-cols-2 gap-8 h-[372px] overflow-y-auto sh rounded-lg text-theme-xl">
+                                class="p-6 grid sm:grid-cols-1 xl:grid-cols-2 gap-8 h-[372px] overflow-y-auto rounded-lg text-theme-xl">
 
                                 <div x-data="{
                                     open: false,

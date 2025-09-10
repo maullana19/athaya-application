@@ -1,11 +1,10 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\User;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\ManualPayment;
-use Illuminate\Support\Facades\Auth;
-use App\Models\User;
 use App\Models\Bill;
 use App\Models\BankAccount;
 use Barryvdh\DomPDF\Facade\Pdf;

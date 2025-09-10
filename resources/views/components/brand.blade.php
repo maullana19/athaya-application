@@ -27,14 +27,13 @@
     @endif
 
     <span class="flex flex-col leading-tight">
-        <span class="font-semibold {{ $sz['title'] }}">
-            <span class="text-gray-700 ">Paud</span>
-            <span class="text-emerald-700">Athaya</span>
+        <span class="font-semibold {{ $sz['title'] }} text-white">
+            Paud Athaya
         </span>
 
         @if ($subtitle)
             {{-- Sembunyikan sub judul di layar kecil, tampilkan ≥md --}}
-            <span class="hidden md:inline text-gray-700 {{ $sz['subtitle'] }}">
+            <span class="hidden md:inline text-gray-300 {{ $sz['subtitle'] }}">
                 {{ $subtitle }}
             </span>
         @endif

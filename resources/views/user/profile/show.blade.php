@@ -3,34 +3,35 @@
 @section('title', 'Profile | ' . Auth::user()->name)
 
 @section('content-user')
-    <div class=" bg-gray-50 py-8">
-        {{-- Header --}}
-        <div class="flex justify-between items-center mb-8">
-            <div>
-                <x-users.ui.user-button size="sm" variant="secondary" href="{{ route('user.home.view') }}">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
-                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                            stroke-width="2" d="m14 7l-5 5l5 5" />
-                    </svg>
-                </x-users.ui.user-button>
-            </div>
+    <div class=" py-8">
 
+        {{-- Section navigation --}}
+        <div class="mb-12 px-4">
+            <x-users.ui.navigation-detail titleCenter="Profil saya" backUrl="{{ route('user.home.view') }}">
 
-            <h1 class="font-semibold text-xl text-gray-800">Profile</h1>
+                <div x-data="{ open: false }">
+                    <button @click="open = true" class="text-red-500">Hapus akun?</button>
 
-            <div x-data="{ open: false }" class="relative">
-                <x-users.ui.user-button type="button" size="sm" variant="secondary" @click="open = !open">
-                    ⋮
-                </x-users.ui.user-button>
+                    {{-- Modal --}}
+                    <div x-show="open" x-transition.opacity
+                        class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4"
+                        @click.self="open = false">
 
-                <div x-show="open" x-transition.opacity
-                    class="absolute right-0 mt-2 bg-white shadow-lg p-4 rounded-lg w-44 z-10">
-                    <div class="flex flex-col space-y-2">
-                        <a href="#" class="hover:text-emerald-600">✏️ Edit</a>
-                        <a href="#" class="text-red-500 hover:text-red-600">🗑️ Hapus</a>
+                        <div class="relative max-w-3xl w-full bg-white rounded-xl p-6">
+                            {{-- Tombol close --}}
+                            <x-users.ui.user-button class="absolute -right-3 -top-2" @click="open = false">
+                                ✕
+                            </x-users.ui.user-button>
+
+                            <div>
+                                <p>Untuk penghapusan akun, silahkan hubungi Paud Athaya, terima kasih.</p>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
-            </div>
+
+            </x-users.ui.navigation-detail>
         </div>
 
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -58,18 +59,11 @@
 
                             <!-- Quick Actions -->
                             <div class="mt-6 space-y-2">
-                                <x-users.ui.user-button href="{{ route('user.profile.edit') }}">
+                                <x-users.ui.user-button href="{{ route('user.profile.edit') }}" size="sm"
+                                    class="w-full">
                                     Edit Profil
                                 </x-users.ui.user-button>
 
-
-                                @if (!$profile)
-                                    <button type="button"
-                                        onclick="document.getElementById('create-profile-modal').classList.remove('hidden')"
-                                        class="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
-                                        Complete Profile
-                                    </button>
-                                @endif
                             </div>
                         </div>
                     </div>
@@ -153,13 +147,13 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                                     </svg>
-                                    <h4 class="text-lg font-medium text-gray-900 mb-2">Lengkapi profil anda</h4>
-                                    <p class="text-gray-600 mb-4">Add your personal information to complete your profile.
+                                    <h4 class="text-lg font-medium text-gray-600 mb-2">Lengkapi profil anda</h4>
+                                    <p class="text-gray-500 mb-4">Add your personal information to complete your profile.
                                     </p>
-                                    <a href="{{ route('user.profile.edit') }}"
-                                        class="inline-flex items-center px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors">
+                                    <x-users.ui.user-button href="{{ route('user.profile.edit') }}">
                                         Tambah informasi profil
-                                    </a>
+                                    </x-users.ui.user-button>
+
                                 </div>
                             @endif
                         </div>

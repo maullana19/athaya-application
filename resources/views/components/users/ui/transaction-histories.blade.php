@@ -1,6 +1,7 @@
 @props([
     'titleHistory' => 'Title History',
     'transferDates' => '22-2-2025',
+    'nominalTransfer' => 0,
     'status' => 'pending', // default status
     'detailUrl' => '#', // default link detail
 ])
@@ -39,14 +40,19 @@
         </div>
 
         {{-- Title & Subtitle --}}
-        <div class="flex flex-col flex-1 px-2">
-            <small class="font-medium">{{ $titleHistory }}</small>
+        <div class="flex flex-col flex-2 pl-2">
+            <small class="font-medium line-clamp-1">{{ $titleHistory }}</small>
+            <small>
+                Rp{{ number_format($nominalTransfer, 0, ',', '.') }}
+            </small>
             <small class="text-gray-500">{{ $current['text'] }}</small>
         </div>
 
         {{-- Date --}}
-        <div>
-            <small class="text-gray-400">{{ $transferDates }}</small>
+        <div class="text-end">
+            <small class="text-gray-400 text-wrap">
+                {{ $transferDates ? \Carbon\Carbon::parse($transferDates)->format('d M Y, H:i') : '-' }}
+            </small>
         </div>
     </div>
 </a>

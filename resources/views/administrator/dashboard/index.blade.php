@@ -7,18 +7,20 @@
     <div class="grid grid-cols-12 gap-4 md:gap-6">
         <div class="col-span-12 space-y-6 ">
             <div class="grid grid-rows-3 md:gap-6 xl:grid-cols-3 ">
-                <x-card title="Total Transaksi" value="Rp5.000.000">
+
+                <x-card title="Total Transaksi"
+                    value=" {{ 'Rp ' . number_format($totalPaymentManual, 0, ',', '.') ?? 'No Data' }}" variant="default">
                     <x-slot name="icon">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor" class=" dark:text-white">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
-
-
                     </x-slot>
                 </x-card>
-                <x-card title="Total Tagihan" value="  {{ 'Rp ' . number_format($totalBills, 0, ',', '.') ?? 'No Data' }}">
+
+                <x-card title="Total Tagihan" variant="default"
+                    value="{{ 'Rp ' . number_format($totalBills, 0, ',', '.') ?? 'No Data' }}">
                     <x-slot name="icon">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor" class="dark:text-white">
@@ -28,7 +30,8 @@
 
                     </x-slot>
                 </x-card>
-                <x-card title="Total Siswa" value="{{ $totalStudent }}">
+
+                <x-card title="Total Siswa" variant="default" value="{{ $totalStudent }}">
                     <x-slot name="icon">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor" class="dark:text-white">
@@ -38,6 +41,7 @@
 
                     </x-slot>
                 </x-card>
+
             </div>
         </div>
     </div>

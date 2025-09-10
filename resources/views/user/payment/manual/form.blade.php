@@ -1,6 +1,16 @@
 @extends('layouts.user')
 
 @section('content-user')
+    <div class="py-8">
+        <x-users.ui.navigation-detail titleCenter="Riwayat Transaksi" backUrl="{{ route('user.home.view') }}">
+            <div class="flex flex-col space-y-5">
+                <a href="#" class="text-emerald-600 font-medium hover:underline flex items-center gap-1">
+                    Bantuan
+                </a>
+            </div>
+        </x-users.ui.navigation-detail>
+    </div>
+
     <div class="max-w-md mx-auto p-6 bg-white shadow-lg rounded-2xl border">
         <h2 class="text-xl text-center font-semibold mb-4 text-gray-800">Upload Bukti Pembayaran</h2>
 
@@ -44,9 +54,36 @@
 
             {{-- Hidden fields --}}
             <input type="hidden" name="bill_id" value="{{ $bill->id }}">
-            <input type="hidden" name="amount" value="{{ $bill->amount }}">
             <input type="hidden" name="transfer_date" value="{{ now()->toDateTimeString() }}">
             <input type="hidden" name="sender_name" value="{{ auth()->user()->name ?? 'Anonim' }}">
+
+            <div x-data="{
+                rawValue: '',
+                get formatted() {
+                    if (!this.rawValue) return '';
+                    return new Intl.NumberFormat('id-ID').format(this.rawValue);
+                }
+            }">
+                <label for="amount" class="block font-medium text-gray-700 mb-2">
+                    Masukan nominal transfer
+                </label>
+
+                <div class="relative">
+                    <span class="absolute left-3 top-2 text-gray-600">Rp</span>
+                    <input type="text" x-bind:value="formatted" required
+                        x-on:input="
+                let val = $event.target.value.replace(/\D/g, '');
+                rawValue = val;
+            "
+                        class="w-full pl-10 bg-gray-100 rounded-lg border-gray-300 shadow-sm
+                   focus:border-emerald-500 focus:ring-emerald-500">
+                </div>
+
+                <!-- Hidden input buat dikirim ke server -->
+                <input type="hidden" name="amount" x-model="rawValue">
+            </div>
+
+
 
             {{-- Upload Proof --}}
             <div>
@@ -87,21 +124,44 @@
                 </div>
             </div>
 
-            {{-- Submit --}}
-            @if ($lastPayments && $lastPayments->status == 'pending')
-                <p class="text-yellow-600 text-sm mt-2 text-center">Bukti sedang menunggu verifikasi admin, mohon menunggu
-                    dan cek berkala dimenu riwayat pembayaran.</p>
-                <br>
-                <x-users.ui.user-button href="{{ route('user.home.view') }}">
-                    Kembali
-                </x-users.ui.user-button>
-            @elseif ($lastPayments && $lastPayments->status == 'verified')
-                <p class="text-green-600 text-sm mt-2 text-center">Pembayaran sudah diverifikasi.</p>
-            @else
-                <x-users.ui.user-button type="submit">
+            {{-- Status tagihan utama --}}
+            @if ($bill->status == 'installment')
+                {{-- Lagi nyicil --}}
+                @if ($lastPayments && $lastPayments->status == 'pending')
+                    <p class="text-yellow-600 text-sm mt-2 text-center">
+                        Cicilan sedang menunggu verifikasi admin, mohon menunggu dan cek berkala di menu riwayat pembayaran.
+                    </p>
+                    <br>
+                    <x-users.ui.user-button href="{{ route('user.home.view') }}" variant="outline" class="w-full">
+                        Kembali
+                    </x-users.ui.user-button>
+                @elseif ($lastPayments && $lastPayments->status == 'verified')
+                    <p class="text-green-600 text-sm mt-2 text-center">
+                        Cicilan terakhir sudah diverifikasi. Silakan lanjutkan pembayaran berikutnya. untuk informasi sisa
+                        tagihan silahkan cek dimenu pembayaran.
+                    </p>
+                    <x-users.ui.user-button type="submit" variant="primary" class="w-full">
+                        Bayar Cicilan Selanjutnya
+                    </x-users.ui.user-button>
+                @else
+                    <x-users.ui.user-button type="submit" variant="primary" class="w-full">
+                        Kirim Bukti Cicilan
+                    </x-users.ui.user-button>
+                @endif
+            @elseif ($bill->status == 'unpaid')
+                <x-users.ui.user-button type="submit" variant="primary" class="w-full">
                     Kirim Bukti Pembayaran
                 </x-users.ui.user-button>
+            @elseif ($bill->status == 'paid')
+                <p class="text-green-600 text-sm mt-2 text-center">
+                    Selamat, tagihan sudah lunas 🎉
+                </p>
+            @elseif ($bill->status == 'expired')
+                <p class="text-red-600 text-sm mt-2 text-center">
+                    Tagihan sudah kadaluarsa ❌
+                </p>
             @endif
+
 
 
         </form>

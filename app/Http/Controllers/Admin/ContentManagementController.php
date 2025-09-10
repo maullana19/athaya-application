@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Post;
+use App\Models\PostCategory;
 use Illuminate\Http\Request;
 
 class ContentManagementController extends Controller
@@ -12,13 +13,15 @@ class ContentManagementController extends Controller
     {
         $search = $request->input('search');
 
-        $dataPost = Post::with('category') // eager load kategori
+        $dataPostCategory = PostCategory::all();
+
+        $dataPost = Post::with('category_posting') // eager load kategori
             ->when($search, function ($query, $search) {
                 $query->where('title', 'like', "%{$search}%")
                     ->orWhere('slug', 'like', "%{$search}%");
             })->latest()->paginate(10);
 
-        return view('administrator.content.index', compact('dataPost'));
+        return view('administrator.content.index', compact('dataPost', 'dataPostCategory'));
     }
 
     public function store(Request $request)
@@ -39,7 +42,6 @@ class ContentManagementController extends Controller
         }
 
         Post::create($data);
-
 
         return redirect()->back()->with('success', 'Content Berhasil Ditambahkan');
     }
@@ -75,5 +77,37 @@ class ContentManagementController extends Controller
         $post->delete();
 
         return redirect()->back()->with('success', 'Content berhasil dihapus.');
+    }
+
+    // FOR CATEGORY POST
+    public function addCategoryPost(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'slug' => 'required|string|unique:posts,slug',
+        ]);
+
+        $data = $request->only(['name', 'slug']);
+
+        PostCategory::create($data);
+
+
+        return redirect()->back()->with('success', 'Kategori Post Berhasil Ditambahkan');
+    }
+
+    public function updateCategoryPost(Request $request, $id)
+    {
+        $postCategory = Post::findOrFail($id);
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'slug' => 'required|string|unique:posts,slug',
+        ]);
+
+        $data = $request->only(['name', 'slug',]);
+
+        $postCategory->update($data);
+
+        return redirect()->back()->with('success', 'Kategori Post Berhasil Diubah');
     }
 }
