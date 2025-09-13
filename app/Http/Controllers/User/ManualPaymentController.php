@@ -14,7 +14,13 @@ class ManualPaymentController extends Controller
     public function form($billId)
     {
         $bill = Bill::with('student')->findOrFail($billId);
+
+        if ($bill->status === 'paid') {
+            return back()->with('error', 'Tagihan ini sudah lunas.');
+        }
+
         $bankAccounts = BankAccount::where('status', 'active')->get();
+
         $lastPayments = ManualPayment::where('bill_id', $bill->id)->latest()->first();
 
 
@@ -27,20 +33,34 @@ class ManualPaymentController extends Controller
             'bill_id' => 'required|exists:bills,id',
             'amount' => 'required|numeric|min:1000',
             'transfer_date' => 'required|date',
-            'proof' => 'nullable|image|mimes:jpg,png,jpeg|max:2048',
+            'proof' => 'required|image|mimes:jpg,png,jpeg|max:2048',
         ]);
 
-        // Cek apakah ada pembayaran yang masih pending untuk bill ini
-        $existingPayment = ManualPayment::where('bill_id', $request->bill_id)->where('status', 'pending')->first();
+        // Ambil data tagihan
+        $bill = Bill::with('student')->findOrFail($request->bill_id);
+
+        // Cek apakah sudah lunas
+        if ($bill->status === 'paid') {
+            return back()->with('error', 'Tagihan ini sudah lunas.');
+        }
+
+        // Cek apakah sudah ada pembayaran pending
+        $existingPayment = ManualPayment::where('bill_id', $bill->id)
+            ->where('status', 'pending')
+            ->first();
 
         if ($existingPayment) {
             return back()->with('error', 'Bukti pembayaran sudah dikirim. Mohon tunggu verifikasi admin.');
         }
 
         $proofPath = null;
+
         if ($request->hasFile('proof')) {
-            $proofPath = $request->file('proof')->store('manual_proofs', 'public');
+            $extension = $request->file('proof')->getClientOriginalExtension();
+            $filename = "bill-{$bill->id}-" . time() . ".{$extension}";
+            $proofPath = $request->file('proof')->storeAs('manual_proofs', $filename, 'public');
         }
+
 
         $payment = ManualPayment::create([
             'bill_id' => $request->bill_id,
@@ -50,7 +70,9 @@ class ManualPaymentController extends Controller
             'status' => 'pending',
         ]);
 
-        return back()->with('success', 'Bukti pembayaran berhasil dikirim. Tunggu validasi admin.');
+        return redirect()
+            ->route('user.payment.show-history', $payment->id)
+            ->with('success', 'Bukti pembayaran berhasil dikirim. Tunggu validasi admin.');
     }
 
     public function showHistoryPayment($id)

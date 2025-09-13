@@ -15,9 +15,10 @@
 
     $variants = [
         'primary' => 'bg-brand-500 text-white hover:bg-brand-600 shadow-theme-xs',
-        'secondary' => 'bg-gray-100 text-gray-800 hover:bg-gray-200',
-        'danger' => 'bg-error-500 text-white hover:bg-error-600',
-        'success' => 'bg-success-500 text-white hover:bg-success-600',
+        'secondary' => 'bg-gray-100 text-gray-800 hover:bg-gray-200 shadow-theme-xs',
+        'danger' => 'bg-error-500 text-white hover:bg-error-600 shadow-theme-xs',
+        'success' => 'bg-success-500 text-white hover:bg-success-600 shadow-theme-xs',
+        'outlined' => 'bg-gray-50 text-gray-700 border border-gray-300 dark:text-gray-100 shadow-theme-xs',
     ];
 
     $finalClass = "{$base} {$sizes[$size]} {$variants[$variant]}";

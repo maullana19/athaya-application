@@ -37,6 +37,14 @@
                 {{ $buttonAction ?? '' }}
             </div>
 
+            <div>
+                {{ $buttonDeleteAll ?? '' }}
+            </div>
+
+            <div>
+                {{ $buttonExport ?? '' }}
+            </div>
+
         </div>
 
     </div>

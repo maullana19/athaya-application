@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->string('name_student');
             $table->string('code_student')->nullable();
-            $table->string('nisn')->unique();
+            $table->string('nisn')->nullable();
             $table->string('place_of_birth')->nullable();
             $table->date('date_of_birth');
             $table->enum('gender', ['l', 'p'])->default('l');

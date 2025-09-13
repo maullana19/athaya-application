@@ -62,6 +62,6 @@ class AuthenticatedSessionController extends Controller
 
         session()->flash('success', 'Anda telah logout!');
 
-        return redirect('/');
+        return redirect('login');
     }
 }

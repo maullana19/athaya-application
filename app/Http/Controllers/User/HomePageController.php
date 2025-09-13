@@ -20,7 +20,10 @@ class HomePageController extends Controller
         // Ambil semua manual payment dari bills milik user
         $manualPayments = ManualPayment::whereHas('bill.student', function ($query) use ($user) {
             $query->where('user_id', $user->id);
-        })->with(['bill.service', 'bill.student', 'verifiedBy'])->latest()->get();
+        })->with(['bill.service', 'bill.student', 'verifiedBy'])->latest()->get()->groupBy(function ($item) {
+            // Group berdasarkan tanggal (misal: 07 Sep 2025)
+            return $item->created_at->format('d M Y');
+        });
 
         // Get bills through students
         $bills = Bill::whereHas('student', function ($query) use ($user) {

@@ -2,7 +2,7 @@
 
 @section('content-user')
     <div class="py-8">
-        <x-users.ui.navigation-detail titleCenter="Riwayat Transaksi" backUrl="{{ route('user.home.view') }}">
+        <x-users.ui.navigation-detail titleCenter="Formulir Pembayaran" backUrl="{{ route('user.home.view') }}">
             <div class="flex flex-col space-y-5">
                 <a href="#" class="text-emerald-600 font-medium hover:underline flex items-center gap-1">
                     Bantuan
@@ -11,8 +11,8 @@
         </x-users.ui.navigation-detail>
     </div>
 
-    <div class="max-w-md mx-auto p-6 bg-white shadow-lg rounded-2xl border">
-        <h2 class="text-xl text-center font-semibold mb-4 text-gray-800">Upload Bukti Pembayaran</h2>
+    <div class="max-w-md mx-auto p-6 bg-white shadow-lg rounded-2xl border mb-6">
+        <h2 class="text-xl text-center font-semibold mb-4 text-gray-800">Form Pembayaran</h2>
 
         {{-- Info Siswa & Tagihan --}}
         <div class="mb-4">
@@ -26,7 +26,42 @@
         <div class="mb-4">
             <p class="text-sm text-gray-600">Jumlah Tagihan:</p>
             <p class="font-bold text-gray-900 text-lg">Rp {{ number_format($bill->amount, 0, ',', '.') }}</p>
+
         </div>
+        <div class="mb-4">
+            <p class="text-sm text-gray-600">Periode bayar hingga:</p>
+            <p class="font-bold text-gray-900 text-lg italic"> {{ \Carbon\Carbon::parse($bill->end_date)->format('d M Y') }}
+            </p>
+
+        </div>
+        @if ($bill->status == 'installment')
+            <div class=" border-t py-2">
+                <div class="mb-4">
+                    <p class="text-sm text-gray-600">Pembayaran:</p>
+                    <p class="font-bold text-gray-800 text-lg">
+                        {{ $bill->status === 'installment' ? 'Menyicil' : 'installments' }}</p>
+                </div>
+                <div class="mb-4">
+                    <p class="text-sm text-gray-600">Terbayar:</p>
+                    <p class="font-bold text-green-700 text-lg">
+                        Rp {{ number_format($bill->paid_amount, 0, ',', '.') }}
+                    </p>
+                </div>
+                <div class="mb-4">
+                    <p class="text-sm text-gray-600">Tanggal bayar terakhir:</p>
+                    <p class="font-bold text-lg italic">
+                        {{ \Carbon\Carbon::parse($bill->updated_at)->format('d M Y') }}
+                    </p>
+                </div>
+                <div class="mb-4">
+                    <p class="text-sm text-gray-600">Sisa Tagihan:</p>
+                    <p class="font-bold text-red-700 text-lg">Rp {{ number_format($bill->remaining_amount, 0, ',', '.') }}
+                    </p>
+                </div>
+            </div>
+        @endif
+
+        <hr class="my-2" />
 
         {{-- Daftar Rekening Tujuan --}}
         <div class="mb-6">
@@ -34,16 +69,7 @@
 
             <div>
                 @foreach ($bankAccounts as $bank)
-                    <div
-                        class="space-y-3 bg-gradient-to-r from-green-100 uppercase to-emerald-300 border rounded-xl shadow p-4">
-                        <p class=" text-lg text-gray-800">{{ $bank->bank_name }}</p>
-                        <p class="text-gray-900 font-semibold">
-                            {{ $bank->account_number }}
-                        </p>
-                        <p class="text-sm text-gray-700">
-                            a.n <span class="font-medium">{{ $bank->account_name }}</span>
-                        </p>
-                    </div>
+                    <x-users.ui.wallet-card :nameBank="$bank->bank_name" :accountNumber="$bank->account_number" :accountName="$bank->account_name" />
                 @endforeach
             </div>
         </div>
@@ -119,7 +145,7 @@
                 </div>
 
                 <div>
-                    <small class="text-gray-500">*Pastikan gambar yang diupload hanya berupa resi transfer bank
+                    <small class="text-gray-500">*Pastikan gambar yang diupload hanya berupa bukti transfer bank
                         anda.</small>
                 </div>
             </div>
@@ -161,8 +187,6 @@
                     Tagihan sudah kadaluarsa ❌
                 </p>
             @endif
-
-
 
         </form>
     </div>

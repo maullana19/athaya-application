@@ -34,7 +34,7 @@ class ContentManagementController extends Controller
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
-        $data = $request->only(['title', 'slug', 'content', 'category_post']);
+        $data = $request->only(['title', 'slug', 'content', 'category_post', 'thumbnail']);
 
         // upload thumbnail jika ada
         if ($request->hasFile('thumbnail')) {

@@ -27,6 +27,15 @@
 
         </x-slot>
 
+        <x-slot name="buttonDeleteAll">
+            <form action="{{ route('admin.log-activity.destroyAll') }}" method="POST"
+                onsubmit="return confirm('Yakin hapus semua data log??')">
+                @csrf
+                @method('DELETE')
+                <x-button-primary type="submit" variant="danger">Hapus Semua</x-button-primary>
+            </form>
+        </x-slot>
+
         @forelse ($logs as $log)
             <tr>
                 {{-- No --}}

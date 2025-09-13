@@ -27,7 +27,7 @@
                     <div class="space-y-4 scroll-mt-48" id="students">
 
                         @forelse ($registeredStudents as $student)
-                            <x-users.ui.student-card :name="$student->name_student" :nisn="$student->nisn" :photo="$student->images_src ? asset('storage/' . $student->images_src) : null"
+                            <x-users.ui.student-card :nameStudent="$student->name_student" :codeStudent="$student->code_student" :photoStudent="$student->images_src ? asset('storage/' . $student->images_src) : null"
                                 detailUrl="{{ route('user.student.show', $student->id) }}" />
                         @empty
                             <div class=" flex flex-col gap-1 justify-center items-center text-gray-500">
@@ -57,8 +57,8 @@
                 {{-- Card Bills --}}
                 <x-users.ui.collapsible-card title="Tagihan Siswa" open="true">
                     @if ($bills->count() > 0)
-                        <div class="max-h-96 overflow-y-auto pr-4 space-y-4 scroll-mt-48" id="billings">
-                            <div class="flex justify-between items-center py-3">
+                        <div class="max-h-96 overflow-y-auto pr-4 py-3 space-y-6 scroll-mt-48" id="billings">
+                            <div class="flex justify-between items-center">
                                 <p class="text-gray-600">List tagihan</p>
                                 <p class="text-emerald-600"><span
                                         class="bg-sky-600 text-white rounded-full px-2 py-1">{{ $bills->count() }}</span>
@@ -135,32 +135,35 @@
                 <x-users.ui.collapsible-card title="Riwayat Transaksi" open="true">
                     <div class="max-h-96 overflow-y-auto pr-4 space-y-2 scroll-mt-48" id="history-payment">
 
-                        @forelse ($manualPayments as $historyPayment)
-                            <x-users.ui.transaction-histories
-                                titleHistory="{{ $historyPayment->bill->service->name_service }}"
-                                transferDates="{{ $historyPayment->created_at }}" status="{{ $historyPayment->status }}"
-                                detailUrl="{{ route('user.payment.show-history', $historyPayment->id) }}"
-                                nominalTransfer="{{ $historyPayment->amount }}" />
-                        @empty
-
-                            <div class=" flex flex-col gap-1 justify-center items-center text-gray-500">
-                                <div>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44"
-                                        viewBox="0 0 24 24">
-                                        <g fill="none">
-                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                                stroke-width="1.5" d="M12 8v4l2.5 2.5" />
-                                            <path fill="currentColor"
-                                                d="m5.604 5.604l-.53-.53zM4.338 6.871l-.75.003a.75.75 0 0 0 .746.747zm2.542.762a.75.75 0 1 0 .007-1.5zM5.075 4.321a.75.75 0 1 0-1.5.008zm-1.248 6.464a.75.75 0 1 0-1.486-.204zm15.035-5.647c-3.82-3.82-9.993-3.86-13.788-.064l1.06 1.06c3.2-3.199 8.423-3.18 11.668.064zM5.138 18.862c3.82 3.82 9.993 3.86 13.788.064l-1.06-1.06c-3.2 3.199-8.423 3.18-11.668-.064zm13.788.064c3.795-3.795 3.756-9.968-.064-13.788l-1.06 1.06c3.244 3.245 3.263 8.468.064 11.668zM5.074 5.074L3.807 6.34L4.868 7.4l1.266-1.266zm-.74 2.547l2.546.012l.007-1.5l-2.545-.012zm.754-.754L5.075 4.32l-1.5.008l.013 2.545zM2.34 10.58a9.81 9.81 0 0 0 2.797 8.281l1.06-1.06a8.31 8.31 0 0 1-2.371-7.017z" />
-                                        </g>
-                                    </svg>
+                        @forelse ($manualPayments as $date => $payments)
+                            <div class="mb-4">
+                                {{-- Header tanggal --}}
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="flex-1 border-t border-gray-300 "></div>
+                                    <span class="text-m font-medium text-gray-500  px-2">
+                                        {{ $date }}
+                                    </span>
+                                    <div class="flex-1 border-t border-gray-300 "></div>
                                 </div>
-                                <p>
-                                    Belum ada riwayat transaksi.
-                                </p>
-                                <small>Informasi mengenai riwayat pembayaran akan tampil disini.</small>
+
+                                {{-- List transaksi per tanggal --}}
+                                <div class="space-y-2">
+                                    @foreach ($payments as $historyPayment)
+                                        <x-users.ui.transaction-histories
+                                            titleHistory="{{ $historyPayment->bill->service->name_service }}"
+                                            transferDates="{{ $historyPayment->created_at->format('H:i') }}"
+                                            status="{{ $historyPayment->status }}"
+                                            detailUrl="{{ route('user.payment.show-history', $historyPayment->id) }}"
+                                            nominalTransfer="{{ $historyPayment->amount }}" />
+                                    @endforeach
+                                </div>
+                            </div>
+                        @empty
+                            <div class="text-gray-500 text-center">
+                                Belum ada riwayat transaksi.
                             </div>
                         @endforelse
+
                     </div>
                 </x-users.ui.collapsible-card>
             </div>
@@ -192,10 +195,10 @@
             </h1>
             <div class="flex gap-3 overflow-x-auto py-3 px-1">
                 @forelse ($contentPost as $listPost)
-                    <x-users.ui.information-card :titlePost="$listPost->title" :datePost="$listPost->created_at" :contentPost="$listPost->content"
+                    <x-users.ui.information-card :imgPostUrl="$listPost->thumbnail" :titlePost="$listPost->title" :datePost="$listPost->created_at" :contentPost="$listPost->content"
                         :urlPost="route('user.content.show', $listPost->id)" />
                 @empty
-                    <p>Tidak ada informasi apapun.</p>
+                    <p class="text-center text-gray-500">Belum ada informasi apapun.</p>
                 @endforelse
             </div>
         </div>

@@ -185,6 +185,21 @@
             </x-modal-default>
         </x-slot>
 
+        <x-slot name="buttonDeleteAll">
+            <form action="{{ route('admin.student.destroyAll') }}" method="POST"
+                onsubmit="return confirm('Yakin hapus semua data siswa?, silahkan backup terlebih dahulu agar data lama tersimpan.')">
+                @csrf
+                @method('DELETE')
+                <x-button-primary type="submit" variant="danger">Hapus Semua</x-button-primary>
+            </form>
+        </x-slot>
+
+        <x-slot name="buttonExport">
+            <a href="{{ route('admin.student.export') }}">
+                <x-button-primary variant="outlined">Export </x-button-primary>
+            </a>
+        </x-slot>
+
 
         @foreach ($dataStudent as $index => $listStudent)
             <tr>
@@ -288,6 +303,15 @@
                                         value="{{ old('nisn', $listStudent->nisn ?? '') }}"
                                         class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
                                         maxlength="10" required>
+                                </div>
+
+                                {{-- NIS --}}
+                                <div>
+                                    <label for="code_student" class="block mb-2  font-medium text-gray-700">NIS</label>
+                                    <input type="text" name="code_student" id="code_student"
+                                        value="{{ old('code_student', $listStudent->code_student ?? '') }}"
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"
+                                        required>
                                 </div>
 
                                 {{-- Tempat Lahir --}}

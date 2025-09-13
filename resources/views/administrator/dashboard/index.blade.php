@@ -4,7 +4,7 @@
 
 @section('content')
 
-    <div class="grid grid-cols-12 gap-4 md:gap-6">
+    <div class="grid grid-cols-12 gap-4 md:gap-6 mb-6">
         <div class="col-span-12 space-y-6 ">
             <div class="grid grid-rows-3 md:gap-6 xl:grid-cols-3 ">
 
@@ -45,5 +45,6 @@
             </div>
         </div>
     </div>
+
 
 @endsection

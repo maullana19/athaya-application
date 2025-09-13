@@ -14,15 +14,15 @@ class WelcomeController extends Controller
 
     public function searchAjax(Request $request)
     {
-        $nisn = $request->query('nisn');
+        $codeStudent = $request->query('code_student');
 
-        if (empty($nisn)) {
+        if (empty($codeStudent)) {
             return response()->json([]);
         }
 
         $bills = Bill::with(['student', 'service'])
-            ->whereHas('student', function ($query) use ($nisn) {
-                $query->where('nisn', $nisn);
+            ->whereHas('student', function ($query) use ($codeStudent) {
+                $query->where('code_student', $codeStudent);
             })
             ->whereIn('status', ['unpaid', 'installment'])
             ->where('end_date', '>=', now())

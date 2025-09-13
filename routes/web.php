@@ -23,12 +23,14 @@ use App\Http\Controllers\User\StudentController;
 use App\Http\Controllers\User\UserProfileController;
 
 use App\Http\Controllers\WelcomeController;
+use Maatwebsite\Excel\Row;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::middleware(['auth', 'role:administrator',])->group(function () {
+// ADMINISTRATOR ROUTE
+Route::middleware(['auth', 'role:administrator'])->group(function () {
     // Dashboard Admin Route
     Route::get('/administrator/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard.index');
 
@@ -59,31 +61,44 @@ Route::middleware(['auth', 'role:administrator',])->group(function () {
     Route::prefix('/administrator/bills')->name('admin.bill.')->group(function () {
         Route::get('/', [BillController::class, 'index'])->name('index');
         Route::post('/', [BillController::class, 'store'])->name('store');
-        Route::put('/{id}', [BillController::class, 'update'])->name('update');
+        Route::get('/export', [BillController::class, 'exportExcel'])->name('export');
+
+        // Gunakan 'all' sebagai parameter khusus
+        Route::delete('/all', [BillController::class, 'destroyAll'])->name('destroyAll');
+
+        // Route dengan UUID pattern untuk memastikan tidak conflict
+        Route::put('/{id}', [BillController::class, 'update'])->name('update')->where('id', '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}');
         Route::put('/{bill}/update-status', [BillController::class, 'updateStatus'])->name('updateStatus');
-        Route::delete('/{id}', [BillController::class, 'destroy'])->name('destroy');
+        Route::delete('/{id}', [BillController::class, 'destroy'])->name('destroy')->where('id', '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}');
     });
 
     Route::prefix('/administrator/payments')->name('admin.payment.')->group(function () {
         Route::get('/', [PaymentManualsController::class, 'index'])->name('index');
         Route::post('/', [PaymentManualsController::class, 'store'])->name('store');
+        // DELETE ALL DATA PAYMENTS
+        Route::delete('/delete-all', [PaymentManualsController::class, 'destroyAll'])->name('destroyAll');
         Route::put('/{id}', [PaymentManualsController::class, 'update'])->name('update');
         Route::delete('/{id}', [PaymentManualsController::class, 'destroy'])->name('destroy');
-
         Route::put('/{manualPayment}/status-update', [PaymentManualsController::class, 'updateStatus'])->name('updateStatus');
+        Route::get('/export', [PaymentManualsController::class, 'exportExcel'])->name('export');
     });
 
     // Student Management Routes
     Route::prefix('/administrator/students')->name('admin.student.')->group(function () {
         Route::get('/', [StudentDataController::class, 'index'])->name('index');
         Route::post('/', [StudentDataController::class, 'store'])->name('store');
+        // DELETE ALL DATA
+        Route::delete('/delete-all', [StudentDataController::class, 'destroyAll'])->name('destroyAll');
         Route::put('/{id}', [StudentDataController::class, 'update'])->name('update');
         Route::delete('/{id}', [StudentDataController::class, 'destroy'])->name('destroy');
+        Route::get('/export', [StudentDataController::class, 'exportExcel'])->name('export');
     });
 
     // User Management Routes
     Route::prefix('/administrator/users')->name('admin.user.')->group(function () {
         Route::get('/', [UserFullController::class, 'index'])->name('index');
+        Route::delete('/{id}', [UserFullController::class, 'destroy'])->name('destroy');
+        Route::get('/export', [UserFullController::class, 'exportExcel'])->name('export');
     });
 
     // Account Bank Routes
@@ -108,12 +123,13 @@ Route::middleware(['auth', 'role:administrator',])->group(function () {
     // Log Activity Routes (READ-ONLY for security)
     Route::prefix('/administrator/logs')->name('admin.log-activity.')->group(function () {
         Route::get('/', [LogActivityController::class, 'index'])->name('view');
+        Route::delete('/delete-all', [LogActivityController::class, 'destroyAll'])->name('destroyAll');
         Route::get('/{log}', [LogActivityController::class, 'show'])->name('show');
     });
 });
 
 // USER ROUTE
-Route::middleware(['auth', 'verified', 'role:user', 'throttle:120,1'])->group(function () {
+Route::middleware(['auth', 'verified', 'role:user'])->group(function () {
 
     // Profile
     Route::prefix('/profile')->name('user.profile.')->group(function () {

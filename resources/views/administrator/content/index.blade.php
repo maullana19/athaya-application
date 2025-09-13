@@ -113,11 +113,11 @@
     </div>
 
     {{-- CONTENT POST --}}
-    <x-datatable :data="$dataPost" :title="'Data Content'" :columns="['NO', 'JUDUL', 'ISI CONTENT', 'TGL POST', 'DIUPDATE TGL', 'ACTION']">
+    <x-datatable :data="$dataPost" :title="'Data Content'" :columns="['NO', 'JUDUL', 'ISI CONTENT', 'TGL POST', 'FOTO/GAMBAR', 'DIUPDATE TGL', 'ACTION']">
         {{-- Add Data Content --}}
         <x-slot name="buttonAction">
             <x-modal-default id="modal-add-content" title="Tambah Konten" buttonText="+ Content" saveText="Simpan"
-                :showSave="true" action="{{ route('admin.content.store') }}" method="POST">
+                :showSave="true" action="{{ route('admin.content.store') }}" method="POST" enctype="multipart/form-data">
 
                 <div class="p-6 mt-6 h-[372px] overflow-y-auto text-theme-xl">
 
@@ -148,8 +148,8 @@
                             {{-- Icon dropdown --}}
                             <span
                                 class="pointer-events-none absolute top-1/2 right-4 z-30 -translate-y-1/2 text-gray-500 dark:text-gray-400">
-                                <svg class="stroke-current" width="20" height="20" viewBox="0 0 20 20" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
+                                <svg class="stroke-current" width="20" height="20" viewBox="0 0 20 20"
+                                    fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M4.79175 7.396L10.0001 12.6043L15.2084 7.396" stroke=""
                                         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
@@ -175,11 +175,20 @@
                             required>
                     </div>
 
-                    <div>
+                    <div class="mb-4">
                         <label for="content" class="block mb-2 font-medium text-gray-800 dark:text-gray-400">Isi
                             Content</label>
                         <textarea name="content" id="content" rows="4" required
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-brand-300"></textarea>
+                    </div>
+
+
+                    <div>
+                        <label class="mb-1.5 block font-medium text-gray-700 dark:text-gray-400">
+                            Upload Foto
+                        </label>
+                        <input type="file" name="thumbnail"
+                            class="focus:border-ring-brand-300 shadow-theme-xs focus:file:ring-brand-300 h-11 w-full overflow-hidden rounded-lg border border-gray-300 bg-transparent text-gray-500 transition-colors file:mr-5 file:border-collapse file:cursor-pointer file:rounded-l-lg file:border-0 file:border-r file:border-solid file:border-gray-200 file:bg-gray-50 file:py-3 file:pr-3 file:pl-3.5 file:text-sm file:text-gray-700 placeholder:text-gray-400 hover:file:bg-gray-100 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400 dark:text-white/90 dark:file:border-gray-800 dark:file:bg-white/[0.03] dark:file:text-gray-400 dark:placeholder:text-gray-400" />
                     </div>
                 </div>
 
@@ -215,6 +224,16 @@
                         </div>
                     </div>
                 </td>
+
+                <td class="py-3 pr-5 sm:pr-5">
+                    <a href="{{ asset('storage/' . $listPost->thumbnail) }}" target="__blank">
+                        <img src="{{ asset('storage/' . $listPost->thumbnail) }}"
+                            class="h-12 w-12 text-theme-sm text-gray-700 dark:text-gray-400" />
+                    </a>
+
+
+                </td>
+
                 <td class="py-3 pr-5 sm:pr-5">
                     <div class="col-span-3 flex items-center">
                         <div class="flex items-center gap-3">
@@ -224,6 +243,7 @@
                         </div>
                     </div>
                 </td>
+
                 <td class="py-3 pr-5 sm:pr-5">
                     <div class="col-span-3 flex items-center">
                         <div class="flex items-center gap-3">

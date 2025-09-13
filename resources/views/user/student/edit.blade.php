@@ -7,7 +7,7 @@
         <h1 class="text-2xl font-bold mb-6 text-center text-gray-800">- Form edit data siswa -</h1>
 
         <form action="{{ route('user.student.update', $student->id) }}" method="POST" enctype="multipart/form-data"
-            class="space-y-5">
+            class="space-y-5" x-data="{ loading: false }" x-on:submit="loading = true">
             @csrf
             @method('PUT')
 
@@ -145,10 +145,10 @@
 
             {{-- Tombol --}}
             <div class="flex justify-between gap-5 mt-6">
-                <x-users.ui.user-button variant="outline" href="{{ route('user.home.view') }}">
+                <x-users.ui.user-button class="w-full" variant="outline" href="{{ route('user.home.view') }}">
                     Batal
                 </x-users.ui.user-button>
-                <x-users.ui.user-button type="submit">
+                <x-users.ui.user-button class="w-full" type="submit" x-bind:loading="loading" @click="loading = true;">
                     Simpan
                 </x-users.ui.user-button>
 

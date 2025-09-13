@@ -19,7 +19,7 @@ class BillSeeder extends Seeder
         $student = Student::first();
 
         Bill::create([
-            'amount' => 350000,
+            'amount' => 100000,
             'paid_amount' => 0,
             'remaining_amount' => 0,
             'start_date' => '2025-07-22',

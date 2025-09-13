@@ -3,7 +3,38 @@
 @section('title', 'Form Pendaftaran Siswa')
 
 @section('content-user')
-    <div class="max-w-md mx-auto bg-white shadow-2xl rounded-2xl px-4 py-12">
+    {{-- Section navigation --}}
+    <div class="mb-4 px-4 py-8">
+        <x-users.ui.navigation-detail titleCenter="Pendaftaran Siswa" backUrl="{{ route('user.home.view') }}">
+
+            <div x-data="{ open: false }">
+                <button @click="open = true">Bantuan</button>
+
+                {{-- Modal --}}
+                <div x-show="open" x-transition.opacity
+                    class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4"
+                    @click.self="open = false">
+
+                    <div class="relative max-w-3xl w-full bg-white rounded-xl p-6">
+                        {{-- Tombol close --}}
+                        <x-users.ui.user-button class="absolute -right-3 -top-2" @click="open = false">
+                            ✕
+                        </x-users.ui.user-button>
+
+                        <div>
+                            <p>Untuk bantuan dalam pendaftaran siswa, jika menemukan masalah, silahkan hubungi Paud Athaya.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </x-users.ui.navigation-detail>
+    </div>
+
+
+    <div class="max-w-md mx-auto bg-white shadow-2xl rounded-2xl px-6 py-6 mb-6">
         <div class="mb-6 text-center">
             <h1 class="text-2xl font-bold text-gray-800 mb-2">📚 Form Pendaftaran Siswa</h1>
             <p class="text-gray-600">Silahkan isi data siswa pada kolom yang telah disediakan</p>
@@ -26,7 +57,9 @@
 
             {{-- NISN --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700">NISN*</label>
+                <label class="block text-sm font-medium text-gray-700">NISN* <span class="text-xs text-gray-500">Jika belum
+                        ada, silahkan
+                        input angka '0' sebanyak 10</span></label>
                 <input type="text" name="nisn" value="{{ old('nisn') }}"
                     class="w-full mt-1 px-3 py-2 border-0 border-b border-gray-300 focus:border-blue-500 focus:ring-0">
                 @error('nisn')

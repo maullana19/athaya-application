@@ -27,7 +27,18 @@ class StudentController extends Controller
     {
         $data = $request->validate([
             'name_student' => 'required|string|max:255',
-            'nisn' => 'required|digits:10|unique:students,nisn',
+            'nisn' => [
+                'required',
+                'digits:10',
+                function ($attribute, $value, $fail) {
+                    // kalau bukan 10 nol, cek unik
+                    if ($value !== '0000000000' && Student::where('nisn', $value)->exists()) {
+                        $fail('NISN sudah digunakan.');
+                    }
+                }
+            ],
+
+
             'place_of_birth' => 'required|string|max:100',
             'date_of_birth' => 'required|date',
             'gender' => 'required|in:l,p',
@@ -68,7 +79,12 @@ class StudentController extends Controller
             'nisn' => [
                 'required',
                 'digits:10',
-                Rule::unique('students', 'nisn')->ignore($student->id),
+                function ($attribute, $value, $fail) {
+                    // kalau bukan 10 nol, cek unik
+                    if ($value !== '0000000000' && Student::where('nisn', $value)->exists()) {
+                        $fail('NISN sudah digunakan.');
+                    }
+                }
             ],
             'place_of_birth' => 'required|string|max:100',
             'date_of_birth' => 'required|date',

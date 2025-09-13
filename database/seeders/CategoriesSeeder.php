@@ -15,12 +15,17 @@ class CategoriesSeeder extends Seeder
     {
         Category::create([
             'name_category' => 'SPP',
-            'description' => 'Pembayaran SPP',
+            'description' => 'Kewajiban siswa tiap bulan.',
         ]);
 
         Category::create([
             'name_category' => 'Eskul',
-            'description' => 'Setiap Selasa dan jumat',
+            'description' => 'Kegiatan yang dilakukan diluar jam kelas.',
+        ]);
+
+        Category::create([
+            'name_category' => 'Evaluasi',
+            'description' => 'Pembayaran mengenai evaluasi siswa pada akhir semester.',
         ]);
     }
 }

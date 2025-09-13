@@ -18,17 +18,17 @@ class StudentSeeder extends Seeder
         $user = User::first();
 
         Student::create([
-            'name_student' => 'Subakti cahaya sakti',
-            'code_student' => 'PT-5544',
-            'nisn' => '12345678999',
-            'place_of_birth' => 'jakarta',
-            'date_of_birth' => '2023-12-01',
+            'name_student' => 'Siswa Test',
+            'code_student' => 'PT-5544-TEST',
+            'nisn' => '1234567891',
+            'place_of_birth' => 'Jakarta',
+            'date_of_birth' => '2020-12-01',
             'gender' => 'l',
             'religion' => 'islam',
             'address' => 'jl. bulak teko, kalideres, jakbar.',
-            'hobbies' => 'belajar dan bermain',
+            'hobbies' => 'Bermain Sepak Bola',
             'aspiration' => 'PNS',
-            'images_src' => '234234234234',
+            'images_src' => '121212121212',
             'status' => 'active',
             'user_id' => $user->id,
         ]);

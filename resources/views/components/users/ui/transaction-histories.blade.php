@@ -33,26 +33,25 @@
 
 <a href="{{ $detailUrl }}" class="block">
     <div
-        class="w-full flex justify-between gap-2 rounded-lg border shadow-sm px-4 py-2 items-center hover:bg-gray-50 transition">
+        class="w-full flex justify-between gap-2 rounded-lg border shadow px-4 py-2 items-center hover:bg-gray-50 transition">
         {{-- Status Icon --}}
         <div class="flex items-center justify-center w-8 h-8 rounded-full {{ $current['color'] }} bg-opacity-10">
             {!! $current['icon'] !!}
         </div>
 
         {{-- Title & Subtitle --}}
-        <div class="flex flex-col flex-2 pl-2">
+        <div class="flex flex-col flex-1 pl-1">
             <small class="font-medium line-clamp-1">{{ $titleHistory }}</small>
             <small>
                 Rp{{ number_format($nominalTransfer, 0, ',', '.') }}
             </small>
-            <small class="text-gray-500">{{ $current['text'] }}</small>
+            <small>{{ $current['text'] }} - <span>
+                    {{ $transferDates ? \Carbon\Carbon::parse($transferDates)->format('d M Y, H:i') : '-' }}</span></small>
         </div>
 
         {{-- Date --}}
-        <div class="text-end">
-            <small class="text-gray-400 text-wrap">
-                {{ $transferDates ? \Carbon\Carbon::parse($transferDates)->format('d M Y, H:i') : '-' }}
-            </small>
+        <div class="text-end text-wrap">
+            <small class="text-emerald-600 font-semibold">Lihat</small>
         </div>
     </div>
 </a>

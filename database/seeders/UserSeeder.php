@@ -21,11 +21,12 @@ class UserSeeder extends Seeder
             'password' => Hash::make('123456789'),
             'role' => 'administrator',
             'aggrement' => true,
+            'email_verified_at' => now(),
         ]);
 
         $admin->profile()->create([
             'phone' => '08123456789',
-            'address' => 'Jl. Admin No.1',
+            'address' => 'Kp. Bulak Teko, Kalideres. Jakarta barat',
             'birthdate' => '1990-01-01',
             'gender' => 'l',
         ]);
@@ -37,6 +38,7 @@ class UserSeeder extends Seeder
             'password' => Hash::make('123456789'),
             'role' => 'user',
             'aggrement' => true,
+            'email_verified_at' => now(),
         ]);
 
         $user->profile()->create([

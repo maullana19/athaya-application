@@ -12,6 +12,7 @@
         'SISA TAGIHAN',
         'DARI TGL',
         'SAMPAI TGL',
+        'TGL DIUPDATE',
         'STATUS',
         'ACTION',
     ]">
@@ -46,47 +47,63 @@
 
                 <input type="hidden" name="status" value="unpaid">
 
-                <div class="p-4 grid sm:grid-cols-1 xl:grid-cols-2 gap-6 text-theme-xl">
+                <div class="p-4 grid grid-cols-1 h-[372px] overflow-y-auto gap-6 text-theme-xl">
 
-                    <div x-data="{
-                        open: false,
-                        search: '',
-                        selected: null,
-                        options: @js($dataStudent)
-                    }">
-                        <label class="mb-1.5 block dark:text-gray-400">Pilih siswa</label>
-                        <div class="relative">
-                            <!-- Input pencarian -->
-                            <input type="text" x-model="search" @focus="open = true" placeholder="Cari siswa/Nisn ..."
-                                class="w-full border rounded-lg px-4 py-2.5 dark:bg-gray-900 dark:text-white" />
-
-                            <!-- Dropdown -->
-                            <ul x-show="open"
-                                class="absolute z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border shadow-theme-lg bg-white dark:bg-gray-900 dark:text-white">
-                                <template
-                                    x-for="student in options.filter(o => o.name_student.toLowerCase().includes(search.toLowerCase()) || (o.nisn && o.nisn.toLowerCase().includes(search.toLowerCase())))"
-                                    :key="student.id">
-                                    <li @click="selected = student; search = student.name_student; open = false"
-                                        class="cursor-pointer px-4 py-2 hover:bg-gray-200 dark:hover:bg-gray-800">
-                                        <span x-text="student.name_student"></span> |
-                                        <span x-text="student.nisn"></span>
-                                    </li>
-                                </template>
-                            </ul>
+                    {{-- Pemilihan siswa tagihan --}}
+                    <div x-data="{ allStudents: false }">
+                        <div>
+                            <label class="flex  items-center gap-2">
+                                <input type="checkbox" name="all_students" value="1" x-model="allStudents"
+                                    class="rounded border-gray-300 text-brand-500 focus:ring-brand-500 p-6">
+                                <span class="text-gray-900 dark:text-gray-400">Terapkan ke semua siswa</span>
+                            </label>
                         </div>
 
-                        <!-- hidden input untuk kirim ke backend -->
-                        <input type="hidden" name="student_id" x-bind:value="selected ? selected.id : ''">
+                        <!-- Student selector - disabled when all_students checked -->
+                        <div x-show="!allStudents">
+                            <div x-data="{
+                                open: false,
+                                search: '',
+                                selected: null,
+                                options: @js($dataStudent)
+                            }">
+                                <label class="mb-1.5 block text-gray-900 dark:text-gray-400">Pilih siswa</label>
+                                <div class="relative">
+                                    <!-- Input pencarian -->
+                                    <input type="text" x-model="search" @focus="open = true"
+                                        placeholder="Cari siswa/Nisn ..."
+                                        class="w-full border rounded-lg px-4 py-2.5 text-gray-900 dark:bg-gray-900 dark:text-white" />
+
+                                    <!-- Dropdown -->
+                                    <ul x-show="open"
+                                        class="absolute z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border shadow-theme-lg bg-white dark:bg-gray-900 dark:text-white">
+                                        <template @click.outside="open = false"
+                                            x-for="student in options.filter(o => o.name_student.toLowerCase().includes(search.toLowerCase()) || (o.code_student && o.code_student.toLowerCase().includes(search.toLowerCase())))"
+                                            :key="student.id">
+                                            <li @click="selected = student; search = student.name_student; open = false"
+                                                class="cursor-pointer px-4 py-2 text-gray-900 hover:bg-gray-200 dark:hover:bg-gray-800">
+                                                <span x-text="student.name_student"></span> |
+                                                <span x-text="student.code_student"></span>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+
+                                <!-- hidden input untuk kirim ke backend -->
+                                <input type="hidden" name="student_id" x-bind:value="selected ? selected.id : ''">
+                            </div>
+
+                        </div>
                     </div>
 
 
                     <div>
-                        <label class="mb-1.5 block  dark:text-gray-400">
+                        <label class="mb-1.5 block text-gray-900  dark:text-gray-400">
                             Pilih Pembayaran
                         </label>
                         <div x-data="{ isOptionSelected: false }" class="relative z-20 bg-transparent text-theme-xl">
                             <select name="service_id"
-                                class="dark:bg-dark-900  focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-2.5 pr-11 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30"
+                                class="dark:bg-dark-900  focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-2.5 pr-11 text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30"
                                 :class="isOptionSelected && 'text-gray-800 dark:text-white/90'"
                                 @change="isOptionSelected = true">
                                 <option value="" class=" dark:bg-gray-900 dark:text-gray-400">
@@ -111,7 +128,7 @@
                     </div>
 
                     <div>
-                        <label class="mb-1.5 block  dark:text-gray-400 ">
+                        <label class="mb-1.5 block text-gray-900  dark:text-gray-400 ">
                             Masukan Nominal Tagihan
                         </label>
                         <div class="relative">
@@ -122,18 +139,18 @@
 
                             </span>
                             <input type="number" placeholder="cth 500000" name="amount"
-                                class="dark:bg-dark-900  focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 pl-[62px] text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30" />
+                                class="dark:bg-dark-900  focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 pl-[62px] text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30" />
                         </div>
                     </div>
 
                     <div>
-                        <label class="mb-1.5 block text-gray-700 dark:text-gray-400">
+                        <label class="mb-1.5 block text-gray-900 dark:text-gray-400">
                             Tanggal Jatuh Tempo
                         </label>
 
                         <div class="relative">
                             <input type="text" name="date_range" id="date_range"
-                                class="datepicker h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800"
+                                class="datepicker h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-gray-800"
                                 placeholder="Pilih tanggal" />
 
                             <span class=" absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
@@ -148,7 +165,8 @@
                     </div>
 
                     <div>
-                        <p class="text-error-500">* Periksa dan cek kembali semua data, mulai dari wali siswa, siswa, hingga
+                        <p class="text-error-500">* Periksa dan cek kembali semua data, mulai dari wali siswa, siswa,
+                            hingga
                             nominal
                             tagihan, apakah data
                             yang di inputkan sudah benar?</p>
@@ -156,6 +174,21 @@
                 </div>
 
             </x-modal-default>
+        </x-slot>
+
+        <x-slot name="buttonDeleteAll">
+            <form action="{{ route('admin.bill.destroyAll') }}" method="POST"
+                onsubmit="return confirm('Yakin hapus semua tagihan?')">
+                @csrf
+                @method('DELETE')
+                <x-button-primary type="submit" variant="danger">Hapus Semua</x-button-primary>
+            </form>
+        </x-slot>
+
+        <x-slot name="buttonExport">
+            <a href="{{ route('admin.bill.export') }}">
+                <x-button-primary variant="outlined">Export Excel</x-button-primary>
+            </a>
         </x-slot>
 
         @forelse ($dataBills as $listBill)
@@ -198,6 +231,11 @@
                 {{-- Tanggal Akhir --}}
                 <td class="py-3 pr-5 text-theme-sm dark:text-gray-400">
                     {{ $listBill->end_date ? \Carbon\Carbon::parse($listBill->end_date)->format('d/m/Y') : '' }}
+                </td>
+
+                {{-- Diupdate Tanggal --}}
+                <td class="py-3 pr-5 text-theme-sm dark:text-gray-400">
+                    {{ $listBill->end_date ? \Carbon\Carbon::parse($listBill->updated_at)->format('d/m/Y') : '' }}
                 </td>
 
                 {{-- Status --}}

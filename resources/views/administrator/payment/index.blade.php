@@ -3,7 +3,31 @@
 @section('title', 'Admin | Data Pembayaran')
 
 @section('content')
-    <x-datatable :data="$payments" :title="'Data Pembayaran'" :columns="['NO', 'NOMINAL TF', 'TGL TRANSFER', 'STATUS', 'BUKTI FOTO', 'NAMA SISWA', 'DIVERIF OLEH', 'ACTION']">
+    <x-datatable :data="$payments" :title="'Data Pembayaran'" :columns="[
+        'NO',
+        'NOMINAL TF',
+        'TGL TRANSFER',
+        'STATUS',
+        'BUKTI FOTO',
+        'PEMBAYARAN',
+        'NAMA SISWA',
+        'DIVERIF OLEH',
+        'ACTION',
+    ]">
+
+        <x-slot name="buttonDeleteAll">
+            <form action="{{ route('admin.payment.destroyAll') }}" method="POST"
+                onsubmit="return confirm('Yakin hapus semua Data Pembayaran?, Silahkan export terlebih dahulu agar data lama tersimpan.')">
+                @csrf
+                @method('DELETE')
+                <x-button-primary type="submit" variant="danger">Hapus Semua</x-button-primary>
+            </form>
+        </x-slot>
+        <x-slot name="buttonExport">
+            <a href="{{ route('admin.payment.export') }}">
+                <x-button-primary variant="secondary">Export </x-button-primary>
+            </a>
+        </x-slot>
 
         @foreach ($payments as $index => $listPayment)
             <tr>
@@ -72,6 +96,15 @@
                         </div>
                     </div>
                 </td>
+                <td class="py-3 pr-5 sm:pr-5">
+                    <div class="col-span-3 flex items-center">
+                        <div class="flex items-center gap-3">
+                            <p class="text-theme-sm text-gray-700 dark:text-gray-400">
+                                {{ \Illuminate\Support\Str::limit($listPayment->bill->service->name_service, 35, '...') }}
+                            </p>
+                        </div>
+                    </div>
+                </td>
 
                 <td class="py-3 pr-5 sm:pr-5">
                     <div class="col-span-3 flex items-center">
@@ -82,6 +115,7 @@
                         </div>
                     </div>
                 </td>
+
                 <td class="py-3 pr-5 sm:pr-5">
                     <div class="col-span-3 flex items-center">
                         <div class="flex items-center gap-3">

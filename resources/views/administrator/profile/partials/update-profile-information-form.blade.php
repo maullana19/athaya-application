@@ -1,7 +1,7 @@
 <section>
-    <header>
+    <header class="bg-white dark:bg-gray-800">
         <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Informasi Profil') }}
+            INFORMASI PROFIL
         </h2>
 
         <p class="mt-1 text-sm text-gray-600">
@@ -13,7 +13,7 @@
         @csrf
     </form>
 
-    <form method="post" action="{{ route('admin.profile.update') }}" class="mt-6 space-y-6">
+    <form method="post" action="{{ route('admin.profile.update') }}" class="mt-6 space-y-6 bg-white dark:bg-gray-700">
         @csrf
         @method('patch')
 
@@ -51,7 +51,7 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+            <x-primary-button>Simpan</x-primary-button>
 
             @if (session('status') === 'profile-updated')
                 <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2000)"

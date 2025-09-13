@@ -4,6 +4,11 @@
 
 @section('content')
     <x-datatable :data="$dataUsers" :title="'Data Pengguna'" :columns="['NO', 'NAMA ORTU/WALI', 'EMAIL ORTU/WALI', 'TGL BERGABUNG', 'ACTION']">
+        <x-slot name="buttonExport">
+            <a href="{{ route('admin.user.export') }}">
+                <x-button-primary variant="secondary">Export </x-button-primary>
+            </a>
+        </x-slot>
         @foreach ($dataUsers as $listUsers)
             <tr>
                 <td class="py-3 pr-5 text-theme-sm dark:text-white">
@@ -24,18 +29,23 @@
                 <td class="py-3 pr-5 ">
 
                     <div class="flex items-center gap-3">
-                        <x-modal-default id="modal-edit-{{ $listUsers->id }}" title="Detail Data Pengguna" buttonText="Edit"
-                            saveText="Update" :showSave="true" action="#" method="#">
-                            <p>Edit</p>
-                            <p>{{ $listUsers->name }}</p>
-                        </x-modal-default>
 
                         {{-- Modal Delete --}}
-                        <x-modal-default id="modal-delete-{{ $listUsers->id }}" title="Hapus Kategori" buttonText="Hapus"
-                            saveText="Ya, Hapus" :showSave="true" action="#" method="DELETE">
-                            <p class="text-bg-danger">Apakah kamu yakin ingin menghapus kategori
-                                <strong>{{ $listUsers->name }}</strong>?
-                            </p>
+                        <x-modal-default id="modal-delete-{{ $listUsers->id }}" title="Hapus Akun" buttonText="Hapus"
+                            saveText="Ya, Hapus" :showSave="true"
+                            action="{{ route('admin.user.destroy', $listUsers->id) }}" method="DELETE">
+                            <div class="p-6 text-theme-xl">
+                                <p> <span class="text-error-500">Peringatan!</span> , Apakah anda yakin ingin menghapus data
+                                    USER/Ortu/Wali
+                                    :
+                                    <strong class="text-error-500">{{ $listUsers->name }}</strong>?
+                                </p>
+                                <p>Setelah akun dihapus, seluruh data termasuk transaksi dan data lainnya akan ikut
+                                    hilang.
+                                </p>
+                                <p>Pastikan data sebelumnya disimpan atau diexport terlebih dahulu</p>
+                            </div>
+
                         </x-modal-default>
                     </div>
 

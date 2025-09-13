@@ -96,13 +96,13 @@
     </div>
 
     <div class="info">
-        <p><strong>Nama Siswa:</strong> {{ $historyPayment->bill->student->name_student }}</p>
-        <p><strong>NISN:</strong> {{ $historyPayment->bill->student->nisn }}</p>
-        <p><strong>Orang tua/Wali:</strong> {{ Auth::user()->name }}</p>
-        <p><strong>Layanan:</strong> {{ $historyPayment->bill->service->name_service }}</p>
-        <p><strong>Tanggal Transfer:</strong>
+        <p><strong>Nama Siswa :</strong> {{ $historyPayment->bill->student->name_student }}</p>
+        <p><strong>No.INDUK :</strong> {{ $historyPayment->bill->student->code_student }}</p>
+        <p><strong>Orang tua/Wali :</strong> {{ Auth::user()->name }}</p>
+        <p><strong>Layanan :</strong> {{ $historyPayment->bill->service->name_service }}</p>
+        <p><strong>Tanggal Transfer :</strong>
             {{ \Carbon\Carbon::parse($historyPayment->transfer_date)->format('d-m-Y') }}</p>
-        <p><strong>Status:</strong>
+        <p><strong>Status Pembayaran :</strong>
             {{ ucfirst($historyPayment->status) }}
         </p>
     </div>
@@ -127,9 +127,16 @@
     </div>
 
     <div class="footer">
-        <p>Hormat Kami,</p>
-        <p><strong>Paud Athaya</strong></p>
+        <p>Tertanda,</p>
+        <br>
+        <!-- Gambar tanda tangan -->
+        <img src="{{ public_path('/images/signature-athaya.jpeg') }}" alt="Tanda Tangan Kepala Sekolah"
+            style="width:150px; height:auto; margin-bottom:10px;">
+        <br>
+        <p><strong>Affrina Shiam Munandar, S.Pd</strong></p>
+        <small>Kepala sekolah Paud Athaya</small>
     </div>
+
 </body>
 
 </html>

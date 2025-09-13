@@ -26,21 +26,22 @@
     }
 @endphp
 
-<div class="w-full max-w-lg rounded-xl shadow-sm border p-3 bg-gray-50 ">
+<div class="w-full max-w-lg rounded-xl shadow-lg border p-3 bg-gray-50 ">
     <div>
         <div class="flex justify-between items-center">
-            <h4 class="text-sm sm:text-base font-semibold text-emerald-900  leading-tight">
+            <h4 class="text-sm font-semibold text-emerald-900  leading-tight">
                 {{ $title }}
             </h4>
             {{-- status badge --}}
-            <small class="inline-flex items-center px-2 py-1 text-xs rounded-full border {{ $s['classes'] }}">
+            <small
+                class="inline-flex items-center text-nowrap px-2 py-1 text-xs rounded-full border {{ $s['classes'] }}">
                 {{ $s['label'] }}
             </small>
         </div>
 
         <div class="flex flex-col mb-4">
             @if ($subtitle)
-                <p>{{ $subtitle }}</p>
+                <small class="text-gray-600">{{ $subtitle }}</small>
             @endif
 
             @if ($period)
@@ -53,14 +54,26 @@
 
         <div class="flex justify-between items-end gap-3">
             <p>
-                <span class="font-semibold text-lg text-green-700">{{ $amountFormatted }}</span>
+                <span class="font-semibold text-lg text-gray-800">{{ $amountFormatted }}</span>
             </p>
             {{-- tombol bayar --}}
-            @if ($payUrl && !$disabled && in_array($status, ['unpaid', 'installment', 'expired']))
+            @if ($payUrl && !$disabled && $status === 'unpaid')
                 <x-users.ui.user-button href="{{ $payUrl }}" role="button" size="sm" x-data="{ loading: false }"
                     @click="loading = true; setTimeout(() => loading = false, 2000)"
                     aria-label="Bayar {{ $title }}">
                     Bayar
+                </x-users.ui.user-button>
+            @elseif ($payUrl && !$disabled && $status === 'installment')
+                <x-users.ui.user-button href="{{ $payUrl }}" role="button" size="sm" variant="outline"
+                    x-data="{ loading: false }" @click="loading = true; setTimeout(() => loading = false, 2000)"
+                    aria-label="Bayar Cicilan {{ $title }}">
+                    Bayar Cicilan
+                </x-users.ui.user-button>
+            @elseif ($payUrl && !$disabled && $status === 'expired')
+                <x-users.ui.user-button href="{{ $payUrl }}" role="button" size="sm" variant="warning"
+                    x-data="{ loading: false }" @click="loading = true; setTimeout(() => loading = false, 2000)"
+                    aria-label="Bayar Ulang {{ $title }}">
+                    Bayar Ulang
                 </x-users.ui.user-button>
             @else
                 {{-- tombol disabled / sudah lunas --}}
@@ -68,6 +81,7 @@
                     {{ $status === 'paid' ? 'Sudah Lunas' : 'Tidak Tersedia' }}
                 </x-users.ui.user-button>
             @endif
+
         </div>
 
 

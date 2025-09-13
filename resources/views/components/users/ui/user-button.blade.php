@@ -61,7 +61,7 @@
                     stroke-width="4" />
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
             </svg>
-            Loading...
+            Memproses...
         </span>
     </a>
 @else
@@ -79,7 +79,7 @@
                     stroke-width="4" />
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
             </svg>
-            Loading...
+            Memproses...
         </span>
     </button>
 @endif

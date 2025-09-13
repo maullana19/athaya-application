@@ -7,8 +7,11 @@ use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Exports\StudentsExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\DB;
+use App\Helpers\ActivityLogger;
 
 class StudentDataController extends Controller
 {
@@ -16,15 +19,22 @@ class StudentDataController extends Controller
     public function index(Request $request)
     {
 
-        $dataUsers = User::all();
+        // Ambil data users hanya nama ID dan Nama
+        $dataUsers = User::select('id', 'name', 'email')->get();
 
+        // Variable Searching
         $search = $request->input('search');
 
+        // Data Siswa Berpaginate
         $dataStudent = Student::when($search, function ($query, $search) {
-            $query->where('name_student', 'like', "%{$search}%")
-                ->orWhere('nisn', 'like', "%{$search}%");
-        })->paginate(10);
+            $query->where(function ($q) use ($search) {
+                $q->where('name_student', 'like', "%{$search}%")
+                    ->orWhere('nisn', 'like', "%{$search}%");
+            });
+        })->paginate(10)->appends(['search' => $search]);
 
+
+        // Direturn pada view index
         return view('administrator.student.index', compact('dataStudent', 'dataUsers', 'search'));
     }
 
@@ -66,6 +76,7 @@ class StudentDataController extends Controller
         $data = $request->validate([
             'user_id' => 'nullable|exists:users,id',
             'name_student' => 'required|string|max:255',
+            'code_student' => 'required|string',
             'nisn' => [
                 'required',
                 'digits:10',
@@ -109,5 +120,34 @@ class StudentDataController extends Controller
         $student->delete();
 
         return redirect()->back()->with('success', 'Data siswa berhasil dihapus');
+    }
+
+    public function destroyAll()
+    {
+        try {
+            // Hitung jumlah data sebelum dihapus
+            $totalStudents = Student::count();
+
+            // Menggunakan delete() alih-alih truncate() untuk memanfaatkan cascade
+            Student::query()->delete();
+
+            DB::statement('ALTER TABLE students AUTO_INCREMENT = 1');
+
+            // Log aktivitas
+            ActivityLogger::log(
+                'Tagihan',
+                "Admin menghapus semua data ($totalStudents siswa)"
+            );
+
+            return redirect()->back()->with('success', "Berhasil menghapus $totalStudents siswa.");
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Gagal menghapus data: ' . $e->getMessage());
+        }
+    }
+
+    // EXPORT DATA STUDENT TO EXCEL
+    public function exportExcel()
+    {
+        return Excel::download(new StudentsExport, 'data-siswa-paud-athaya.xlsx');
     }
 }
