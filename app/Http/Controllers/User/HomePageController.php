@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Bill;
 use App\Models\ManualPayment;
 use App\Models\Post;
+use App\Models\Student;
+use Carbon\Carbon;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class HomePageController extends Controller
 {
@@ -14,51 +17,62 @@ class HomePageController extends Controller
     {
         $user = Auth::user();
 
-        $students = $user->students;
-
-
-        // Ambil semua manual payment dari bills milik user
-        $manualPayments = ManualPayment::whereHas('bill.student', function ($query) use ($user) {
-            $query->where('user_id', $user->id);
-        })->with(['bill.service', 'bill.student', 'verifiedBy'])->latest()->get()->groupBy(function ($item) {
-            // Group berdasarkan tanggal (misal: 07 Sep 2025)
-            return $item->created_at->format('d M Y');
-        });
-
-        // Get bills through students
-        $bills = Bill::whereHas('student', function ($query) use ($user) {
-            $query->where('user_id', $user->id);
-        })->with(['student', 'service', 'manualPayments'])->get();
-
-        // Hanya cicilan milik user
-        $anyInstallments = $bills->where('status', 'installment');
-
-        // Total Tagihan
-        $totalBills = $bills->sum('amount');
+        $students = $user->students ?? collect();
 
         // Siswa Yang terdaftar
-        $registeredStudents = Auth::user()->students ?? collect();
+        $registeredStudents = $students;
 
-        // Siswa dengan tagihan
-        $studentsWithBills = $bills->pluck('student_id')->unique();
+        // Ambil semua manual payment dari bills milik user
+        $manualPayments = ManualPayment::with('bill.services')
+            ->whereHas('bill.student', function ($q) {
+                $q->where('user_id', Auth::id());
+            })
+            ->latest()
+            ->take(6)
+            ->get();
 
-        // Siswa menunggu tagihan
-        $studentsWaitingForBills = $registeredStudents->whereNotIn('id', $studentsWithBills);
+
+        // Mengambil data tagihan.
+        $billsUnpaid = Bill::with(['services', 'student'])
+            ->whereIn('status', ['unpaid', 'installment'])
+            ->whereHas('student', function ($query) use ($user) {
+                $query->where('user_id', $user->id);
+            })
+            ->latest()
+            ->take(3)
+            ->get();
+
+
+        // Mengambil data tagihan yang sudah lunas
+        $billsPaid = Bill::with(['services', 'student'])
+            ->where('status', 'paid')
+            ->whereHas('student', function ($query) use ($user) {
+                $query->where('user_id', $user->id);
+            })
+            ->latest()
+            ->get();
+
+        // Mengambil data pembayaran berdasarkan tanggal
+        $groupedPaymentByDates = $manualPayments
+            ->sortByDesc('transfer_date')
+            ->groupBy(fn($p) => Carbon::parse($p->transfer_date)->format('d-m-Y'));
+
 
         // Content informasi / Artikel
         $contentPost = Post::latest()->take(5)->get();
 
+        $notifications = Auth::user()->notifications()->latest()->paginate(10);
+
 
         return view('user.home-page', compact(
             'students',
-            'bills',
-            'totalBills',
-            'anyInstallments',
+            'billsUnpaid',
+            'billsPaid',
             'manualPayments',
             'registeredStudents',
-            'studentsWithBills',
-            'studentsWaitingForBills',
             'contentPost',
+            'notifications',
+            'groupedPaymentByDates',
         ));
     }
 }

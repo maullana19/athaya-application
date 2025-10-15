@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Prunable;
 use Illuminate\Support\Str;
@@ -31,9 +32,16 @@ class ActivityLog extends Model
         });
     }
 
-    public function prunable()
+    /* --------------------------------- APPENDS -------------------------------- */
+    protected $appends = [
+        'username',
+
+    ];
+
+    /* -------------------------------- ATTRIBUTE ------------------------------- */
+    public function getUsernameAttribute()
     {
-        return static::where('created_at', '<', now()->subDay());
+        return $this->user->name;
     }
 
     public function user()

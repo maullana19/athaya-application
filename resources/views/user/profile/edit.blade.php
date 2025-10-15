@@ -7,8 +7,8 @@
         <div class="max-w-4xl mx-auto px-2 lg:px-8">
             <!-- Header -->
             <div class="mb-8 px-6">
-                <h1 class="text-xl font-bold text-gray-100">Ubah Profil</h1>
-                <p class="text-gray-200 mt-2">Silahkan update informasi akun dan biodata anda, jika diperlukan.</p>
+                <h1 class="text-xl font-bold">Ubah Profil</h1>
+                <p class="mt-2">Silahkan update informasi akun dan biodata anda, jika diperlukan.</p>
             </div>
 
             <!-- Alert Messages -->
@@ -64,8 +64,8 @@
 
                             <!-- Email -->
                             <div>
-                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email
-                                    Address</label>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Alamat
+                                    Email</label>
                                 <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}"
                                     class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors @error('email') border-red-500 @enderror"
                                     disabled>
@@ -80,7 +80,7 @@
                                     baru</label>
                                 <input id="password" type="password" name="password"
                                     class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors @error('password') border-red-500 @enderror">
-                                <p class="mt-1 text-sm text-gray-400">*Biarkan kosong jika tidak merubah password.</p>
+                                <p class="mt-1 text-sm text-gray-600">*Biarkan kosong jika tidak merubah password.</p>
                                 @error('password')
                                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
@@ -134,7 +134,7 @@
                                     <option value="l"
                                         {{ old('gender', $profile->gender ?? '') == 'l' ? 'selected' : '' }}>Pria
                                     </option>
-                                    <option value="female" {{ old('p', $profile->gender ?? '') == 'p' ? 'selected' : '' }}>
+                                    <option value="p" {{ old('p', $profile->gender ?? '') == 'p' ? 'selected' : '' }}>
                                         Wanita
                                     </option>
                                 </select>

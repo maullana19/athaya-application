@@ -1,5 +1,5 @@
 <section>
-    <header class="bg-white dark:bg-gray-800">
+    <header class="bg-white ">
         <h2 class="text-lg font-medium text-gray-900">
             INFORMASI PROFIL
         </h2>
@@ -13,7 +13,7 @@
         @csrf
     </form>
 
-    <form method="post" action="{{ route('admin.profile.update') }}" class="mt-6 space-y-6 bg-white dark:bg-gray-700">
+    <form method="post" action="{{ route('admin.profile.update') }}" class="mt-6 space-y-6 bg-white ">
         @csrf
         @method('patch')
 
@@ -50,7 +50,7 @@
             @endif
         </div>
 
-        <div class="flex items-center gap-4">
+        <div class="flex justify-end items-center gap-4">
             <x-primary-button>Simpan</x-primary-button>
 
             @if (session('status') === 'profile-updated')

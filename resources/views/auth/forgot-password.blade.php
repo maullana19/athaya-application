@@ -1,9 +1,10 @@
 <x-guest-layout>
-    <div class="min-h-screen flex items-center justify-center px-4 bg-gradient-to-b from-teal-50 to-teal-100 py-3">
+    <div class="min-h-screen flex items-center justify-center ">
         <div class="w-full max-w-sm bg-white p-8 rounded-2xl shadow-lg">
 
             <div class="mb-4 text-sm text-gray-700">
-                {{ __('Lupa kata sandi Anda?, Cukup isi alamat email Anda yang terdaftar dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi yang akan memungkinkan Anda memilih yang baru.') }}
+                Masukan email terdaftar anda. Jika sudah silahkan cek inbox pada email anda untuk diarahkan ke halaman
+                Reset Password.
             </div>
 
             <!-- Session Status -->

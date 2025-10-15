@@ -6,10 +6,7 @@
     <div class="min-h-screen p-5">
         {{-- Header --}}
         <div class="text-center mb-8">
-            <h1 class="text-2xl font-bold text-gray-100">Tentang Kami</h1>
-            <p class="text-gray-200 mt-2 text-sm">
-                Informasi singkat tentang aplikasi & tujuan dibuatnya.
-            </p>
+            <h1 class="text-2xl font-bold">Tentang</h1>
         </div>
 
         {{-- Card Profil / Aplikasi --}}
@@ -32,12 +29,13 @@
             </ul>
         </div>
 
-        {{-- Kontak --}}
+        {{-- Informasi --}}
         <div class="bg-white rounded-2xl shadow-md p-6">
-            <h2 class="text-lg font-semibold text-gray-800 mb-3">Kontak</h2>
-            <p class="text-gray-600 text-sm">Email: <span class="font-medium">info@sekolahku.id</span></p>
-            <p class="text-gray-600 text-sm">Telp: <span class="font-medium">+62 812-3456-7890</span></p>
+            <h2 class="text-lg font-semibold text-gray-800 mb-3">Informasi</h2>
+            <p class="text-gray-600 text-sm">Email: <span class="font-medium">affrinasm@paudathaya.com</span></p>
+            <p class="text-gray-600 text-sm">WhatsApp: <span class="font-medium">0838-0605-4024</span></p>
+            <p class="text-gray-600 text-sm">Cara Penggunaan : <a href="#" class="font-semibold underline">Guide
+                    Book</a></p>
         </div>
-
     </div>
 @endsection

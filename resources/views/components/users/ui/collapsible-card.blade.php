@@ -6,7 +6,7 @@
 
 @php
     $uid = 'cc-' . uniqid();
-    $baseCard = 'w-full max-w-md mx-auto rounded-xl border bg-white shadow';
+    $baseCard = 'w-full max-w-lg mx-auto rounded-xl border bg-white shadow';
     $headerBtn =
         'w-full flex items-center justify-between gap-3 p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald-500 rounded-lg';
     $titleCls = 'text-sm sm:text-base font-semibold text-gray-800';

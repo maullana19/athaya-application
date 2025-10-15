@@ -15,8 +15,6 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->string('name_service');
             $table->decimal('price', 12, 2)->default(0);
-            $table->date('start_date');
-            $table->date('end_date');
             $table->enum('is_active', ['active', 'inactive'])->default('active');
             // FK
             $table->uuid('categories_id');

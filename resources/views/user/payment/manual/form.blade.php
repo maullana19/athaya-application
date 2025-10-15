@@ -1,8 +1,10 @@
 @extends('layouts.user')
 
+@section('title', 'Pembayaran Tagihan')
+
 @section('content-user')
-    <div class="py-8">
-        <x-users.ui.navigation-detail titleCenter="Formulir Pembayaran" backUrl="{{ route('user.home.view') }}">
+    <div class="py-3">
+        <x-users.ui.navigation-detail titleCenter="Detail pembayaran" backUrl="{{ route('user.home.view') }}">
             <div class="flex flex-col space-y-5">
                 <a href="#" class="text-emerald-600 font-medium hover:underline flex items-center gap-1">
                     Bantuan
@@ -11,185 +13,195 @@
         </x-users.ui.navigation-detail>
     </div>
 
-    <div class="max-w-md mx-auto p-6 bg-white shadow-lg rounded-2xl border mb-6">
-        <h2 class="text-xl text-center font-semibold mb-4 text-gray-800">Form Pembayaran</h2>
+    <div class="max-w-lg mx-auto bg-white border rounded-2xl shadow-lg p-6">
 
-        {{-- Info Siswa & Tagihan --}}
-        <div class="mb-4">
-            <p class="text-sm text-gray-600">Siswa:</p>
-            <p class="font-bold text-gray-900">{{ $bill->student->name_student }}</p>
+        {{-- Judul --}}
+        <div class="text-center">
+            <h2 class="text-xl font-bold ">Form Pembayaran</h2>
+            <p class="text-sm text-gray-600">Silakan isi data pembayaran sesuai tagihan yang tertera</p>
         </div>
-        <div class="mb-4">
-            <p class="text-sm text-gray-600">Nama Pembayaran:</p>
-            <p class="font-bold text-gray-900">{{ $bill->service->name_service }}</p>
-        </div>
-        <div class="mb-4">
-            <p class="text-sm text-gray-600">Jumlah Tagihan:</p>
-            <p class="font-bold text-gray-900 text-lg">Rp {{ number_format($bill->amount, 0, ',', '.') }}</p>
 
-        </div>
-        <div class="mb-4">
-            <p class="text-sm text-gray-600">Periode bayar hingga:</p>
-            <p class="font-bold text-gray-900 text-lg italic"> {{ \Carbon\Carbon::parse($bill->end_date)->format('d M Y') }}
-            </p>
+        <hr class="my-3" />
 
-        </div>
-        @if ($bill->status == 'installment')
-            <div class=" border-t py-2">
-                <div class="mb-4">
-                    <p class="text-sm text-gray-600">Pembayaran:</p>
-                    <p class="font-bold text-gray-800 text-lg">
-                        {{ $bill->status === 'installment' ? 'Menyicil' : 'installments' }}</p>
-                </div>
-                <div class="mb-4">
-                    <p class="text-sm text-gray-600">Terbayar:</p>
-                    <p class="font-bold text-green-700 text-lg">
-                        Rp {{ number_format($bill->paid_amount, 0, ',', '.') }}
-                    </p>
-                </div>
-                <div class="mb-4">
-                    <p class="text-sm text-gray-600">Tanggal bayar terakhir:</p>
-                    <p class="font-bold text-lg italic">
-                        {{ \Carbon\Carbon::parse($bill->updated_at)->format('d M Y') }}
-                    </p>
-                </div>
-                <div class="mb-4">
-                    <p class="text-sm text-gray-600">Sisa Tagihan:</p>
-                    <p class="font-bold text-red-700 text-lg">Rp {{ number_format($bill->remaining_amount, 0, ',', '.') }}
-                    </p>
-                </div>
+        {{-- Informasi Tagihan --}}
+        <div>
+
+            <div class="flex justify-between gap-2 items-center mb-2">
+                <h3 class="flex items-center gap-2 text-gray-600"> <span><svg xmlns="http://www.w3.org/2000/svg"
+                            class="size-4" viewBox="0 0 24 24">
+                            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                d="M9 6h12M9 12h12M9 18h8M4 7a1 1 0 1 0 0-2a1 1 0 0 0 0 2Zm0 6a1 1 0 1 0 0-2a1 1 0 0 0 0 2Zm0 6a1 1 0 1 0 0-2a1 1 0 0 0 0 2Z" />
+                        </svg></span> Rincian Tagihan
+                </h3>
+
+                <p class="text-xs">{{ $bill->short_bill_id }}</p>
+
             </div>
-        @endif
 
-        <hr class="my-2" />
-
-        {{-- Daftar Rekening Tujuan --}}
-        <div class="mb-6">
-            <p class="text-sm text-gray-600 mb-2">Silahkan transfer ke nomor rekening tertera berikut:</p>
-
-            <div>
-                @foreach ($bankAccounts as $bank)
-                    <x-users.ui.wallet-card :nameBank="$bank->bank_name" :accountNumber="$bank->account_number" :accountName="$bank->account_name" />
+            <div class="space-y-1 text-xs">
+                @foreach ($bill->services as $service)
+                    <div class="flex justify-between items-end mb-1 gap-2">
+                        <p class="line-clamp-1">{{ $service->name_service ?? '-' }}</p>
+                        <p class="text-nowrap">
+                            Rp {{ number_format($service->pivot->price ?? 0, 0, ',', '.') }}
+                        </p>
+                    </div>
                 @endforeach
             </div>
+
+            <div class="flex justify-between items-center py-2 text-sm">
+                <span class=" ">Total Tagihan</span>
+                <span class="font-bold">Rp
+                    {{ number_format($bill->amount, 0, ',', '.') }}</span>
+            </div>
+
+            @if ($bill->status === 'installment')
+                <hr class="my-3" />
+                <div class="flex flex-col space-y-2 text-sm py-2">
+                    <div>
+                        <p class="font-semibold">Rincian cicilan :</p>
+                    </div>
+                    <div class=" flex items-center justify-between">
+                        <p class="">Total Terbayar</p>
+                        <p class=" text-green-500">Rp {{ number_format($bill->paid_amount, 0, ',', '.') }}
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <p class="">Sisa tagihan</p>
+                        <p class="font-bold text-red-500">Rp {{ number_format($bill->remaining_amount, 0, ',', '.') }}
+                        </p>
+                    </div>
+                </div>
+            @endif
+
         </div>
 
+        <hr class="my-3" />
+
+        {{-- Rekening Tujuan --}}
+        <div class="space-y-1">
+            <h3 class="font-semibold">Rekening Tujuan</h3>
+            <p class="text-sm mb-2 text-gray-600">Pembayaran hanya melalui transfer bank ke nomor rekening berikut:</p>
+            @foreach ($bankAccounts as $bank)
+                <x-users.ui.wallet-card :nameBank="$bank->bank_name" :accountNumber="$bank->account_number" :accountName="$bank->account_name" />
+            @endforeach
+        </div>
+
+        <hr class="my-3" />
+
+        {{-- Form Upload Bukti --}}
         <form action="{{ route('user.payment.store', $bill->id) }}" method="POST" enctype="multipart/form-data"
-            class="space-y-6">
+            class="space-y-5" x-data="{ loading: false }" x-on:submit="loading = true">
             @csrf
 
-            {{-- Hidden fields --}}
+            {{-- Hidden --}}
             <input type="hidden" name="bill_id" value="{{ $bill->id }}">
             <input type="hidden" name="transfer_date" value="{{ now()->toDateTimeString() }}">
             <input type="hidden" name="sender_name" value="{{ auth()->user()->name ?? 'Anonim' }}">
 
-            <div x-data="{
-                rawValue: '',
-                get formatted() {
-                    if (!this.rawValue) return '';
-                    return new Intl.NumberFormat('id-ID').format(this.rawValue);
-                }
-            }">
-                <label for="amount" class="block font-medium text-gray-700 mb-2">
-                    Masukan nominal transfer
-                </label>
-
-                <div class="relative">
-                    <span class="absolute left-3 top-2 text-gray-600">Rp</span>
-                    <input type="text" x-bind:value="formatted" required
-                        x-on:input="
-                let val = $event.target.value.replace(/\D/g, '');
-                rawValue = val;
-            "
-                        class="w-full pl-10 bg-gray-100 rounded-lg border-gray-300 shadow-sm
-                   focus:border-emerald-500 focus:ring-emerald-500">
-                </div>
-
-                <!-- Hidden input buat dikirim ke server -->
-                <input type="hidden" name="amount" x-model="rawValue">
-            </div>
-
-
-
-            {{-- Upload Proof --}}
+            {{-- Upload Bukti Transfer --}}
             <div>
-                <label for="proof" class="block font-medium text-gray-700 mb-2">Silahkan Upload Bukti Transfer</label>
-
-                <div class="flex items-center justify-center w-full">
-                    <label for="proof"
-                        class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 transition">
-                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
-                            <svg class="w-8 h-8 mb-3 text-gray-400" fill="none" stroke="currentColor" stroke-width="2"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6h.1a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                            </svg>
-                            <p class="text-sm text-gray-600"><span class="font-semibold">Ketuk disini untuk upload</span>
-                                atau drag
-                                & drop</p>
-                            <p class="text-xs text-gray-500">Ketentuan : PNG, JPG, JPEG (max 2MB)</p>
-                        </div>
-                        <input id="proof" type="file" name="proof" class="hidden" accept="image/*,.pdf" required />
-                    </label>
-                </div>
+                <label for="proof" class="block font-medium mb-2">Upload Bukti Transfer</label>
+                <label for="proof"
+                    class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 transition">
+                    <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                        <svg class="w-8 h-8 mb-3 text-gray-400" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6h.1a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                        <p class="text-sm text-gray-600"><span class="font-semibold">Ketuk di sini</span> atau drag & drop
+                        </p>
+                        <small class=" text-gray-500">PNG, JPG, JPEG, (max 2MB)</small>
+                    </div>
+                    <input id="proof" type="file" name="proof" class="hidden" accept="image/*,.pdf" required />
+                </label>
 
                 @error('proof')
                     <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
                 @enderror
 
-                {{-- Preview --}}
                 <div id="preview-container" class="mt-3 hidden">
                     <p class="text-sm text-gray-600 mb-3">Preview</p>
                     <img id="preview-image" class="w-55 h-55 object-cover rounded-lg shadow" />
                     <p id="preview-file" class="text-sm text-gray-600"></p>
                 </div>
 
-                <div>
-                    <small class="text-gray-500">*Pastikan gambar yang diupload hanya berupa bukti transfer bank
-                        anda.</small>
-                </div>
+                <small class="text-gray-600 mt-2">*Pastikan gambar yang diupload hanya berupa bukti transfer bank
+                    Anda.</small>
             </div>
 
-            {{-- Status tagihan utama --}}
-            @if ($bill->status == 'installment')
-                {{-- Lagi nyicil --}}
-                @if ($lastPayments && $lastPayments->status == 'pending')
-                    <p class="text-yellow-600 text-sm mt-2 text-center">
-                        Cicilan sedang menunggu verifikasi admin, mohon menunggu dan cek berkala di menu riwayat pembayaran.
-                    </p>
-                    <br>
-                    <x-users.ui.user-button href="{{ route('user.home.view') }}" variant="outline" class="w-full">
-                        Kembali
-                    </x-users.ui.user-button>
-                @elseif ($lastPayments && $lastPayments->status == 'verified')
-                    <p class="text-green-600 text-sm mt-2 text-center">
-                        Cicilan terakhir sudah diverifikasi. Silakan lanjutkan pembayaran berikutnya. untuk informasi sisa
-                        tagihan silahkan cek dimenu pembayaran.
-                    </p>
-                    <x-users.ui.user-button type="submit" variant="primary" class="w-full">
-                        Bayar Cicilan Selanjutnya
-                    </x-users.ui.user-button>
-                @else
-                    <x-users.ui.user-button type="submit" variant="primary" class="w-full">
-                        Kirim Bukti Cicilan
-                    </x-users.ui.user-button>
-                @endif
-            @elseif ($bill->status == 'unpaid')
-                <x-users.ui.user-button type="submit" variant="primary" class="w-full">
-                    Kirim Bukti Pembayaran
-                </x-users.ui.user-button>
-            @elseif ($bill->status == 'paid')
-                <p class="text-green-600 text-sm mt-2 text-center">
-                    Selamat, tagihan sudah lunas 🎉
-                </p>
-            @elseif ($bill->status == 'expired')
-                <p class="text-red-600 text-sm mt-2 text-center">
-                    Tagihan sudah kadaluarsa ❌
-                </p>
-            @endif
+            <hr class="my-3" />
 
+            {{-- Nominal Transfer --}}
+            <div x-data="{
+                rawValue: '',
+                maxAmount: {{ $bill->amount }},
+                get formatted() {
+                    return this.rawValue ? new Intl.NumberFormat('id-ID').format(this.rawValue) : '';
+                },
+                get isValid() {
+                    return this.rawValue && parseInt(this.rawValue) <= this.maxAmount;
+                }
+            }">
+                <label for="amount" class="block font-medium  mb-2">Masukan Nominal transfer</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-2 text-gray-600">Rp</span>
+                    <input type="text" x-bind:value="formatted"
+                        x-on:input="rawValue = $event.target.value.replace(/\D/g, '')" required
+                        class="w-full pl-10 bg-gray-100 rounded-lg border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+                    <template x-if="!isValid && rawValue">
+                        <p class="text-red-500 text-sm mt-2">
+                            Nominal tidak boleh lebih dari Rp {{ number_format($bill->amount, 0, ',', '.') }}
+                        </p>
+                    </template>
+
+                </div>
+                <input type="hidden" name="amount" x-model="rawValue">
+            </div>
+
+            <hr class="my-3" />
+
+            {{-- Status dan Tombol --}}
+            <div class="space-y-2">
+                @if ($bill->status === 'paid')
+                    <p class="text-green-600 text-sm text-center">
+                        Tagihan sudah lunas. Terima kasih
+                    </p>
+                @elseif ($bill->status === 'installment')
+                    <button type="submit"
+                        x-bind:class="!isValid ? 'opacity-40 cursor-not-allowed' : 'bg-emerald-600 hover:bg-emerald-700 text-white'"
+                        :disabled="!isValid" x-bind:loading="loading" @click="loading = true;"
+                        class="w-full bg-emerald-600 px-4 py-2 rounded-lg font-semibold transition text-white">
+                        Kirim Pembayaran
+                    </button>
+                @elseif ($lastPayment && $lastPayment->status === 'pending')
+                    <p class="text-yellow-600 text-sm text-center">
+                        Bukti pembayaran sedang menunggu verifikasi admin. Mohon cek berkala di menu riwayat pembayaran.
+                    </p>
+                @elseif ($lastPayment && $lastPayment->status === 'rejected')
+                    <p class="text-red-600 text-sm text-center">
+                        Bukti pembayaran sebelumnya ditolak. Silakan kirim ulang bukti yang valid.
+                    </p>
+                    <button type="submit"
+                        x-bind:class="!isValid ? 'opacity-40 cursor-not-allowed' : 'bg-emerald-600 hover:bg-emerald-700 text-white'"
+                        :disabled="!isValid"
+                        class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold transition">
+                        Kirim Ulang Bukti Pembayaran
+                    </button>
+                @else
+                    <button type="submit"
+                        x-bind:class="!isValid ? 'opacity-40 cursor-not-allowed' : 'bg-emerald-600 hover:bg-emerald-700 text-white'"
+                        :disabled="!isValid"
+                        class="w-full bg-emerald-600 px-4 py-2 rounded-xl font-semibold transition text-white">
+                        Kirim Bukti Pembayaran
+                    </button>
+                @endif
+            </div>
         </form>
     </div>
+
+
 
     {{-- Preview Script --}}
     <script>

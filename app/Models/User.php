@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\HasFormattedDates;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -12,11 +13,12 @@ use Illuminate\Support\Str;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasFormattedDates;
+
 
     protected $keyType = 'string';
     public $incrementing = false;
+
 
     /**
      * The attributes that are mass assignable.
@@ -66,6 +68,10 @@ class User extends Authenticatable implements MustVerifyEmail
         });
     }
 
+    protected $appends = [
+        'email_verified_at_formatted',
+    ];
+
 
     // RELATION
     public function profile()
@@ -81,5 +87,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function bills()
     {
         return $this->hasManyThrough(Bill::class, Student::class);
+    }
+
+    // Other Attribute
+    public function getEmailVerifiedAtFormattedAttribute()
+    {
+        return $this->formatDate($this->email_verified_at, 'd-m-Y');
     }
 }

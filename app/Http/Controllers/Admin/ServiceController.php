@@ -3,89 +3,92 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\Services\StoreServiceRequest;
+use App\Http\Requests\Admin\Services\UpdateServiceRequest;
+use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Service;
-use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 
 class ServiceController extends Controller
 {
-    public function index(Request $request)
-    {
-        $search = $request->input('search');
 
+    public function index()
+    {
         $dataCategory = Category::all();
-        $dataService = Service::when($search, function ($query, $search) {
-            $query->where('name_service', 'like', "%{$search}%")
-                ->orWhere('price', 'like', "%{$search}%");
-        })->paginate(10);
+        $dataService = Service::all();
 
-
-        return view('administrator.service.index', compact('dataService', 'dataCategory', 'search',));
+        return view('administrator.service.index', compact('dataService', 'dataCategory',));
     }
 
-    public function store(Request $request)
+
+    public function create()
     {
-        [$start, $end] = explode(' - ', $request->date_range);
-
-        $startDate = Carbon::parse(trim($start))->format('Y-m-d');
-        $endDate   = Carbon::parse(trim($end))->format('Y-m-d');
-
-
-        $request->validate([
-            'name_service' => 'required|string',
-            'price' => 'required|numeric',
-            'categories_id' => 'required|string',
-            'date_range' => 'required|string',
-            'is_active' => 'required|string',
-        ]);
-
-        Service::create([
-            'name_service' => $request->name_service,
-            'price' => $request->price,
-            'categories_id' => $request->categories_id,
-            'start_date' => $startDate,
-            'end_date' => $endDate,
-            'is_active' => $request->is_active,
-        ]);
-
-        return redirect()->back()->with('success', 'Layanan pembayaran Berhasil Ditambahkan');
+        //
     }
 
-    public function update(Request $request, $id)
+
+    public function store(StoreServiceRequest $request)
     {
-        [$start, $end] = explode(' - ', $request->date_range);
+        Service::create($request->validated());
 
-        $startDate = \Carbon\Carbon::parse(trim($start))->format('Y-m-d');
-        $endDate   = \Carbon\Carbon::parse(trim($end))->format('Y-m-d');
-
-        $request->validate([
-            'name_service' => 'required|string',
-            'price' => 'required|numeric',
-            'categories_id' => 'required|string',
-            'date_range' => 'required|string',
-            'is_active' => 'required|string',
+        return back()->with('toast', [
+            'variant' => 'success',
+            'title' => 'Sukses',
+            'message' => 'Data pembayaran layanan berhasil ditambahkan.',
         ]);
-
-        $service = Service::findOrFail($id);
-
-        $service->update([
-            'name_service' => $request->name_service,
-            'price' => $request->price,
-            'categories_id' => $request->categories_id,
-            'start_date' => $startDate,
-            'end_date' => $endDate,
-            'is_active' => $request->is_active,
-        ]);
-
-        return redirect()->back()->with('success', 'Layanan berhasil diupdate!');
     }
 
-    public function destroy($id)
-    {
-        $service = Service::findOrFail($id);
-        $service->delete();
 
-        return redirect()->back()->with('success', 'Layanan berhasil dihapus!.');
+    public function show(string $id)
+    {
+        //
+    }
+
+
+    public function edit(string $id)
+    {
+        //
+    }
+
+
+    public function update(UpdateServiceRequest $request, Service $service)
+    {
+        try {
+            $data = $request->validated();
+
+            $service->update($data);
+
+            return back()->with('toast', [
+                'variant' => 'success',
+                'title' => 'Sukses',
+                'message' => 'Data pembayaran berhasil diupdate!',
+            ]);
+        } catch (\Throwable $th) {
+            return back()->with('toast', [
+                'variant' => 'danger',
+                'title' => 'Gagal!',
+                'message' => 'Data pembayaran gagal terupdate!',
+            ]);
+        }
+    }
+
+
+    public function destroy(Service $service)
+    {
+        try {
+            $service->delete();
+
+            return back()->with('toast', [
+                'variant' => 'success',
+                'title' => 'Sukses',
+                'message' => 'Data layanan pembayaran berhasil dihapus!',
+            ]);
+        } catch (\Throwable $th) {
+            return back()->with('toast', [
+                'variant' => 'danger',
+                'title' => 'Sukses',
+                'message' => 'Data pembayaran gagal dihapus',
+            ]);
+        }
     }
 }

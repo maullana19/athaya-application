@@ -8,6 +8,8 @@ use App\Models\Student;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use App\Notifications\NewStudentNotification;
+use Illuminate\Support\Facades\Notification;
 
 class StudentController extends Controller
 {
@@ -30,25 +32,24 @@ class StudentController extends Controller
             'nisn' => [
                 'required',
                 'digits:10',
-                function ($attribute, $value, $fail) {
-                    // kalau bukan 10 nol, cek unik
+                function ($value, $fail) {
                     if ($value !== '0000000000' && Student::where('nisn', $value)->exists()) {
                         $fail('NISN sudah digunakan.');
                     }
                 }
             ],
-
-
-            'place_of_birth' => 'required|string|max:100',
+            'place_of_birth' => 'required|string|max:255',
             'date_of_birth' => 'required|date',
             'gender' => 'required|in:l,p',
-            'religion' => 'required|in:islam,kristen,katolik,hindu,buddha,konghucu',
+            'religion' => 'required|in:islam,christian,hindu,budha,konghucu',
             'address' => 'required|string|max:255',
-            'hobbies' => 'nullable|string|max:100',
-            'aspiration' => 'nullable|string|max:100',
-            'images_src' => 'nullable|file|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'status' => 'nullable|in:active,non_active',
+            'hobbies' => 'nullable|string|max:255',
+            'aspiration' => 'nullable|string|max:255',
+            'images_src' => 'nullable|file|image|mimes:jpeg,png,jpg,|max:2048',
+            'status' => 'nullable|in:active,inactive',
         ]);
+
+        $user = Auth::user();
 
         $data['user_id'] = Auth::id();
 
@@ -59,7 +60,11 @@ class StudentController extends Controller
             $data['images_src'] = $path;
         }
 
-        Student::create($data);
+        $student = Student::create($data);
+
+        $bill = $student->bills()->latest()->first();
+
+        Notification::send($user, new NewStudentNotification($student, $bill));
 
         return redirect()->route('user.home.view')->with('success', 'Siswa berhasil ditambahkan!');
     }
@@ -79,21 +84,16 @@ class StudentController extends Controller
             'nisn' => [
                 'required',
                 'digits:10',
-                function ($attribute, $value, $fail) {
-                    // kalau bukan 10 nol, cek unik
-                    if ($value !== '0000000000' && Student::where('nisn', $value)->exists()) {
-                        $fail('NISN sudah digunakan.');
-                    }
-                }
+                Rule::unique('students')->ignore($student->id),
             ],
-            'place_of_birth' => 'required|string|max:100',
+            'place_of_birth' => 'required|string|max:255',
             'date_of_birth' => 'required|date',
             'gender' => 'required|in:l,p',
-            'religion' => 'required|in:islam,kristen,katolik,hindu,buddha,konghucu',
+            'religion' => 'required|in:islam,christian,hindu,budha,konghucu',
             'address' => 'required|string|max:255',
-            'hobbies' => 'nullable|string|max:100',
-            'aspiration' => 'nullable|string|max:100',
-            'images_src' => 'nullable|file|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'hobbies' => 'nullable|string|max:255',
+            'aspiration' => 'nullable|string|max:255',
+            'images_src' => 'nullable|file|image|mimes:jpeg,png,jpg|max:2048',
             'status' => 'nullable|in:active,non_active',
         ]);
 

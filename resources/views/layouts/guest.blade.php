@@ -14,20 +14,31 @@
         @endif
     </title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="">
+<body class="font-sans">
 
-    <div>
-        <x-users.ui.flash-message />
-        {{ $slot }}
+    <div class="relative min-h-screen bg-cover bg-center"
+        style="background-image: url('{{ asset('images/bg-image-student.jpg') }}')">
+
+        <!-- Overlay gelap -->
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+
+        <!-- Konten di atas overlay -->
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-6">
+            <x-users.ui.flash-message />
+            {{ $slot }}
+        </div>
     </div>
+
 
 </body>
 

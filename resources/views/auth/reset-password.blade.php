@@ -1,12 +1,13 @@
 <x-guest-layout>
-    <div class="min-h-screen flex items-center justify-center px-4 bg-gradient-to-b from-teal-50 to-teal-100 py-3">
+    <div class="min-h-screen flex items-center justify-center">
         <div class="w-full max-w-sm bg-white p-8 rounded-2xl shadow-lg">
 
             <div class="mb-4 text-sm text-gray-700">
                 <p>Silahkan, masukan password baru anda, untuk akses masuk.</p>
             </div>
 
-            <form method="POST" action="{{ route('password.store') }}">
+            <form method="POST" action="{{ route('password.store') }}" x-data="{ loading: false }"
+                x-on:submit="loading = true">
                 @csrf
 
                 <!-- Password Reset Token -->
@@ -16,7 +17,7 @@
                 <div>
                     <x-input-label for="email" :value="__('Email')" />
                     <x-text-input id="email" class="block mt-1 w-full" type="email" name="email"
-                        :value="old('email', $request->email)" required autofocus autocomplete="username" />
+                        :value="old('email', $request->email)" required autofocus autocomplete="username" readonly />
                     <x-input-error :messages="$errors->get('email')" class="mt-2" />
                 </div>
 
@@ -39,7 +40,7 @@
                 </div>
 
                 <div class="flex items-center justify-end mt-4">
-                    <x-users.ui.user-button type="submit">
+                    <x-users.ui.user-button type="submit" x-bind:loading="loading" @click="loading = true;">
                         Reset Password
                     </x-users.ui.user-button>
                 </div>

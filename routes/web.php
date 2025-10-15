@@ -1,134 +1,81 @@
 <?php
 
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\Admin\AccountBankController;
-use App\Http\Controllers\Admin\BillController;
-use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\ContentManagementController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\LogActivityController;
-use App\Http\Controllers\Admin\PaymentManualsController;
-use App\Http\Controllers\Admin\StudentDataController;
+use Illuminate\Support\Facades\Auth;
+/* ---------------------------------- ADMIN --------------------------------- */
+use App\Http\Controllers\Admin\BankAccountController;
+use App\Http\Controllers\Admin\BillsController;
+use App\Http\Controllers\Admin\CategoriesController;
+use App\Http\Controllers\Admin\DashboardsController;
+use App\Http\Controllers\Admin\LogActivities;
+use App\Http\Controllers\Admin\ManualPaymentsController;
+use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\Admin\PostCategoriesController;
+use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\Profile\ProfileAdminController;
 use App\Http\Controllers\Admin\ServiceController;
-use App\Http\Controllers\Admin\UserFullController;
-
+use App\Http\Controllers\Admin\StudentsController;
+use App\Http\Controllers\Admin\UsersController;
+/* ---------------------------------- USERS --------------------------------- */
 use App\Http\Controllers\User\ManualPaymentController;
 use App\Http\Controllers\User\AboutController;
+use App\Http\Controllers\User\BillController;
 use App\Http\Controllers\User\HomePageController;
 use App\Http\Controllers\User\PostUserController;
 use App\Http\Controllers\User\StudentController;
+use App\Http\Controllers\User\UserNotificationController;
 use App\Http\Controllers\User\UserProfileController;
-
+/* ------------------------------ DEFAULT ROUTE ----------------------------- */
 use App\Http\Controllers\WelcomeController;
-use Maatwebsite\Excel\Row;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-// ADMINISTRATOR ROUTE
-Route::middleware(['auth', 'role:administrator'])->group(function () {
-    // Dashboard Admin Route
-    Route::get('/administrator/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard.index');
+/* ------------------------------- ADMIN ROUTE ------------------------------ */
+Route::middleware(['auth', 'role:administrator'])->prefix('/administrator')->name('admin.')->group(function () {
 
-    // Profile Admin Route
-    Route::prefix('/administrator/profile')->name('admin.profile.')->group(function () {
+    // Dashboard
+    Route::get('/dashboard', [DashboardsController::class, 'index'])->name('dashboard');
+
+    // Profile
+    Route::prefix('/profile')->name('profile.')->group(function () {
         Route::get('/', [ProfileAdminController::class, 'edit'])->name('edit');
         Route::patch('/', [ProfileAdminController::class, 'update'])->name('update');
         Route::delete('/', [ProfileAdminController::class, 'destroy'])->name('destroy');
     });
 
-    // Route category
-    Route::prefix('/administrator/categories')->name('admin.categories.')->group(function () {
-        Route::get('/', [CategoryController::class, 'index'])->name('index');
-        Route::post('/', [CategoryController::class, 'store'])->name('store');
-        Route::put('/{id}', [CategoryController::class, 'update'])->name('update');
-        Route::delete('/{id}', [CategoryController::class, 'destroy'])->name('destroy');
-    });
+    // Route Bill Delete / Export
+    Route::delete('/bill/delete-all', [BillsController::class, 'destroyAll'])->name('bill.destroyAll');
+    Route::get('/bill/export-excel', [BillsController::class, 'exportExcel'])->name('bill.exportExcel');
 
-    // Route Service
-    Route::prefix('/administrator/services')->name('admin.service.')->group(function () {
-        Route::get('/', [ServiceController::class, 'index'])->name('index');
-        Route::post('/', [ServiceController::class, 'store'])->name('store');
-        Route::put('/{id}', [ServiceController::class, 'update'])->name('update');
-        Route::delete('/{id}', [ServiceController::class, 'destroy'])->name('destroy');
-    });
+    // Route Verify / Rejected Payment
+    Route::patch('/payments/{id}/verify', [ManualPaymentsController::class, 'verify'])->name('payment.verify');
+    Route::patch('/payments/{id}/reject', [ManualPaymentsController::class, 'reject'])->name('payment.reject');
 
-    // Bill Management Routes
-    Route::prefix('/administrator/bills')->name('admin.bill.')->group(function () {
-        Route::get('/', [BillController::class, 'index'])->name('index');
-        Route::post('/', [BillController::class, 'store'])->name('store');
-        Route::get('/export', [BillController::class, 'exportExcel'])->name('export');
+    // Route Delete All Logs Data
+    Route::delete('/log/delete-all', [LogActivities::class, 'destroyAll'])->name('log.destroyAll');
 
-        // Gunakan 'all' sebagai parameter khusus
-        Route::delete('/all', [BillController::class, 'destroyAll'])->name('destroyAll');
+    // Route Delete All Notifications
+    Route::delete('/notification/delete-all', [NotificationController::class, 'destroyAll'])->name('notif.destroyAll');
 
-        // Route dengan UUID pattern untuk memastikan tidak conflict
-        Route::put('/{id}', [BillController::class, 'update'])->name('update')->where('id', '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}');
-        Route::put('/{bill}/update-status', [BillController::class, 'updateStatus'])->name('updateStatus');
-        Route::delete('/{id}', [BillController::class, 'destroy'])->name('destroy')->where('id', '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}');
-    });
-
-    Route::prefix('/administrator/payments')->name('admin.payment.')->group(function () {
-        Route::get('/', [PaymentManualsController::class, 'index'])->name('index');
-        Route::post('/', [PaymentManualsController::class, 'store'])->name('store');
-        // DELETE ALL DATA PAYMENTS
-        Route::delete('/delete-all', [PaymentManualsController::class, 'destroyAll'])->name('destroyAll');
-        Route::put('/{id}', [PaymentManualsController::class, 'update'])->name('update');
-        Route::delete('/{id}', [PaymentManualsController::class, 'destroy'])->name('destroy');
-        Route::put('/{manualPayment}/status-update', [PaymentManualsController::class, 'updateStatus'])->name('updateStatus');
-        Route::get('/export', [PaymentManualsController::class, 'exportExcel'])->name('export');
-    });
-
-    // Student Management Routes
-    Route::prefix('/administrator/students')->name('admin.student.')->group(function () {
-        Route::get('/', [StudentDataController::class, 'index'])->name('index');
-        Route::post('/', [StudentDataController::class, 'store'])->name('store');
-        // DELETE ALL DATA
-        Route::delete('/delete-all', [StudentDataController::class, 'destroyAll'])->name('destroyAll');
-        Route::put('/{id}', [StudentDataController::class, 'update'])->name('update');
-        Route::delete('/{id}', [StudentDataController::class, 'destroy'])->name('destroy');
-        Route::get('/export', [StudentDataController::class, 'exportExcel'])->name('export');
-    });
-
-    // User Management Routes
-    Route::prefix('/administrator/users')->name('admin.user.')->group(function () {
-        Route::get('/', [UserFullController::class, 'index'])->name('index');
-        Route::delete('/{id}', [UserFullController::class, 'destroy'])->name('destroy');
-        Route::get('/export', [UserFullController::class, 'exportExcel'])->name('export');
-    });
-
-    // Account Bank Routes
-    Route::prefix('/administrator/bank-account')->name('admin.bank.')->group(function () {
-        Route::get('/', [AccountBankController::class, 'index'])->name('index');
-        Route::post('/', [AccountBankController::class, 'store'])->name('store');
-        Route::post('/{id}/status', [AccountBankController::class, 'updateStatus'])->name('update-status');
-        Route::delete('/{id}', [AccountBankController::class, 'destroy'])->name('destroy');
-    });
-
-    Route::prefix('/administrator/category-post')->name('admin.category-post.')->group(function () {
-        Route::post('/', [ContentManagementController::class, 'addCategoryPost'])->name('addCategoryPost');
-    });
-
-    Route::prefix('/administrator/content')->name('admin.content.')->group(function () {
-        Route::get('/', [ContentManagementController::class, 'index'])->name('index');
-        Route::post('/', [ContentManagementController::class, 'store'])->name('store');
-        Route::put('/{id}', [ContentManagementController::class, 'update'])->name('update');
-        Route::delete('/{id}', [ContentManagementController::class, 'destroy'])->name('destroy');
-    });
-
-    // Log Activity Routes (READ-ONLY for security)
-    Route::prefix('/administrator/logs')->name('admin.log-activity.')->group(function () {
-        Route::get('/', [LogActivityController::class, 'index'])->name('view');
-        Route::delete('/delete-all', [LogActivityController::class, 'destroyAll'])->name('destroyAll');
-        Route::get('/{log}', [LogActivityController::class, 'show'])->name('show');
-    });
+    // Resources
+    Route::resources([
+        'bill' => BillsController::class,
+        'category' => CategoriesController::class,
+        'service' => ServiceController::class,
+        'manual-payment' => ManualPaymentsController::class,
+        'student' => StudentsController::class,
+        'user' => UsersController::class,
+        'bank' => BankAccountController::class,
+        'post' => PostController::class,
+        'post-category' => PostCategoriesController::class,
+        'log' => LogActivities::class,
+    ]);
 });
 
-// USER ROUTE
+
+/* ------------------------------- USER ROUTE ------------------------------- */
 Route::middleware(['auth', 'verified', 'role:user'])->group(function () {
 
     // Profile
@@ -154,36 +101,55 @@ Route::middleware(['auth', 'verified', 'role:user'])->group(function () {
         Route::get('/edit/{id}', [StudentController::class, 'edit'])->name('edit');
         Route::put('/update/{id}', [StudentController::class, 'update'])->name('update');
         Route::delete('/delete/{id}', [StudentController::class, 'destroy'])->name('destroy');
+        Route::get('/qrcodes/{id}', [StudentController::class, 'generateStudentQR'])->name('generateStudentQR');
+    });
+
+    // Bill Route
+    Route::prefix('/bills')->name('user.bill.')->group(function () {
+        Route::get('/show', [BillController::class, 'show'])->name('show-all');
     });
 
     // Payment Route
     Route::prefix('/manual-payment')->name('user.payment.')->group(function () {
+        Route::get('/', [ManualPaymentController::class, 'show'])->name('show');
         Route::get('/form/{bill}', [ManualPaymentController::class, 'form'])->name('form');
         Route::post('/store', [ManualPaymentController::class, 'store'])->name('store');
         Route::get('/history/{id}', [ManualPaymentController::class, 'showHistoryPayment'])->name('show-history');
         Route::get('/history/{id}/download', [ManualPaymentController::class, 'download'])->name('download');
+        Route::get('/invoice/bill/{bill}', [ManualPaymentController::class, 'invoicePaidBill'])->name('invoicePaidBill');
+        Route::get('/invoice/received-payment/{payment}', [ManualPaymentController::class, 'invoiceVerifiedPayment'])->name('invoiceVerifiedPayment');
     });
 
     // Post Content Route User
     Route::prefix('/information')->name('user.content.')->group(function () {
         Route::get('/post/{id}', [PostUserController::class, 'show'])->name('show');
     });
+
+    // Notification Route User
+    Route::prefix('/notification')->name('user.notification.')->group(function () {
+        Route::get('/', [UserNotificationController::class, 'show'])->name('show');
+        Route::post('/mark-all-read', [UserNotificationController::class, 'markAllRead'])->name('markAllRead');
+        Route::delete('/delete-all', [UserNotificationController::class, 'deleteAllNotifications'])->name('deleteAll');
+        Route::delete('/delete/{id}', [UserNotificationController::class, 'deleteNotification'])->name('delete');
+    });
 });
 
-// TERMS AND PRIVACY
+/* ------------------------------- OTHER ROUTE ------------------------------ */
 Route::view('/terms', 'terms')->name('terms');
-Route::view('/privacy', 'privacy')->name('privacy');
 
-// BILL CHECK STUDENT
-Route::get('/bills/search', [WelcomeController::class, 'searchAjax'])->name('bills.search.ajax');
+Route::get('/guide', function () {
+    return view('guide');
+});
 
+/* ---------------------------- BILLS ROUTE CHECK --------------------------- */
+Route::get('/bills/search', [WelcomeController::class, 'searchBills'])->name('bills.search.ajax');
 
-
+/* ----------------------------- REDIRECT ROLES ----------------------------- */
 Route::get('/dashboard', function () {
     $role = Auth::user()->role;
 
     return match ($role) {
-        'administrator' => redirect()->route('admin.dashboard.index'),
+        'administrator' => redirect()->route('admin.dashboard'),
         'user' => redirect()->route('user.home.view'),
         default => abort(403, 'Role tidak dikenal'),
     };

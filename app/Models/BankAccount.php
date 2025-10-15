@@ -27,4 +27,41 @@ class BankAccount extends Model
             }
         });
     }
+
+    protected $appends = [
+        'status_label',
+        'status_color',
+        'status_badge',
+    ];
+
+    // ATTRIBUTE
+
+    // Status label & color and others attribute
+    public function getStatusLabelAttribute()
+    {
+        return match ($this->status) {
+            'active' => 'Aktif',
+            'inactive' => 'Non Aktif',
+            default    => ucfirst($this->status),
+        };
+    }
+
+    // Warna Status (Bootstrap/ Tailwind class)
+    public function getStatusColorAttribute()
+    {
+        return match ($this->status) {
+            'inactive' => 'red',
+            'active' => 'green',
+            default => 'blue',
+        };
+    }
+
+    // Badge HTML langsung dari Model
+    public function getStatusBadgeAttribute()
+    {
+        return '<span class="px-2 py-1 text-xs rounded-full text-nowrap bg-'
+            . $this->status_color . '-500 text-white">'
+            . $this->status_label .
+            '</span>';
+    }
 }

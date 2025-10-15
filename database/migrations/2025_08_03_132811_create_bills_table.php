@@ -22,8 +22,6 @@ return new class extends Migration
             // FK
             $table->uuid('student_id');
             $table->foreign('student_id')->references('id')->on('students')->cascadeOnDelete();
-            $table->uuid('service_id');
-            $table->foreign('service_id')->references('id')->on('services')->cascadeOnDelete();
             // TS
             $table->timestamps();
         });

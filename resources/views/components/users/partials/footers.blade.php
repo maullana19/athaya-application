@@ -1,5 +1,5 @@
 <footer class="w-full bg-emerald-800 border-t border-gray-200 py-6">
-    <div class=" max-w-4xl flex flex-col text-left gap-3 mx-auto text-gray-100 px-6">
+    <div class=" max-w-lg flex flex-col text-left gap-3 mx-auto text-gray-100 px-6">
         <div>
             <h1> © 2025 - Paud Athaya.</h1>
             <small class="text-gray-200">
@@ -11,7 +11,7 @@
             <h1 class="mb-3 text-gray-400">Informasi</h1>
 
             <a href="{{ route('terms') }}" target="__blank">Syarat & Ketentuan</a>
-            <a href="#">Bantuan</a>
+            <a href="/guide" target="__blank">Penggunaan Aplikasi</a>
             </ul>
         </div>
     </div>

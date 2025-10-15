@@ -3,40 +3,33 @@
 @section('title', 'Informasi')
 
 @section('content-user')
-    <section class="px-4 py-6 max-w-2xl mx-auto">
+    <section class="py-3 max-w-lg mx-auto">
         {{-- Navigasi --}}
-        <div class="mb-6">
-            <x-users.ui.navigation-detail titleCenter="Riwayat Transaksi" backUrl="{{ route('user.home.view') }}">
-                {{-- Kosong --}}
-            </x-users.ui.navigation-detail>
+        <div class="mb-4">
+            <x-users.ui.navigation-detail titleCenter="Informasi" backUrl="{{ route('user.home.view') }}" />
         </div>
 
+        {{-- Artikel --}}
+        <article class="bg-white rounded-xl border border-gray-200 shadow overflow-hidden">
+            {{-- Gambar Header --}}
+            <img src="{{ $dataPost->thumbnail ? asset('storage/' . $dataPost->thumbnail) : asset('images/no-images.jpg') }}"
+                onerror="this.onerror=null;this.src='{{ asset('images/no-images.jpg') }}';" alt="{{ $dataPost->title }}"
+                class="w-full h-56 sm:h-64 object-cover">
 
-        {{-- Grid konten + sidebar --}}
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {{-- Konten Post --}}
-            <div class="lg:col-span-2 space-y-6">
-                <div class="bg-white shadow-md rounded-xl border border-gray-200 overflow-hidden">
-                    {{-- Gambar Post --}}
-                    <img src="{{ $dataPost->thumbnail ? asset('storage/' . $dataPost->thumbnail) : asset('images/no-images.jpg') }}"
-                        onerror="this.onerror=null;this.src='{{ asset('images/no-images.jpg') }}';"
-                        alt="{{ $dataPost->title }}" class="w-full h-60 object-cover rounded-t-xl">
+            {{-- Konten --}}
+            <div class="px-5 py-6 sm:px-6 sm:py-7 space-y-4">
+                <h1 class="text-xl sm:text-2xl font-bold text-gray-800 leading-snug">
+                    {{ $dataPost->title }}
+                </h1>
 
-                    <div class="px-6 py-5">
-                        <h2 class="text-2xl sm:text-3xl font-semibold text-gray-800 mb-2">
-                            {{ $dataPost->title }}
-                        </h2>
-                        <p class="text-sm text-gray-500 mb-4">
-                            Diposting pada: {{ $dataPost->created_at->format('d M Y') }}
-                        </p>
-                        <div class="prose prose-sm sm:prose base text-gray-700 max-w-none">
-                            <p>
-                                {{ $dataPost->content }}
-                            </p>
-                        </div>
-                    </div>
+                <p class="text-xs text-gray-500">
+                    Diposting pada: <span class="font-medium">{{ $dataPost->created_at->format('d M Y') }}</span>
+                </p>
+
+                <div class="text-sm sm:text-base text-gray-700 leading-relaxed space-y-3">
+                    {!! nl2br(e($dataPost->content)) !!}
                 </div>
             </div>
-        </div>
+        </article>
     </section>
 @endsection

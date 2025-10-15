@@ -14,7 +14,7 @@ class BillsExport implements FromCollection, WithHeadings, WithMapping
      */
     public function collection()
     {
-        return Bill::with('student', 'service')->get();
+        return Bill::with('student', 'services')->get();
     }
 
     public function map($bill): array
@@ -28,7 +28,6 @@ class BillsExport implements FromCollection, WithHeadings, WithMapping
             $bill->end_date,
             $bill->status,
             $bill->student->name_student,
-            $bill->service->name_service,
             $bill->updated_at,
         ];
     }
@@ -37,14 +36,13 @@ class BillsExport implements FromCollection, WithHeadings, WithMapping
     {
         return [
             'ID',
-            'TOTAL',
+            'TOTAL TAGIHAN',
             'DIBAYAR',
             'SISA BAYAR',
-            'PERIODE AWAL',
-            'PERIODE AKHIR',
+            'TGL AWAL',
+            'TGL AKHIR',
             'STATUS',
             'NAMA SISWA',
-            'NAMA PEMBAYARAN',
             'TERAKHIR DIUBAH',
         ];
     }

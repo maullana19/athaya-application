@@ -21,19 +21,18 @@
     @if ($showIcon)
         <span
             class="shrink-0 {{ $sz['icon'] }} rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600
-                     text-white grid place-items-center shadow-sm ring-1 ring-black/5">
+                     text-emerald-600 grid place-items-center shadow-sm ring-1 ring-black/5">
             <span class="font-bold leading-none">PA</span>
         </span>
     @endif
 
     <span class="flex flex-col leading-tight">
-        <span class="font-semibold {{ $sz['title'] }} text-white">
-            Paud Athaya
+        <span class="font-semibold {{ $sz['title'] }} text-emerald-700">
+            <span class="text-gray-800">Paud</span> Athaya
         </span>
 
         @if ($subtitle)
-            {{-- Sembunyikan sub judul di layar kecil, tampilkan ≥md --}}
-            <span class="hidden md:inline text-gray-300 {{ $sz['subtitle'] }}">
+            <span class="text-gray-700 {{ $sz['subtitle'] }}">
                 {{ $subtitle }}
             </span>
         @endif

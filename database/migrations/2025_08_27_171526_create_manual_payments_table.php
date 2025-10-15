@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->decimal('amount', 12, 2);
             $table->date('transfer_date')->nullable();
-            $table->string('proof')->nullable(); // bukti transfer (gambar)
+            $table->string('proof')->nullable();
             $table->enum('status', ['pending', 'verified', 'rejected'])->default('pending');
             // FK
             $table->uuid('bill_id');

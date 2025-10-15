@@ -1,3 +1,18 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* For Chrome, Safari, and Opera */
+.scroll-hidden::-webkit-scrollbar {
+    display: none;
+}
+
+/* For IE and Edge */
+.scroll-hidden {
+    -ms-overflow-style: none;
+}
+
+/* For Firefox */
+.scroll-hidden {
+    scrollbar-width: none;
+}

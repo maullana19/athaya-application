@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class Post extends Model
 {
@@ -30,6 +31,28 @@ class Post extends Model
         });
     }
 
+    protected $appends = [
+        'category_post_name',
+        'short_content'
+    ];
+
+
+    /* -------------------------------- ATTRIBUTE ------------------------------- */
+
+    // Get Category Post Name
+    public function getCategoryPostNameAttribute()
+    {
+        return optional($this->category_posting)->name;
+    }
+
+    // Short Content
+    public function getShortContentAttribute()
+    {
+
+        return Str::limit($this->content, 50);
+    }
+
+    /* ------------------------------ RELATIONSHIP ------------------------------ */
     public function category_posting()
     {
         return $this->belongsTo(PostCategory::class, 'category_post');

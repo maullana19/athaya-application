@@ -12,7 +12,7 @@ class WelcomeController extends Controller
         return view('welcome');
     }
 
-    public function searchAjax(Request $request)
+    public function searchBills(Request $request)
     {
         $codeStudent = $request->query('code_student');
 
@@ -20,12 +20,12 @@ class WelcomeController extends Controller
             return response()->json([]);
         }
 
-        $bills = Bill::with(['student', 'service'])
+        $bills = Bill::with(['student', 'services'])
             ->whereHas('student', function ($query) use ($codeStudent) {
                 $query->where('code_student', $codeStudent);
             })
             ->whereIn('status', ['unpaid', 'installment'])
-            ->where('end_date', '>=', now())
+            ->whereDate('end_date', '>=', now()->toDateString())
             ->orderBy('end_date', 'asc')
             ->get();
 

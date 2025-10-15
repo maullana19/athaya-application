@@ -9,7 +9,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
-use Illuminate\Support\Facades\Log;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -29,13 +28,10 @@ class AuthenticatedSessionController extends Controller
 
         if (! Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
             return back()->withErrors([
-                'email' => __('auth.failed'),
-            ]);
+                'email' => __('Email atau password salah.'),
+            ])->with('error', 'Login gagal!, Silahkan cek kembali email & password anda. ');
         }
 
-
-        Log::info('Login attempt', $request->only('email'));
-        Log::info('User logged in', ['user' => Auth::user()]);
 
         $request->session()->regenerate();
 
@@ -62,6 +58,6 @@ class AuthenticatedSessionController extends Controller
 
         session()->flash('success', 'Anda telah logout!');
 
-        return redirect('login');
+        return redirect('/');
     }
 }

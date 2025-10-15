@@ -1,60 +1,82 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
-@section('title', 'Admin | Data Pengguna')
+@section('title', 'Admin - Data User/Pengguna')
 
 @section('content')
-    <x-datatable :data="$dataUsers" :title="'Data Pengguna'" :columns="['NO', 'NAMA ORTU/WALI', 'EMAIL ORTU/WALI', 'TGL BERGABUNG', 'ACTION']">
-        <x-slot name="buttonExport">
-            <a href="{{ route('admin.user.export') }}">
-                <x-button-primary variant="secondary">Export </x-button-primary>
-            </a>
-        </x-slot>
-        @foreach ($dataUsers as $listUsers)
-            <tr>
-                <td class="py-3 pr-5 text-theme-sm dark:text-white">
-                    {{ $loop->iteration + ($dataUsers->currentPage() - 1) * $dataUsers->perPage() }}
-                </td>
-                <td class="py-3 pr-5 text-theme-sm dark:text-white">
-                    {{ $listUsers->name }}
-                </td>
-                <td class="py-3 pr-5 text-theme-sm dark:text-white">
 
-                    {{ $listUsers->email }}
-                </td>
-                <td class="py-3 pr-5 text-theme-sm dark:text-white">
+    <x-admin.ui.table :data="$dataUsers" :columns="[
+        'name' => 'Nama User/Ortu',
+        'email' => 'Email',
+        'email_verified_at_formatted' => 'Tgl Verifikasi',
+        'role' => 'Role',
+    ]">
 
-                    {{ \Carbon\Carbon::parse(trim($listUsers->created_at))->format('d/m/Y') }}
-                </td>
+        {{-- Button Action Add, Delete All, Export Excel --}}
+        <x-slot:buttonAction>
 
-                <td class="py-3 pr-5 ">
+            <x-admin.ui.buttons variant="success">
+                <a href="#">Export Excel</a>
+            </x-admin.ui.buttons>
 
-                    <div class="flex items-center gap-3">
+            <x-admin.ui.buttons variant="danger">
+                <a href="#">Hapus Semua</a>
+            </x-admin.ui.buttons>
 
-                        {{-- Modal Delete --}}
-                        <x-modal-default id="modal-delete-{{ $listUsers->id }}" title="Hapus Akun" buttonText="Hapus"
-                            saveText="Ya, Hapus" :showSave="true"
-                            action="{{ route('admin.user.destroy', $listUsers->id) }}" method="DELETE">
-                            <div class="p-6 text-theme-xl">
-                                <p> <span class="text-error-500">Peringatan!</span> , Apakah anda yakin ingin menghapus data
-                                    USER/Ortu/Wali
-                                    :
-                                    <strong class="text-error-500">{{ $listUsers->name }}</strong>?
-                                </p>
-                                <p>Setelah akun dihapus, seluruh data termasuk transaksi dan data lainnya akan ikut
-                                    hilang.
-                                </p>
-                                <p>Pastikan data sebelumnya disimpan atau diexport terlebih dahulu</p>
-                            </div>
+        </x-slot:buttonAction>
 
-                        </x-modal-default>
-                    </div>
+        {{-- Button Action Update, Delete By ID --}}
+        <x-slot:actions>
 
-                </td>
-            </tr>
-        @endforeach
+            <x-admin.ui.buttons size="sm" variant="danger"
+                @click="$dispatch('open-delete-user', { id: row.id, name: row.name })">
+                Hapus
+            </x-admin.ui.buttons>
+        </x-slot:actions>
 
-        <x-slot name="footer">
-            {{ $dataUsers->links() }}
-        </x-slot>
-    </x-datatable>
+    </x-admin.ui.table>
+
+
+    <div x-data="{
+        modalIsOpen: false,
+        userId: null,
+        userName: '',
+    }"
+        @open-delete-user.window="
+        modalIsOpen = true;
+        userId = $event.detail.id;
+        userName = $event.detail.name;
+    "
+        @close-delete-user.window="modalIsOpen = false" x-cloak>
+        <div x-show="modalIsOpen"
+            class="fixed inset-0 z-40 flex items-center justify-center bg-black/20 backdrop-blur-md p-4"
+            x-transition.opacity>
+            <div x-show="modalIsOpen" class="bg-white rounded shadow-xl p-6 w-full max-w-md" x-transition.scale>
+
+                <div class="mb-4">
+                    <h2 class="text-lg font-semibold">Konfirmasi Hapus</h2>
+                </div>
+
+                <p class="">Apakah anda yakin ingin menghapus Ortu/Wali : <strong x-text="userName"></strong>?</p>
+
+                <p class="mb-2">Semua data yang berkaitan akan ikut terhapus.</p>
+
+                <div class="flex justify-end gap-4 border-t pt-2">
+                    <button @click="modalIsOpen = false" class="px-4 py-2 rounded border hover:bg-gray-100 transition">
+                        Batal
+                    </button>
+
+                    <form :action="`{{ route('admin.user.destroy', ':id') }}`.replace(':id', userId)" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="px-4 py-2 rounded bg-red-600 text-white hover:bg-red-700 transition">
+                            Hapus
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
 @endsection

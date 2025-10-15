@@ -1,40 +1,22 @@
 @php
     $styles = [
         'success' => [
-            'border' => 'border-success-500',
-            'bg' => 'bg-success-50',
-            'dark_border' => 'dark:border-success-500/30',
-            'dark_bg' => 'dark:bg-success-500/15',
-            'icon_color' => 'text-success-500',
+            'border' => 'border-green-500',
+            'bg' => 'bg-green-50',
+            'icon_color' => 'text-green-500',
         ],
         'error' => [
-            'border' => 'border-error-500',
-            'bg' => 'bg-error-50',
-            'dark_border' => 'dark:border-error-500/30',
-            'dark_bg' => 'dark:bg-error-500/15',
-            'icon_color' => 'text-error-500',
-        ],
-        'warning' => [
-            'border' => 'border-warning-500',
-            'bg' => 'bg-warning-50',
-            'dark_border' => 'dark:border-warning-500/30',
-            'dark_bg' => 'dark:bg-warning-500/15',
-            'icon_color' => 'text-warning-500',
-        ],
-        'info' => [
-            'border' => 'border-brand-500',
-            'bg' => 'bg-brand-50',
-            'dark_border' => 'dark:border-brand-500/30',
-            'dark_bg' => 'dark:bg-brand-500/15',
-            'icon_color' => 'text-brand-500',
+            'border' => 'border-red-500',
+            'bg' => 'bg-red-50',
+            'icon_color' => 'text-red-500',
         ],
     ];
 
-    $s = $styles[$variant] ?? $styles['info'];
+    $s = $styles[$variant] ?? $styles['success'];
 @endphp
 
 <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 5000)" x-show="show"
-    class="rounded-xl border {{ $s['border'] }} {{ $s['bg'] }} p-4 my-6 {{ $s['dark_border'] }} {{ $s['dark_bg'] }}">
+    class="rounded-xl border {{ $s['border'] }} {{ $s['bg'] }} p-4 my-2">
     <div class="flex items-start gap-3">
         <div class="-mt-0.5 {{ $s['icon_color'] }}">
             {{-- Ikon bisa diganti sesuai variant --}}
@@ -46,12 +28,12 @@
 
         <div>
             @if ($title)
-                <h4 class="mb-1 text-sm font-semibold text-gray-800 dark:text-white/90">
+                <h4 class="mb-1 text-sm font-semibold text-gray-800 ">
                     {{ $title }}
                 </h4>
             @endif
 
-            <p class="text-sm text-gray-500 dark:text-gray-400">
+            <p class="text-sm text-gray-500 ">
                 {{ $message }}
             </p>
 

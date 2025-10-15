@@ -45,10 +45,6 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
-        // Auth::login($user);
-
-        session()->flash('success', 'Akun berhasil dibuat! Silahkan login 🎉');
-
-        return redirect(route('login', absolute: false));
+        return redirect(route('login', absolute: false))->with('success', 'Akun telah berhasil dibuat, silahkan cek email anda untuk verifikasi.');
     }
 }

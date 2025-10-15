@@ -13,8 +13,7 @@
             {{ config('app.name') }}
         @endif
     </title>
-
-    {{-- Google Font Roboto --}}
+    {{-- Google Font --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
@@ -24,17 +23,12 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body
-    style="
-    background-image: url('{{ asset('images/wave-haikei.svg') }}');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;">
+<body class="bg-gray-100 font-sans">
     {{-- Header --}}
     <x-users.partials.header />
 
     {{-- Content --}}
-    <main class="min-h-screen overflow-hidden font-sans px-3 py-3 ">
+    <main class="min-h-screen overflow-hidden  px-4 py-3 ">
 
         <x-users.ui.flash-message />
 
@@ -44,6 +38,7 @@
     {{-- Footer --}}
     <x-users.partials.footers />
 
+    @stack('scripts')
 </body>
 
 </html>
