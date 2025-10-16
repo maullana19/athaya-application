@@ -21,3 +21,4 @@ Aplikasi ini dibuat untuk memudahkan Siswa, Orang tua/Wali, hingga pihak sekolah
 - User mengirimkan Upload Bukti Foto Transfer Bank dan memasukan nominal Input.
 - Admin memvalidasi atau menolak pembayaran.
 - Bukti transfer akan hilang setelah Divalidasi.
+- Bukti transfer bisa disimpan oleh user sebagai bukti transaksi.
