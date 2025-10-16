@@ -19,13 +19,13 @@
                 + Data
             </x-admin.ui.buttons>
 
-            {{-- <x-admin.ui.buttons variant="success">
-                <a href="{{ route('admin.student.export') }}">Export Excel</a>
-            </x-admin.ui.buttons> --}}
+            <x-admin.ui.buttons variant="success">
+                <a href="{{ route('admin.student.exportExcel') }}">Export Excel</a>
+            </x-admin.ui.buttons>
 
-            {{-- <x-admin.ui.buttons variant="danger">
+            <x-admin.ui.buttons variant="danger">
                 <a href="{{ route('admin.student.destroyAll') }}">Hapus Semua</a>
-            </x-admin.ui.buttons> --}}
+            </x-admin.ui.buttons>
 
         </x-slot:buttonAction>
 

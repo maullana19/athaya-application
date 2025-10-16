@@ -103,23 +103,40 @@ class BillsController extends Controller
     }
 
 
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
-        $bill = Bill::findOrFail($id);
-
-        $bill->update([
-            'amount' => $request->amount,
+        $request->validate([
+            'amount' => 'required|numeric|min:0',
+            'paid_amount' => 'required|numeric|min:0',
+            'remaining_amount' => 'required|numeric|min:0',
+            'status' => 'required|in:unpaid,installment,paid',
         ]);
 
-        // Recalculate otomatis
-        $bill->recalculatePaymentStatus();
+        try {
+            $bill = Bill::findOrFail($id);
 
-        return back()->with('toast', [
-            'variant' => 'success',
-            'title' => 'Sukses',
-            'message' => 'Tagihan berhasil diperbarui!',
-        ]);
+            $bill->update([
+                'amount' => $request->amount,
+                'paid_amount' => $request->paid_amount,
+                'remaining_amount' => $request->remaining_amount,
+                'status' => $request->status,
+            ]);
+
+
+            return back()->with('toast', [
+                'variant' => 'success',
+                'title' => 'Berhasil',
+                'message' => 'Tagihan berhasil diperbarui.',
+            ]);
+        } catch (\Throwable $th) {
+            return back()->with('toast', [
+                'variant' => 'danger',
+                'title' => 'Gagal',
+                'message' => 'Terjadi kesalahan saat memperbarui tagihan.',
+            ]);
+        }
     }
+
 
 
 

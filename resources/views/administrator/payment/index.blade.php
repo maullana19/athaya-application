@@ -13,6 +13,14 @@
         'verified_by_name' => 'Diverifikasi Oleh',
         'status_badge' => 'Status',
     ]">
+        {{-- Button Action Add, Delete All, Export Excel --}}
+        <x-slot:buttonAction>
+
+            <x-admin.ui.buttons variant="success">
+                <a href="{{ route('admin.payment.exportExcel') }}">Export Excel</a>
+            </x-admin.ui.buttons>
+
+        </x-slot:buttonAction>
 
         {{-- Button Action Update, Delete By ID --}}
         <x-slot:actions>

@@ -27,8 +27,21 @@ class StudentController extends Controller
 
     public function store(Request $request)
     {
+        $messages = [
+            'name_student.regex' => 'Nama hanya boleh berisi huruf, angka, spasi, dan tanda baca umum.',
+            'place_of_birth.regex' => 'Tempat lahir hanya boleh berisi huruf, angka, spasi, dan tanda baca umum.',
+            'hobbies.regex' => 'Hobi hanya boleh berisi huruf, angka, spasi, dan tanda baca umum.',
+            'aspiration.regex' => 'Cita-cita hanya boleh berisi huruf, angka, spasi, dan tanda baca umum.',
+            'address.regex' => 'Alamat hanya boleh berisi huruf, angka, spasi, dan tanda baca umum.',
+        ];
+
         $data = $request->validate([
-            'name_student' => 'required|string|max:255',
+            'name_student' => [
+                'required',
+                'string',
+                'max:255',
+                'regex:/^[\p{L}\p{N}\s\.\,\-\'"]+$/u'
+            ],
             'nisn' => [
                 'required',
                 'digits:10',
@@ -38,16 +51,37 @@ class StudentController extends Controller
                     }
                 }
             ],
-            'place_of_birth' => 'required|string|max:255',
+            'place_of_birth' => [
+                'required',
+                'string',
+                'max:100',
+                'regex:/^[\p{L}\p{N}\s\.\,\-\'"]+$/u'
+            ],
             'date_of_birth' => 'required|date',
             'gender' => 'required|in:l,p',
             'religion' => 'required|in:islam,christian,hindu,budha,konghucu',
-            'address' => 'required|string|max:255',
-            'hobbies' => 'nullable|string|max:255',
-            'aspiration' => 'nullable|string|max:255',
-            'images_src' => 'nullable|file|image|mimes:jpeg,png,jpg,|max:2048',
+            'address' => [
+                'required',
+                'string',
+                'max:255',
+                'regex:/^[\p{L}\p{N}\s\.\,\-\'"]+$/u'
+            ],
+            'hobbies' => [
+                'nullable',
+                'string',
+                'max:255',
+                'regex:/^[\p{L}\p{N}\s\.\,\-\'"]+$/u'
+            ],
+            'aspiration' => [
+                'nullable',
+                'string',
+                'max:255',
+                'regex:/^[\p{L}\p{N}\s\.\,\-\'"]+$/u'
+            ],
+            'images_src' => 'nullable|file|image|mimes:jpeg,png,jpg|max:2048',
             'status' => 'nullable|in:active,inactive',
-        ]);
+        ], $messages);
+
 
         $user = Auth::user();
 
@@ -79,23 +113,56 @@ class StudentController extends Controller
     {
         $student = Student::findOrFail($id);
 
+        $messages = [
+            'name_student.regex' => 'Nama hanya boleh berisi huruf, angka, spasi, dan tanda baca umum.',
+            'place_of_birth.regex' => 'Tempat lahir hanya boleh berisi huruf, angka, spasi, dan tanda baca umum.',
+            'hobbies.regex' => 'Hobi hanya boleh berisi huruf, angka, spasi, dan tanda baca umum.',
+            'aspiration.regex' => 'Cita-cita hanya boleh berisi huruf, angka, spasi, dan tanda baca umum.',
+            'address.regex' => 'Alamat hanya boleh berisi huruf, angka, spasi, dan tanda baca umum.',
+        ];
+
         $data = $request->validate([
-            'name_student' => 'required|string|max:255',
+            'name_student' => [
+                'required',
+                'string',
+                'max:255',
+                'regex:/^[\p{L}\p{N}\s\.\,\-\'"]+$/u'
+            ],
             'nisn' => [
                 'required',
                 'digits:10',
-                Rule::unique('students')->ignore($student->id),
+                Rule::unique('students', 'nisn')->ignore($student->id),
             ],
-            'place_of_birth' => 'required|string|max:255',
+            'place_of_birth' => [
+                'required',
+                'string',
+                'max:100',
+                'regex:/^[\p{L}\p{N}\s\.\,\-\'"]+$/u'
+            ],
             'date_of_birth' => 'required|date',
             'gender' => 'required|in:l,p',
             'religion' => 'required|in:islam,christian,hindu,budha,konghucu',
-            'address' => 'required|string|max:255',
-            'hobbies' => 'nullable|string|max:255',
-            'aspiration' => 'nullable|string|max:255',
+            'address' => [
+                'required',
+                'string',
+                'max:255',
+                'regex:/^[\p{L}\p{N}\s\.\,\-\'"]+$/u'
+            ],
+            'hobbies' => [
+                'nullable',
+                'string',
+                'max:255',
+                'regex:/^[\p{L}\p{N}\s\.\,\-\'"]+$/u'
+            ],
+            'aspiration' => [
+                'nullable',
+                'string',
+                'max:255',
+                'regex:/^[\p{L}\p{N}\s\.\,\-\'"]+$/u'
+            ],
             'images_src' => 'nullable|file|image|mimes:jpeg,png,jpg|max:2048',
-            'status' => 'nullable|in:active,non_active',
-        ]);
+            'status' => 'nullable|in:active,inactive',
+        ], $messages);
 
         // Update user_id kalau perlu
         $data['user_id'] = Auth::id();

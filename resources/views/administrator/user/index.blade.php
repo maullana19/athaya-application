@@ -15,7 +15,7 @@
         <x-slot:buttonAction>
 
             <x-admin.ui.buttons variant="success">
-                <a href="#">Export Excel</a>
+                <a href="{{ route('admin.user.exportExcel') }}">Export Excel</a>
             </x-admin.ui.buttons>
 
             <x-admin.ui.buttons variant="danger">

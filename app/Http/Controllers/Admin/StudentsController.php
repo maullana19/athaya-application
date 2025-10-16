@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\StudentsExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Student\StoreStudentRequest;
 use App\Http\Requests\Admin\Student\UpdateStudentRequest;
-
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Storage;
 use App\Models\User;
 use App\Models\Student;
@@ -110,5 +111,29 @@ class StudentsController extends Controller
                 'message' => 'Data siswa gagal dihapus!',
             ]);
         }
+    }
+
+    public function destroyAll()
+    {
+        try {
+            Student::query()->delete();
+            return back()->with('toast', [
+                'variant' => 'success',
+                'title' => 'Sukses',
+                'message' => 'Semua data siswa berhasil terhapus!',
+            ]);
+        } catch (\Throwable $th) {
+            return back()->with('toast', [
+                'variant' => 'danger',
+                'title' => 'Gagal!',
+                'message' => 'Semua data siswa gagal dihapus!',
+            ]);
+        }
+    }
+
+
+    public function exportExcel()
+    {
+        return Excel::download(new StudentsExport, 'Data-siswa-athaya.xlsx');
     }
 }

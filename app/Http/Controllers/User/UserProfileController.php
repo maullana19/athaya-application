@@ -30,14 +30,18 @@ class UserProfileController extends Controller
     {
         $user = Auth::user();
 
+        $message = [
+            'name.regex' => 'Nama hanya mengandung karakter huruf!',
+        ];
+
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|regex:/^[\p{L}\s\-]+$/u',
             'password' => ['nullable', 'confirmed', Password::defaults()],
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:500',
             'birthdate' => 'nullable|date',
             'gender' => 'nullable|in:l,p'
-        ]);
+        ], $message);
 
         try {
             // Update user data

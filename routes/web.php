@@ -50,6 +50,7 @@ Route::middleware(['auth', 'role:administrator'])->prefix('/administrator')->nam
     Route::get('/bill/export-excel', [BillsController::class, 'exportExcel'])->name('bill.exportExcel');
 
     // Route Verify / Rejected Payment
+    Route::get('/payments/export-excel', [ManualPaymentsController::class, 'exportExcel'])->name('payment.exportExcel');
     Route::patch('/payments/{id}/verify', [ManualPaymentsController::class, 'verify'])->name('payment.verify');
     Route::patch('/payments/{id}/reject', [ManualPaymentsController::class, 'reject'])->name('payment.reject');
 
@@ -58,6 +59,13 @@ Route::middleware(['auth', 'role:administrator'])->prefix('/administrator')->nam
 
     // Route Delete All Notifications
     Route::delete('/notification/delete-all', [NotificationController::class, 'destroyAll'])->name('notif.destroyAll');
+
+    // Route Student Export / Delete All
+    Route::delete('/student/delete-all', [StudentsController::class, 'destroyAll'])->name('student.destroyAll');
+    Route::get('/student/export-excel', [StudentsController::class, 'exportExcel'])->name('student.exportExcel');
+
+    // Route User Export
+    Route::get('/user/export-excel', [UsersController::class, 'exportExcel'])->name('user.exportExcel');
 
     // Resources
     Route::resources([

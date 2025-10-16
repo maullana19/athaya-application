@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\UserExport;
 
 class UsersController extends Controller
 {
@@ -64,5 +66,10 @@ class UsersController extends Controller
                 'message' => 'Data user gagal terhapus!',
             ]);
         }
+    }
+
+    public function exportExcel()
+    {
+        return Excel::download(new UserExport, 'Data-User-athaya.xlsx');
     }
 }

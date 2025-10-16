@@ -66,7 +66,7 @@ class Bill extends Model
     public function getShortBillIdAttribute()
     {
         $lastPart = substr(strrchr($this->id, '-'), 1);
-        return 'ID-' . strtoupper($lastPart);
+        return 'BPA-' . strtoupper($lastPart);
     }
 
     // For checkstatus if end_date is final

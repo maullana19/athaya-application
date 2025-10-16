@@ -33,10 +33,11 @@ class PaymentSendNotification extends Notification
 
     public function toDatabase($notifiable)
     {
+        $shortIdPay = substr(strrchr($this->payment->id, '-'), 1);
+        $shortIdBill = substr(strrchr($this->bill->id, '-'), 1);
+
         return [
-            'message' => 'Pembayaran ID-' . $this->payment->id .
-                ' untuk tagihan ' . $this->bill->id .
-                ' telah dikirim. Segera verifikasi!',
+            'message' => 'Pembayaran dengan ID: PPA-' . strtoupper($shortIdPay) . ' untuk tagihan ID: BPA-' . strtoupper($shortIdBill) . ' telah dikirim. Segera verifikasi!',
             'amount' => $this->payment->amount,
             'status' => $this->payment->status,
         ];

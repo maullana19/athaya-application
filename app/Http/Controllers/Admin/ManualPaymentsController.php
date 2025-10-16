@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ManualPayment;
+use Maatwebsite\Excel\Facades\Excel;
 use App\Models\Service;
 use App\Notifications\PaymentRejectNotification;
 use App\Notifications\PaymentReceivedNotification;
@@ -140,5 +141,10 @@ class ManualPaymentsController extends Controller
             'title' => 'Ditolak',
             'message' => 'Pembayaran ini ditolak!',
         ]);
+    }
+
+    public function exportExcel()
+    {
+        return Excel::download(new ManualPayment, 'Data-pembayaran-masuk-athaya.xlsx');
     }
 }

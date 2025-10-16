@@ -18,14 +18,14 @@ class UserSeeder extends Seeder
         $admin = User::create([
             'name' => 'Admin',
             'email' => 'admin@example.com',
-            'password' => Hash::make('123456789'),
+            'password' => Hash::make('athayaJkt2025'),
             'role' => 'administrator',
             'aggrement' => true,
             'email_verified_at' => now(),
         ]);
 
         $admin->profile()->create([
-            'phone' => '08123456789',
+            'phone' => '089123123123',
             'address' => 'Kp. Bulak Teko, Kalideres. Jakarta barat',
             'birthdate' => '1990-01-01',
             'gender' => 'l',
@@ -42,7 +42,7 @@ class UserSeeder extends Seeder
         ]);
 
         $user->profile()->create([
-            'phone' => '505050500505',
+            'phone' => '089123123123',
             'address' => 'Jl. kalideres No.1',
             'birthdate' => '1995-01-01',
             'gender' => 'l',

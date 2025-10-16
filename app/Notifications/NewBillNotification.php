@@ -3,20 +3,17 @@
 namespace App\Notifications;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class NewBillNotification extends Notification
 {
     use Queueable;
 
-    /**
-     * Create a new notification instance.
-     */
-    public function __construct(public $bill)
+    public $bill;
+
+    public function __construct($bill)
     {
-        //
+        $this->bill = $bill;
     }
 
     /**
@@ -31,9 +28,11 @@ class NewBillNotification extends Notification
 
     public function toDatabase($notifiable)
     {
+        $shortIdBill = substr(strrchr($this->bill->id, '-'), 1);
+
         return [
             'title' => 'Tagihan Baru',
-            'message' => 'Tagihan untuk siswa Anda telah diterbitkan.',
+            'message' => "Tagihan untuk siswa anda telah terbit. Dengan ID:" . strtoupper($shortIdBill),
             'bill_id' => $this->bill->id,
         ];
     }

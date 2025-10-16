@@ -2,7 +2,7 @@
 
 @php
     $lastPart = substr(strrchr($bill->id, '-'), 1);
-    $formattedId = 'ID-' . strtoupper($lastPart);
+    $formattedId = 'BPA-' . strtoupper($lastPart);
 @endphp
 
 <div class="bg-white border rounded-2xl shadow-md p-5 hover:shadow-lg transition duration-300">

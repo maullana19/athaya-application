@@ -29,12 +29,16 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        $message = [
+            'name.regex' => 'Nama hanya mengandung karakter huruf!',
+        ];
+
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s\-]+$/u'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'aggrement' => 'accepted',
-        ]);
+        ], $message);
 
         $user = User::create([
             'name' => $request->name,
