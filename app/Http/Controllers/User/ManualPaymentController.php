@@ -128,7 +128,7 @@ class ManualPaymentController extends Controller
     public function invoicePaidBill(Bill $bill)
     {
         $lastPart = substr(strrchr($bill->id, '-'), 1);
-        $formattedId = 'ID-' . strtoupper($lastPart);
+        $formattedId = 'BPA-' . strtoupper($lastPart);
 
         $statusLabel = [
             'unpaid' => 'Belum lunas',
@@ -138,13 +138,13 @@ class ManualPaymentController extends Controller
 
         $pdf = Pdf::loadView('user.payment.invoice.bill', compact('bill'));
 
-        return $pdf->download("PAT-Bill-{$formattedId}.pdf");
+        return $pdf->download("Invoice-{$formattedId}.pdf");
     }
 
     public function invoiceVerifiedPayment(ManualPayment $payment)
     {
         $lastPart = substr(strrchr($payment->id, '-'), 1);
-        $formattedId = 'ID-' . strtoupper($lastPart);
+        $formattedId = 'PPA-' . strtoupper($lastPart);
 
         $statusLabel = [
             'verified' => 'Diterima',
@@ -158,6 +158,6 @@ class ManualPaymentController extends Controller
             'statusLabel' => $statusLabel,
         ]);
 
-        return $pdf->download("PPA-{$formattedId}.pdf");
+        return $pdf->download("Invoice-{$formattedId}.pdf");
     }
 }

@@ -56,7 +56,11 @@
 
             {{-- DELETE SELECT --}}
             <x-admin.ui.buttons size="sm" variant="danger"
-                @click="$dispatch('open-delete-bill', { id: row.id, amount: row.amount })">
+                @click="$dispatch('open-delete-bill', {
+                    id: row.id,
+                    amount: row.amount,
+                    student_name: row.student_name
+                })">
                 Hapus
             </x-admin.ui.buttons>
         </x-slot:actions>
@@ -283,11 +287,13 @@
         modalIsOpen: false,
         billId: null,
         billAmount: '',
+        billStudentName: '',
     }"
         @open-delete-bill.window="
         modalIsOpen = true;
         billId = $event.detail.id;
         billAmount = $event.detail.amount;
+        billStudentName = $event.detail.name_student;
     "
         @close-delete-bill.window="modalIsOpen = false" x-cloak>
         <div x-show="modalIsOpen"
@@ -299,10 +305,24 @@
                     <h2 class="text-lg font-semibold">Konfirmasi Hapus</h2>
                 </div>
 
-                <p class="">Apakah anda yakin ingin menghapus pembayaran <strong x-text="billAmount"></strong>?
-                </p>
+                <h1 class="text-red-500">
+                    Apakah anda yakin ingin mengapus data tagihan :
+                </h1>
 
-                <p class="mb-2">Semua data yang berkaitan akan ikut terhapus.</p>
+                <ul class="list-disc p-6">
+                    <li>
+                        ID : <strong x-text="billId"></strong>
+                    </li>
+                    <li>
+                        Nominal : Rp<strong x-text="billAmount"></strong>
+                    </li>
+                    <li>
+                        Siswa : <strong x-text="billStudentName"></strong>
+                    </li>
+                </ul>
+
+                <p>Silahkan back up data terlebih dahulu jika diperlukan.</p>
+
 
                 <div class="flex justify-end gap-4 border-t pt-2">
                     <button @click="modalIsOpen = false" class="px-4 py-2 rounded border hover:bg-gray-100 transition">

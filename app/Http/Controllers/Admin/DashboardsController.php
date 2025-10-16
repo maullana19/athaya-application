@@ -9,6 +9,7 @@ use App\Models\Bill;
 use App\Models\ManualPayment;
 use App\Models\Student;
 use App\Models\User;
+use Illuminate\Notifications\DatabaseNotification;
 
 
 class DashboardsController extends Controller
@@ -34,7 +35,11 @@ class DashboardsController extends Controller
         // Total Bank
         $bankTotal = BankAccount::count();
 
-        $notifications = Auth::user()->notifications()->latest()->get();
+        // Fetch notifications from the database to avoid calling notifications() on User model
+        $notifications = DatabaseNotification::where('notifiable_id', Auth::id())
+            ->where('notifiable_type', User::class)
+            ->latest()
+            ->get();
 
 
         return view('administrator.dashboard.index', compact(

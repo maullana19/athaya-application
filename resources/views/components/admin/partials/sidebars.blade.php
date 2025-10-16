@@ -14,7 +14,7 @@
              <span class="sr-only">homepage</span>
              Paud Athaya
          </a>
-         <small>Admin Panel</small>
+         <small>Administrator System</small>
      </div>
 
 
@@ -31,76 +31,94 @@
 
          <a href="{{ route('admin.dashboard') }}" :class=""
              class="{{ request()->routeIs('admin.dashboard') ? 'bg-gray-100 font-semibold text-gray-700' : '' }} flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-on-surface underline-offset-2 hover:bg-gray-200 hover:text-black rounded focus-visible:underline focus:outline-hidden ">
-             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 24 24">
+
+             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 15 15">
                  <path fill="currentColor"
-                     d="M10 3H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1m10 0h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1M10 13H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1m7 0a4 4 0 1 1-3.995 4.2L13 17l.005-.2A4 4 0 0 1 17 13" />
+                     d="M5.25 8c.228 0 .426 0 .6.042a1.5 1.5 0 0 1 1.11 1.107c.04.175.04.373.04.601v2.5c0 .228 0 .426-.041.6a1.5 1.5 0 0 1-1.109 1.11c-.174.04-.372.04-.6.04h-2.5c-.228 0-.426 0-.6-.041a1.5 1.5 0 0 1-1.108-1.108C1 12.676 1 12.478 1 12.25v-2.5c0-.228 0-.426.042-.6a1.5 1.5 0 0 1 1.107-1.108C2.324 8 2.522 8 2.75 8zm7 0c.228 0 .426 0 .6.042a1.5 1.5 0 0 1 1.109 1.107c.042.175.041.373.041.601v2.5c0 .228 0 .426-.041.6a1.5 1.5 0 0 1-1.108 1.109c-.175.042-.373.041-.601.041h-2.5c-.228 0-.426 0-.6-.041a1.5 1.5 0 0 1-1.108-1.108C8 12.676 8 12.478 8 12.25v-2.5c0-.228 0-.426.042-.6a1.5 1.5 0 0 1 1.107-1.108C9.324 8 9.522 8 9.75 8zM2.8 9c-.307 0-.373.003-.416.014a.5.5 0 0 0-.37.37c-.01.043-.014.11-.014.416v2.4c0 .308.003.374.014.417a.5.5 0 0 0 .37.37c.043.01.11.013.416.013h2.4c.308 0 .374-.003.417-.014a.5.5 0 0 0 .37-.369c.01-.043.013-.11.013-.417V9.8c0-.307-.003-.373-.014-.416a.5.5 0 0 0-.369-.37C5.574 9.004 5.507 9 5.2 9zm7 0c-.307 0-.373.003-.416.014a.5.5 0 0 0-.37.37c-.01.043-.014.11-.014.416v2.4c0 .308.003.374.014.417a.5.5 0 0 0 .37.37c.043.01.11.013.416.013h2.4c.308 0 .374-.003.417-.014a.5.5 0 0 0 .37-.369c.01-.043.013-.11.013-.417V9.8c0-.307-.004-.373-.014-.416a.5.5 0 0 0-.369-.37c-.043-.01-.11-.014-.417-.014zM5.25 1c.228 0 .426 0 .6.042a1.5 1.5 0 0 1 1.11 1.107c.04.175.04.373.04.601v2.5c0 .228 0 .426-.041.6A1.5 1.5 0 0 1 5.85 6.96c-.174.04-.372.04-.6.04h-2.5c-.228 0-.426 0-.6-.041A1.5 1.5 0 0 1 1.041 5.85C1 5.676 1 5.478 1 5.25v-2.5c0-.228 0-.426.042-.6a1.5 1.5 0 0 1 1.107-1.108C2.324 1 2.522 1 2.75 1zm7 0c.228 0 .426 0 .6.042a1.5 1.5 0 0 1 1.109 1.107c.042.175.041.373.041.601v2.5c0 .228 0 .426-.041.6a1.5 1.5 0 0 1-1.109 1.11c-.174.04-.372.04-.6.04h-2.5c-.228 0-.426 0-.6-.041A1.5 1.5 0 0 1 8.041 5.85C8 5.676 8 5.478 8 5.25v-2.5c0-.228 0-.426.042-.6a1.5 1.5 0 0 1 1.107-1.108C9.324 1 9.522 1 9.75 1zM2.8 2c-.307 0-.373.003-.416.014a.5.5 0 0 0-.37.37c-.01.043-.014.11-.014.416v2.4c0 .308.003.374.014.417a.5.5 0 0 0 .37.37c.043.01.11.013.416.013h2.4c.308 0 .374-.003.417-.014a.5.5 0 0 0 .37-.369c.01-.043.013-.11.013-.417V2.8c0-.307-.003-.373-.014-.416a.5.5 0 0 0-.369-.37C5.574 2.004 5.507 2 5.2 2zm7 0c-.307 0-.373.003-.416.014a.5.5 0 0 0-.37.37c-.01.043-.014.11-.014.416v2.4c0 .308.003.374.014.417a.5.5 0 0 0 .37.37c.043.01.11.013.416.013h2.4c.308 0 .374-.003.417-.014a.5.5 0 0 0 .37-.369c.01-.043.013-.11.013-.417V2.8c0-.307-.004-.373-.014-.416a.5.5 0 0 0-.369-.37c-.043-.01-.11-.014-.417-.014z" />
              </svg>
              <span>Dashboard</span>
          </a>
 
          <a href="{{ route('admin.bill.index') }}"
              class="{{ request()->routeIs('admin.bill.index') ? 'bg-gray-100 font-semibold text-gray-700' : '' }} flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-on-surface underline-offset-2 hover:bg-gray-200 hover:text-black rounded focus-visible:underline focus:outline-hidden ">
-             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 16 16">
-                 <path fill="currentColor"
-                     d="M9 14a7 7 0 1 0-6.93-8H6a3 3 0 0 1 2 .764V3.5a.5.5 0 0 1 1 0V7h2.5a.5.5 0 1 1 0 1H8.828c.11.313.17.65.17 1zM0 9a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5.5 0h-3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1m0 2h-3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1m0 2h-3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1" />
+
+             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 24 24">
+                 <g fill="none" stroke="currentColor" stroke-width="1.5">
+                     <path
+                         d="M16.755 2h-9.51c-1.159 0-1.738 0-2.206.163a3.05 3.05 0 0 0-1.881 1.936C3 4.581 3 5.177 3 6.37v14.004c0 .858.985 1.314 1.608.744a.946.946 0 0 1 1.284 0l.483.442a1.657 1.657 0 0 0 2.25 0a1.657 1.657 0 0 1 2.25 0a1.657 1.657 0 0 0 2.25 0a1.657 1.657 0 0 1 2.25 0a1.657 1.657 0 0 0 2.25 0l.483-.442a.946.946 0 0 1 1.284 0c.623.57 1.608.114 1.608-.744V6.37c0-1.193 0-1.79-.158-2.27a3.05 3.05 0 0 0-1.881-1.937C18.493 2 17.914 2 16.755 2Z" />
+                     <path stroke-linecap="round" d="M10.5 11H17M7 11h.5M7 7.5h.5m-.5 7h.5m3-7H17m-6.5 7H17" />
+                 </g>
              </svg>
              <span>Tagihan</span>
          </a>
 
          <a href="{{ route('admin.category.index') }}"
              class="{{ request()->routeIs('admin.category.index') ? 'bg-gray-100 font-semibold text-gray-700' : '' }} flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-on-surface underline-offset-2 hover:bg-gray-200 hover:text-black rounded focus-visible:underline focus:outline-hidden ">
-             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 512 512">
+
+             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 24 24">
                  <path fill="currentColor"
-                     d="M40 48c-13.3 0-24 10.7-24 24v48c0 13.3 10.7 24 24 24h48c13.3 0 24-10.7 24-24V72c0-13.3-10.7-24-24-24zm152 16c-17.7 0-32 14.3-32 32s14.3 32 32 32h288c17.7 0 32-14.3 32-32s-14.3-32-32-32zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32h288c17.7 0 32-14.3 32-32s-14.3-32-32-32zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32h288c17.7 0 32-14.3 32-32s-14.3-32-32-32zM16 232v48c0 13.3 10.7 24 24 24h48c13.3 0 24-10.7 24-24v-48c0-13.3-10.7-24-24-24H40c-13.3 0-24 10.7-24 24m24 136c-13.3 0-24 10.7-24 24v48c0 13.3 10.7 24 24 24h48c13.3 0 24-10.7 24-24v-48c0-13.3-10.7-24-24-24z" />
+                     d="M21 8H7a1 1 0 0 1 0-2h14a1 1 0 0 1 0 2m0 5H7a1 1 0 0 1 0-2h14a1 1 0 0 1 0 2m0 5H7a1 1 0 0 1 0-2h14a1 1 0 0 1 0 2M3 8a1 1 0 0 1-.38-.08a1.2 1.2 0 0 1-.33-.21a1.2 1.2 0 0 1-.21-.33a.95.95 0 0 1 0-.76a1.2 1.2 0 0 1 .21-.33a1 1 0 0 1 1.09-.21a1 1 0 0 1 .33.21a1.2 1.2 0 0 1 .21.33a.94.94 0 0 1 0 .76a1.2 1.2 0 0 1-.21.33A1 1 0 0 1 3 8m0 5a1 1 0 0 1-.38-.08a1.2 1.2 0 0 1-.33-.21a1.2 1.2 0 0 1-.21-.33a.95.95 0 0 1 0-.76a1 1 0 0 1 .21-.33a1.2 1.2 0 0 1 .33-.21a1 1 0 0 1 1.09.21a1 1 0 0 1 .21.33a.94.94 0 0 1 0 .76a1.2 1.2 0 0 1-.21.33a1.2 1.2 0 0 1-.33.21A1 1 0 0 1 3 13m0 5a1 1 0 0 1-.38-.08a1.2 1.2 0 0 1-.33-.21a.99.99 0 0 1-.21-1.09a1 1 0 0 1 .21-.33a1 1 0 0 1 .33-.21a1 1 0 0 1 .76 0a1 1 0 0 1 .33.21a1 1 0 0 1 .21.33a.99.99 0 0 1-.21 1.09a1.2 1.2 0 0 1-.33.21A1 1 0 0 1 3 18" />
              </svg>
              <span>Kategori Pembayaran</span>
          </a>
 
          <a href="{{ route('admin.service.index') }}"
              class="{{ request()->routeIs('admin.service.index') ? 'bg-gray-100 font-semibold text-gray-700' : '' }} flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-on-surface underline-offset-2 hover:bg-gray-200 hover:text-black rounded focus-visible:underline focus:outline-hidden ">
+
              <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 24 24">
-                 <path fill="currentColor"
-                     d="M24 9.33a1.5 1.5 0 0 0-1.5-1.5h-6.57a.3.3 0 0 0-.18.07l-6.34 6.34a2 2 0 0 1-1 .55a20 20 0 0 1-2.89.54a2 2 0 0 1-2-2.39l.5-2.5a2 2 0 0 1 .55-1l1.18-1.18a.26.26 0 0 0-.18-.43H1.5A1.5 1.5 0 0 0 0 9.33v11a1.5 1.5 0 0 0 1.5 1.5h21a1.5 1.5 0 0 0 1.5-1.5Zm-11.5 7.75h8a.75.75 0 0 1 0 1.5h-8a.75.75 0 0 1 0-1.5" />
-                 <path fill="currentColor"
-                     d="M5.65 10.48a.5.5 0 0 0-.14.25L5 13.23a.49.49 0 0 0 .14.45a.48.48 0 0 0 .45.14l2.5-.5a.5.5 0 0 0 .25-.14l7.76-7.75a1.91 1.91 0 0 0-2.7-2.7Z" />
+                 <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                     stroke-width="1.5">
+                     <path d="m8.212 15.637l-3.712.53l.53-3.712l9.546-9.546a2.25 2.25 0 0 1 3.182 3.182z" />
+                     <path
+                         d="M5.25 8.25h-3a1.5 1.5 0 0 0-1.5 1.5v10.5a1.5 1.5 0 0 0 1.5 1.5h19.5a1.5 1.5 0 0 0 1.5-1.5V9.75a1.5 1.5 0 0 0-1.5-1.5h-1.5m0 9.75h-7.5m7.5-3.75h-4.5" />
+                 </g>
              </svg>
              <span>Layanan Pembayaran</span>
          </a>
 
          <a href="{{ route('admin.manual-payment.index') }}"
              class="{{ request()->routeIs('admin.manual-payment.index') ? 'bg-gray-100 font-semibold text-gray-700' : '' }} flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-on-surface underline-offset-2 hover:bg-gray-200 hover:text-black rounded focus-visible:underline focus:outline-hidden ">
-             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 48 48">
-                 <path fill="currentColor" fill-rule="evenodd"
-                     d="M26 9a2 2 0 1 1-4 0V3a2 2 0 1 1 4 0zm8 2a2 2 0 1 1-4 0V6a2 2 0 1 1 4 0zm-18 2a2 2 0 0 1-2-2V6a2 2 0 1 1 4 0v5a2 2 0 0 1-2 2m8 33.5c-7.463 0-12.67-.189-15.921-.367c-3.188-.174-5.85-2.49-6.174-5.776c-.217-2.2-.405-5.284-.405-9.357s.188-7.157.405-9.357c.324-3.287 2.986-5.602 6.174-5.776c3.25-.178 8.458-.367 15.921-.367s12.67.189 15.921.367c3.188.174 5.85 2.49 6.174 5.776c.217 2.2.405 5.284.405 9.357s-.188 7.157-.405 9.357c-.324 3.287-2.986 5.602-6.174 5.776c-3.25.178-8.458.367-15.921.367m0-26a1.5 1.5 0 0 1 1.5 1.5v1.046q.484.06.945.162c1.083.238 2.177.662 2.995 1.32a1.5 1.5 0 1 1-1.88 2.338c-.33-.266-.937-.547-1.757-.727a7.8 7.8 0 0 0-2.491-.134c-.823.096-1.442.33-1.82.617c-.32.245-.492.537-.492 1.003c0 .358.08.556.157.679c.083.132.227.277.494.43c.6.342 1.47.543 2.663.8l.113.023c1.04.223 2.362.505 3.411 1.105c.577.33 1.136.787 1.546 1.438c.415.661.616 1.427.616 2.275c0 1.472-.666 2.62-1.673 3.388c-.823.628-1.832.977-2.827 1.146V40a1.5 1.5 0 0 1-3 0v-1.046q-.484-.06-.945-.163c-1.083-.237-2.177-.66-2.994-1.318a1.5 1.5 0 0 1 1.879-2.339c.33.266.937.547 1.757.727a7.8 7.8 0 0 0 2.491.134c.823-.096 1.442-.329 1.82-.617c.32-.245.492-.537.492-1.003c0-.358-.08-.556-.157-.679c-.083-.132-.227-.277-.493-.43c-.6-.342-1.47-.544-2.664-.8l-.113-.023c-1.04-.223-2.362-.505-3.41-1.105c-.578-.33-1.137-.787-1.546-1.439c-.415-.66-.617-1.427-.617-2.274c0-1.472.666-2.62 1.673-3.388c.823-.628 1.832-.977 2.827-1.146V22a1.5 1.5 0 0 1 1.5-1.5M35 31a2 2 0 0 1 2-2h1a2 2 0 1 1 0 4h-1a2 2 0 0 1-2-2m-24-2a2 2 0 1 1 0 4h-1a2 2 0 1 1 0-4z"
-                     clip-rule="evenodd" />
+
+             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 24 24">
+                 <path fill="currentColor"
+                     d="M20 17h2v-2h-2zm0-10v6h2V7M6 16h5v2H6m0-6h8v2H6M4 2c-1.11 0-2 .89-2 2v16c0 1.11.89 2 2 2h12c1.11 0 2-.89 2-2V8l-6-6M4 4h7v5h5v11H4Z" />
              </svg>
-             <span>Data Pembayaran</span>
+             <span>Pembayaran Masuk</span>
          </a>
 
          <a href="{{ route('admin.bank.index') }}"
              class="{{ request()->routeIs('admin.bank.index') ? 'bg-gray-100 font-semibold text-gray-700' : '' }} flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-on-surface underline-offset-2 hover:bg-gray-200 hover:text-black rounded focus-visible:underline focus:outline-hidden ">
-             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 32 32">
-                 <path fill="currentColor" d="M8 14h11v2H8Zm0 5h13v2H8Z" />
-                 <path fill="currentColor"
-                     d="M28 4H4a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 2v2H4V6ZM4 26V10h24v16Z" />
+
+
+             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 512 512">
+                 <rect width="416" height="320" x="48" y="96" fill="none" stroke="currentColor"
+                     stroke-linecap="round" stroke-linejoin="round" stroke-width="32" rx="56" ry="56" />
+                 <path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="60"
+                     d="M48 192h416M128 300h48v20h-48z" />
              </svg>
              <span>Akun Bank</span>
          </a>
 
          <a href="{{ route('admin.student.index') }}"
              class="{{ request()->routeIs('admin.student.index') ? 'bg-gray-100 font-semibold text-gray-700' : '' }} flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-on-surface underline-offset-2 hover:bg-gray-200 hover:text-black rounded focus-visible:underline focus:outline-hidden ">
+
              <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 24 24">
-                 <path fill="currentColor"
-                     d="M16 8c0 2.21-1.79 4-4 4s-4-1.79-4-4l.11-.94L5 5.5L12 2l7 3.5v5h-1V6l-2.11 1.06zm-4 6c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4" />
+                 <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                     stroke-width="1.5">
+                     <path d="M2.5 6L8 4l5.5 2L11 7.5V9s-.667-.5-3-.5S5 9 5 9V7.5zm0 0v4" />
+                     <path
+                         d="M11 8.5v.889c0 1.718-1.343 3.111-3 3.111s-3-1.393-3-3.111V8.5m10.318 2.53s.485-.353 2.182-.353s2.182.352 2.182.352m-4.364 0V10L13.5 9l4-1.5l4 1.5l-1.818 1v1.03m-4.364 0v.288a2.182 2.182 0 1 0 4.364 0v-.289M4.385 15.926c-.943.527-3.416 1.602-1.91 2.947C3.211 19.53 4.03 20 5.061 20h5.878c1.03 0 1.85-.47 2.586-1.127c1.506-1.345-.967-2.42-1.91-2.947c-2.212-1.235-5.018-1.235-7.23 0M16 20h3.705c.773 0 1.387-.376 1.939-.902c1.13-1.076-.725-1.936-1.432-2.357A5.34 5.34 0 0 0 16 16.214" />
+                 </g>
              </svg>
              <span>Data Siswa</span>
          </a>
 
          <a href="{{ route('admin.user.index') }}"
              class="{{ request()->routeIs('admin.user.index') ? 'bg-gray-100 font-semibold text-gray-700' : '' }} flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-on-surface underline-offset-2 hover:bg-gray-200 hover:text-black rounded focus-visible:underline focus:outline-hidden ">
-             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 16 16">
+
+             <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 15 15">
                  <path fill="currentColor"
-                     d="M7 14s-1 0-1-1s1-4 5-4s5 3 5 4s-1 1-1 1zm4-6a3 3 0 1 0 0-6a3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5" />
+                     d="M10.5 14.49v.5h.5v-.5zm-10 0H0v.5h.5zm14 .01v.5h.5v-.5zM8 3.498a2.5 2.5 0 0 1-2.5 2.498v1C7.433 6.996 9 5.43 9 3.498zM5.5 5.996A2.5 2.5 0 0 1 3 3.498H2a3.5 3.5 0 0 0 3.5 3.498zM3 3.498A2.5 2.5 0 0 1 5.5 1V0A3.5 3.5 0 0 0 2 3.498zM5.5 1A2.5 2.5 0 0 1 8 3.498h1A3.5 3.5 0 0 0 5.5 0zm5 12.99H.5v1h10zm-9.5.5v-1.996H0v1.997zm2.5-4.496h4v-1h-4zm6.5 2.5v1.997h1v-1.997zm-2.5-2.5a2.5 2.5 0 0 1 2.5 2.5h1a3.5 3.5 0 0 0-3.5-3.5zm-6.5 2.5a2.5 2.5 0 0 1 2.5-2.5v-1a3.5 3.5 0 0 0-3.5 3.5zM14 13v1.5h1V13zm.5 1H12v1h2.5zM12 11a2 2 0 0 1 2 2h1a3 3 0 0 0-3-3zm-.5-3A1.5 1.5 0 0 1 10 6.5H9A2.5 2.5 0 0 0 11.5 9zM13 6.5A1.5 1.5 0 0 1 11.5 8v1A2.5 2.5 0 0 0 14 6.5zM11.5 5A1.5 1.5 0 0 1 13 6.5h1A2.5 2.5 0 0 0 11.5 4zm0-1A2.5 2.5 0 0 0 9 6.5h1A1.5 1.5 0 0 1 11.5 5z" />
              </svg>
              <span>Data Orang Tua/User</span>
          </a>
@@ -111,7 +129,7 @@
                  x-bind:aria-expanded="isExpanded ? 'true' : 'false'"
                  class="flex items-center justify-between rounded gap-2 px-2 py-1.5 text-sm font-medium underline-offset-2 focus:outline-hidden focus-visible:underline"
                  x-bind:class="isExpanded ?
-                     'text-on-surface-strong bg-white text-black' :
+                     ' bg-white text-black' :
                      'text-white'">
                  <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 24 24">
                      <path fill="currentColor"
@@ -134,17 +152,17 @@
                  <li class="px-1 py-0.5 first:mt-2">
                      <a href="{{ route('admin.post.index') }}"
                          class="flex items-center rounded gap-2 px-2 py-1.5 text-sm  underline-offset-2
-                         {{ request()->routeIs('admin.user.index') ? 'bg-gray-100 font-semibold text-gray-700' : '' }}
+                         {{ request()->routeIs('admin.post.index') ? 'bg-gray-100 font-semibold text-gray-700' : '' }}
                          ">
                          <span>Isi Content</span>
-                         <span class="ml-auto font-bold">0</span>
+
                      </a>
                  </li>
                  <li class="px-1 py-0.5 first:mt-2">
                      <a href="{{ route('admin.post-category.index') }}"
-                         class="flex items-center rounded-radius gap-2 px-2 py-1.5 text-sm  underline-offset-2 ">
+                         class="flex items-center rounded gap-2 px-2 py-1.5 text-sm  underline-offset-2  {{ request()->routeIs('admin.post-category.index') ? 'bg-gray-100 font-semibold text-gray-700' : '' }}">
                          <span>Kategori</span>
-                         <span class="ml-auto font-bold">0</span>
+
                      </a>
                  </li>
              </ul>
@@ -157,10 +175,13 @@
          <a href="{{ route('admin.log.index') }}" :class=""
              class="{{ request()->routeIs('admin.log.index') ? 'bg-gray-100 font-semibold text-gray-700' : '' }} flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-on-surface underline-offset-2 hover:bg-gray-200 hover:text-black rounded focus-visible:underline focus:outline-hidden ">
 
-
              <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" viewBox="0 0 24 24">
-                 <path fill="currentColor"
-                     d="M6.962 2.421c1.276-.171 2.908-.171 4.981-.171h.114c2.073 0 3.705 0 4.98.171c1.31.176 2.354.545 3.175 1.367c.822.821 1.19 1.866 1.367 3.174c.171 1.276.171 2.908.171 4.981v.114c0 2.073 0 3.705-.171 4.98c-.176 1.31-.545 2.354-1.367 3.175c-.821.822-1.866 1.19-3.174 1.367c-1.276.171-2.908.171-4.981.171h-.114c-2.073 0-3.705 0-4.98-.171c-1.31-.176-2.354-.545-3.175-1.367c-.822-.821-1.19-1.866-1.367-3.174c-.171-1.276-.171-2.908-.171-4.981v-.114c0-2.073 0-3.705.171-4.98c.176-1.31.545-2.354 1.367-3.175c.821-.822 1.866-1.19 3.174-1.367m4.773 4.432a.75.75 0 0 0-1.431-.132L8.492 11.25H7a.75.75 0 0 0 0 1.5h2a.75.75 0 0 0 .696-.472l1.063-2.657l1.506 7.526a.75.75 0 0 0 1.431.132l1.812-4.529H17a.75.75 0 0 0 0-1.5h-2a.75.75 0 0 0-.696.471L13.24 14.38z" />
+                 <g fill="none">
+                     <path
+                         d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
+                     <path fill="currentColor"
+                         d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2H5v14h14zm-6.963 2.729c.271-.868 1.44-.95 1.85-.184l.052.11L15.677 12H17a1 1 0 0 1 .117 1.993L17 14h-1.993a1.01 1.01 0 0 1-.886-.524l-.052-.11l-.953-2.384l-1.654 5.293c-.259.828-1.355.953-1.807.255l-.06-.105L8.381 14H7a1 1 0 0 1-.117-1.993L7 12h1.994c.34 0 .654.17.84.449l.063.11l.388.776z" />
+                 </g>
              </svg>
              <span>Log System</span>
          </a>

@@ -37,6 +37,7 @@ class PaymentSendNotification extends Notification
         $shortIdBill = substr(strrchr($this->bill->id, '-'), 1);
 
         return [
+            'title' => 'Pembayaran Masuk!',
             'message' => 'Pembayaran dengan ID: PPA-' . strtoupper($shortIdPay) . ' untuk tagihan ID: BPA-' . strtoupper($shortIdBill) . ' telah dikirim. Segera verifikasi!',
             'amount' => $this->payment->amount,
             'status' => $this->payment->status,

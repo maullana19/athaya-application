@@ -31,7 +31,8 @@ class PaymentReceivedNotification extends Notification
         $shortIdBill = substr(strrchr($this->bill->id, '-'), 1);
 
         return [
-            'message' => 'Pembayaran untuk tagihan ID-' . strtoupper($shortIdBill) . ' telah diterima! Terima kasih.',
+            'title' => 'Pembayaran Diterima',
+            'message' => 'Pembayaran untuk tagihan ID-' . strtoupper($shortIdBill) . ' telah diterima. Terima kasih.',
             'bill_id' => $this->bill->id,
             'amount' => $this->bill->amount,
         ];

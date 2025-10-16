@@ -33,6 +33,7 @@ class PaymentRejectNotification extends Notification
     public function toDatabase($notifiable)
     {
         return [
+            'title' => 'Ditolak!',
             'message' => 'Pembayaran ID-' . $this->payment->id . ' telah ditolak.',
             'amount' => $this->payment->amount,
             'status' => $this->payment->status,
